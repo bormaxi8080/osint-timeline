@@ -40,6 +40,10 @@ The World's End
 
 ----
 
+Erase on Demand. How Bad Actors Silence Independent Journalism. An open dataset and report on how copyright, trademark and privacy takedown systems of online platforms are used against independent media, journalists' organizations and civil society:
+
+https://github.com/Provereno-Media/Erase-On-Demand-Bad-Actors-VS-Journalists
+
 CyberView. Seven-day interactive world map of publicly reported cyber events, for defenders. Sourced, verified and updated hourly:
 
 https://github.com/xanderhutch/CyberView
