@@ -46,6 +46,10 @@ https://xanderhutch.github.io/CyberView/
 
 (GitHub: https://github.com/xanderhutch/CyberView)
 
+OpenTG Telegram Search. Built for people and AI agents:
+
+https://opentg.ai/
+
 ----
 
 **OSINT Tools, Services and Investigations:**
@@ -62,6 +66,10 @@ Shirudo is a BPF-based security platform for Linux. After boot-time initializati
 
 https://github.com/shirudo-dev/shirudo
 
+httpSMS. Send and receive SMS messages using your Android phone programmatically via a simple HTTP API with end to end encryption supported:
+
+https://github.com/NdoleStudio/httpsms
+
 ARTEX is a self-hosted, LLM-driven penetration testing platform. It is not a chat wrapper around a scanner: a planner splits a goal into intents, workers execute them with real tools, and the results are written back into **two linked graphs**: one for what you know about the target, one for how the test is progressing. Every finding can carry the captured request and response that justify it, and every autonomous action passes through scope rules, approval gates and budgets:
 
 https://github.com/BaaRai/ARTEX
@@ -73,6 +81,10 @@ https://github.com/wkentaro/gdown
 Pointless. An endless drawing canvas desktop app made with Tauri (Rust) and React:
 
 https://github.com/kkoomen/pointless
+
+RedStrike AI. AI-powered autonomous web penetration testing platform with multi-agent system, 30+ security tools, and real-time dashboard:
+
+https://github.com/omkar-ukirde/redstrike.ai
 
 Claude Bug Hunter. A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices:
 
@@ -89,6 +101,10 @@ https://github.com/jordan-gibbs/hyperresearch
 Scarf. Native macOS and iOS App for the Hermes AI agent - multi-window, multi-server (local + remote over SSH). Chat, dashboard, sessions, memory, cron, MCP, and more:
 
 https://github.com/awizemann/scarf
+
+RAG-Anything. All-in-One RAG Framework:
+
+https://github.com/HKUDS/RAG-Anything
 
 SwarmChat is an innovative project that enables intuitive communication with swarm robotics through natural language. This system integrates advanced audio transcription, text processing, and safety mechanisms with a live simulation environment that visualizes a swarm of agents executing behavior trees:
 
