@@ -42,9 +42,7 @@ The World's End
 
 CyberView. Seven-day interactive world map of publicly reported cyber events, for defenders. Sourced, verified and updated hourly:
 
-https://xanderhutch.github.io/CyberView/
-
-(GitHub: https://github.com/xanderhutch/CyberView)
+https://github.com/xanderhutch/CyberView
 
 OpenTG Telegram Search. Built for people and AI agents:
 
