@@ -44,9 +44,19 @@ Erase on Demand. How Bad Actors Silence Independent Journalism. An open dataset 
 
 https://github.com/Provereno-Media/Erase-On-Demand-Bad-Actors-VS-Journalists
 
+Arctic Trade Lanes. Open geospatial intelligence for Arctic economic activity over the next decade: the Northern Sea Route, the Northwest Passage, LNG and mineral exports, China's Polar Silk Road:
+
+Interactive map: https://arctictradelanes.com
+
+GitHub: https://github.com/International-Arctic/ArcticTradeLanes-Dataset
+
 FreeUsername performs real-time username lookups across 3,450+ websites to identify public profiles, supporting digital footprint analysis, OSINT investigations, and username availability checks:
 
 https://freeusername.com
+
+CVE Resources. CVE triage from public sources (EUVD, NVD, CISA KEV, CIRCL, OSV, EPSS) – SBOM-based matching, workbench with triage deadlines. PowerShell + cross-platform GUI:
+
+https://github.com/BoaThor/CVE-Resources
 
 CyberView. Seven-day interactive world map of publicly reported cyber events, for defenders. Sourced, verified and updated hourly:
 
@@ -202,7 +212,9 @@ OpenRemote Core. 100% open-source IoT Platform - Integrate your devices, add int
 
 **New from CyberDetective:**
 
+DOMAIN SALES HISTORY. Search over $500M of domain name sales records. Filter results by domain name, keyword, TLDs, price and date:
 
+https://domai.io/domain-sales
 
 ----
 
