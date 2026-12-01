@@ -44,6 +44,10 @@ Erase on Demand. How Bad Actors Silence Independent Journalism. An open dataset 
 
 https://github.com/Provereno-Media/Erase-On-Demand-Bad-Actors-VS-Journalists
 
+FreeUsername performs real-time username lookups across 3,450+ websites to identify public profiles, supporting digital footprint analysis, OSINT investigations, and username availability checks:
+
+https://freeusername.com
+
 CyberView. Seven-day interactive world map of publicly reported cyber events, for defenders. Sourced, verified and updated hourly:
 
 https://github.com/xanderhutch/CyberView
@@ -112,6 +116,18 @@ SwarmChat is an innovative project that enables intuitive communication with swa
 
 https://github.com/Inventors-Hub/SwarmChat
 
+MegaMemory. Persistent project knowledge graph for coding agents. MCP server with semantic search, in-process embeddings, and web explorer:
+
+https://github.com/0xK3vin/MegaMemory
+
+**nano-onto** is a lightweight, open-source, Palantir-style ontology for AI agents, written in Python. You describe your business in one YAML file — what exists, what may happen, under which rules, with whose approval, and who may see what — and nano-onto enforces it outside the model, for any agent that speaks MCP:
+
+https://github.com/JayLZhou/nano-ontology
+
+Ratchet. Typecheck your skills. Turn CLAUDE.md, AGENTS.md, and SKILL.md guardrails into deterministic rules across coding-agent harnesses:
+
+https://github.com/itsthecsguy/ratchet
+
 GOAT. One control surface for Claude Code, Codex, Cursor and more, across your machines. Fork of T3 Code:
 
 https://github.com/goat-si/goat
@@ -128,11 +144,21 @@ https://github.com/ag-ui-protocol/ag-ui
 
 **Software Development & APIs:**
 
+Rift. Diff huge text files, tens to hundreds of GB, under a hard memory limit. Unified diff and TUI:
 
+https://github.com/rubtsov-stan/rift
+
+Bigtext. Free large file editor and log viewer for Windows, Linux and macOS. Opens, searches and edits 50 GB text, log, CSV and SQL dump files without loading them into memory. An open-source alternative to EmEditor and UltraEdit, written in Rust:
+
+https://github.com/Erkinbek/bigtext
 
 ----
 
 **Linux & DevOps:**
+
+Strata opens disk images and physical drives, reads every byte once, and builds one map of what was on the disk: files (live, deleted, orphaned), partitions (including deleted ones), browser history, registry traces, accounts, and anything that looks like a Bitcoin key, seed or wallet. Findings are tied to the exact file and offset they came from, checked against the blockchain, and merged across several disks so you can see where one drive fills the gaps of another:
+
+https://github.com/redstone-md/Strata
 
 SysWatch. System diagnostics in your terminal. Investigate resource use and revisit recent activity on macOS and Linux:
 
