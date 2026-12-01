@@ -58,6 +58,10 @@ CVE Resources. CVE triage from public sources (EUVD, NVD, CISA KEV, CIRCL, OSV, 
 
 https://github.com/BoaThor/CVE-Resources
 
+Finding Hidden API Keys/Passwords in ChatGPT and Other AI Tools with Just One Google Search:
+
+https://medium.com/@SelimEmreToy/finding-hidden-api-keys-passwords-with-just-one-google-search-01a185e05b27
+
 CyberView. Seven-day interactive world map of publicly reported cyber events, for defenders. Sourced, verified and updated hourly:
 
 https://github.com/xanderhutch/CyberView
