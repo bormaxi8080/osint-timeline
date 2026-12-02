@@ -74,6 +74,10 @@ https://opentg.ai/
 
 **OSINT Tools, Services and Investigations:**
 
+fbclid decoder. Offline Facebook and Instagram click identifier inspection toolkit for OSINT, digital forensics and incident response (DFIR), URL provenance analysis, and privacy research:
+
+https://github.com/bormaxi8080/fbclid-decoder
+
 Selfgraph. Empowering users with visualizations of their own network:
 
 https://github.com/hmartiro/selfgraph
@@ -121,6 +125,10 @@ https://github.com/jordan-gibbs/hyperresearch
 Scarf. Native macOS and iOS App for the Hermes AI agent - multi-window, multi-server (local + remote over SSH). Chat, dashboard, sessions, memory, cron, MCP, and more:
 
 https://github.com/awizemann/scarf
+
+Everystate. A lightning-fast TLA+ model checker. It reads `.tla` specs and TLC `.cfg` files, checks every reachable state, and reports results in TLC's format. No Java needed:
+
+https://github.com/mattzcarey/everystate
 
 RAG-Anything. All-in-One RAG Framework:
 
@@ -174,6 +182,10 @@ Strata opens disk images and physical drives, reads every byte once, and builds 
 
 https://github.com/redstone-md/Strata
 
+QtScrcpy. Android real-time display control software:
+
+https://github.com/barry-ran/QtScrcpy
+
 SysWatch. System diagnostics in your terminal. Investigate resource use and revisit recent activity on macOS and Linux:
 
 https://github.com/matthart1983/syswatch
@@ -210,7 +222,13 @@ https://github.com/xataio/xata
 
 **Hardware & Devices:**
 
-OpenRemote Core. 100% open-source IoT Platform - Integrate your devices, add intelligence, build custom apps: https://github.com/openremote/core
+Awesome 3D Printing. A curated list of awesome 3D printing resources:
+
+https://github.com/ad-si/awesome-3d-printing
+
+OpenRemote Core. 100% open-source IoT Platform - Integrate your devices, add intelligence, build custom apps:
+
+https://github.com/openremote/core
 
 ----
 
