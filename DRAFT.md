@@ -130,6 +130,10 @@ Hyperresearch. Convert Claude Code or Codex into the most intelligent Deep Resea
 
 https://github.com/jordan-gibbs/hyperresearch
 
+mnem. Memory as state, not search - deterministic, dependency-free memory for AI agents. The memory lives in a Markdown file:
+
+https://github.com/JustVugg/mnem
+
 Scarf. Native macOS and iOS App for the Hermes AI agent - multi-window, multi-server (local + remote over SSH). Chat, dashboard, sessions, memory, cron, MCP, and more:
 
 https://github.com/awizemann/scarf
