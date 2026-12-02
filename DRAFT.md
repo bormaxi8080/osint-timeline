@@ -118,6 +118,14 @@ https://github.com/elementalsouls/Claude-BugHunter
 
 **Universal Search & AI:**
 
+Mycelium runs the coding agents you already use (Claude Code, Codex, Cursor and others) as one team. Agents and people share a **room**, with a chat, a board of tasks and a memory that stays in the room:
+
+https://github.com/mycelium-io/mycelium
+
+LoopForge. Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants:
+
+https://github.com/Tencent/LoopForge
+
 Hyperresearch. Convert Claude Code or Codex into the most intelligent Deep Research Agent. Collect, search, and synthesize web research into a persistent, searchable wiki that builds on itself. Hosted API + MCP:
 
 https://github.com/jordan-gibbs/hyperresearch
@@ -237,6 +245,18 @@ https://github.com/openremote/core
 DOMAIN SALES HISTORY. Search over $500M of domain name sales records. Filter results by domain name, keyword, TLDs, price and date:
 
 https://domai.io/domain-sales
+
+Official Missing-Person Databases.
+
+INTERPOL Yellow Notices,
+ICMP,
+NamUs,
+National Center for Missing & Exploited Children,
+Missing People,
+National Missing Persons Coordination Centre,
+International Red Cross: Restoring Family Links:
+
+https://spyboy.blog/2026/11/30/how-to-find-a-missing-person-using-osint-30-tools-search-techniques-and-global-resources/
 
 ----
 
