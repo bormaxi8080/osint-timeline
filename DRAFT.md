@@ -88,7 +88,9 @@ https://github.com/openremote/core
 
 **New from CyberDetective:**
 
+IdentityForge. Name / username / email pattern generation free online tools for OSINT investigations - Names, Logins, Live Discovery, Email tools, Avatars, Unavatar, Permutator:
 
+https://alb4don.github.io/IdentityForge.github.io/
 
 ----
 
