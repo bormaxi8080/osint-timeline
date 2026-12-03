@@ -59,7 +59,7 @@ Your project can be featured here. To collaborate, please send me a private mess
 
 ## 🛠 OSINT Tools, Services & Investigations
 
-**fbclid decoder.** Offline Facebook and Instagram click identifier inspection toolkit for OSINT, digital forensics and incident response (DFIR), URL provenance analysis, and privacy research:
+**FBCLID Decoder.** Offline Facebook and Instagram click identifier inspection toolkit for OSINT, digital forensics and incident response (DFIR), URL provenance analysis, and privacy research:
 
 🔗 https://github.com/bormaxi8080/fbclid-decoder
 
