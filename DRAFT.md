@@ -86,6 +86,10 @@ Calibrain Harness. A forward-testing harness for trading crypto perpetuals with 
 
 https://github.com/zadescoxp/calibrain-harness
 
+FreezeRadar. Real-time tool screening wallets for sanctions, mixers, and issuer freeze risks on USDT, USDC, PAXG across multiple blockchains:
+
+https://freezeradar.com
+
 Shirudo is a BPF-based security platform for Linux. After boot-time initialization, it restricts BPF program loads from userspace to signed loaders. Operators ship signed micropatches, called [upatches](https://docs.shirudo.dev/upatches/learn/concepts.html), and verify a target's measured upatch state with TPM-signed evidence:
 
 https://github.com/shirudo-dev/shirudo
