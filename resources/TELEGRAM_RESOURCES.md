@@ -153,7 +153,7 @@ Compiled from **185 timeline issues published between April 6, 2023 and October 
 | [Social Media OSINT Tools](https://www.osintguide.com/en/tools/category/social-media) | Directory of social platform tools with a Telegram category. | 174 |
 | [Austria OSINT](https://osintteam.blog/osint-austria-188ac5b7ed5e) | Regional collection that includes Telegram OSINT channels. | 99 |
 
-[Issue 180](timelines/osintech-timeline_180_17.09.2026.md) also contains an entry titled **“Awesome Telegram. Apps, Bots, Bot Templates, Libraries”**, but provides no link. That entry alone does not identify a specific repository.
+[Issue 180](../timelines/osintech-timeline_180_17.09.2026.md) also contains an entry titled **“Awesome Telegram. Apps, Bots, Bot Templates, Libraries”**, but provides no link. That entry alone does not identify a specific repository.
 
 ## 11. Related Tools Using Telegram for Control or Notifications
 
