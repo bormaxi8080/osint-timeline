@@ -38,7 +38,9 @@ The World's End
 
 ----
 
+Cybarattacks Map. What's hitting businesses right now:
 
+https://cybermap.jcelectronics.net/#globe
 
 ----
 
@@ -48,11 +50,17 @@ Claude Bug Hunter. A Claude Code skill bundle for bug hunting and external red-t
 
 https://github.com/elementalsouls/Claude-BugHunter
 
+Pentesting Everything. Complete Solution for VAPT/AppSec and Pentesting Guide: Web | Mobile | API | Thick Client | Source Code Review | DevSecOps | Wireless | Network Pentesting | SAST | DAST etc.:
+
+https://github.com/m14r41/PentestingEverything/tree/main
+
 ----
 
 **Universal Search & AI:**
 
+Awesome Codex Subagents. A collection of 130+ specialized Codex subagents covering a wide range of development use cases:
 
+https://github.com/VoltAgent/awesome-codex-subagents
 
 ----
 
@@ -83,6 +91,10 @@ https://github.com/xataio/xata
 OpenRemote Core. 100% open-source IoT Platform - Integrate your devices, add intelligence, build custom apps:
 
 https://github.com/openremote/core
+
+Project Aura AQ is an open-source ESP32-S3 air-quality station built for makers who want a polished, finished device rather than a temporary sensor prototype. You print the enclosure, install top-tier sensors, flash the firmware from a browser, and get a touchscreen air-quality monitor with a local web dashboard, OTA updates, MQTT/Home Assistant integration, optional 0-10V ventilation control, and no cloud dependency:
+
+https://github.com/21cncstudio/project_aura
 
 ----
 
