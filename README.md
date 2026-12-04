@@ -438,12 +438,11 @@ Free to read. Manually curated. Minimal noise.
 
 ## 📌 All article covers
 
-![alt text](./img/175-180.png)
+![alt text](./img/169-174.png)
 
 <details>
 <summary>See more</summary>
 
-![alt text](./img/169-174.png)
 ![alt text](./img/163-168.png)
 ![alt text](./img/157-162.png)
 ![alt text](./img/151-156.png)
