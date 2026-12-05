@@ -1,0 +1,16 @@
+[repository]
+owner = "bormaxi8080"
+name = "osint-timeline"
+branch = "main"
+
+[validation]
+check_anchors = true
+check_timeline_integrity = true
+report_unused_images = true
+
+# Exact baseline entries may be added only after reviewing an existing issue.
+# [[exceptions]]
+# code = "E002"
+# source = "README.md"
+# target = "img/example.png"
+# reason = "Documented legacy issue"

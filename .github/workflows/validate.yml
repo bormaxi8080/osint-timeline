@@ -1,0 +1,43 @@
+name: Repository Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate OSINT Timeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install -r scripts/requirements.txt
+      - name: Run unit tests
+        run: python -m pytest tests/ -q
+      - name: Validate repository
+        if: always()
+        run: python scripts/validate_repository.py --format github --json-report reports/validation.json
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repository-validation
+          path: reports/validation.json
+          retention-days: 14
+          if-no-files-found: warn
