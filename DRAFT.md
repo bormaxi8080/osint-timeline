@@ -68,6 +68,10 @@ Awesome Codex Subagents. A collection of 130+ specialized Codex subagents coveri
 
 https://github.com/VoltAgent/awesome-codex-subagents
 
+Trigger.dev is the open-source platform for building AI workflows in TypeScript. Long-running tasks with retries, queues, LLM observability, and elastic scaling:
+
+https://github.com/triggerdotdev/trigger.dev
+
 ----
 
 **Software Development & APIs:**
@@ -95,6 +99,10 @@ https://github.com/getarcaneapp/arcane
 Cardamon is an audit tool for Prometheus that generates insight into unused metrics from Grafana and Prometheus:
 
 https://github.com/dominikhei/cardamon
+
+mockd. High-performance, multi-protocol mock server. HTTP, WebSocket, gRPC, MQTT, SSE, GraphQL, SOAP in one binary:
+
+https://github.com/getmockd/mockd
 
 Xata. Open source, cloud native, Postgres platform with copy-on-write branching and scale-to-zero:
 
