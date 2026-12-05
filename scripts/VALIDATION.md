@@ -21,3 +21,5 @@ Optional image verification uses Pillow for raster formats; SVG and other format
 GitHub Actions runs tests and the validator on main pushes, pull requests and manual dispatch. Download the JSON report from the workflow artifacts. External link monitoring is intentionally separate.
 
 The composed/ directory is an archive of generated collages; it is excluded only from unused-image warnings, not from link or raster integrity checks.
+
+Push and pull-request runs also verify raster image contents and extensions. Manual runs can opt in using the check_images input. Actions are pinned to full commit SHAs.
