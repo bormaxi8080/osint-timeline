@@ -76,3 +76,18 @@ def test_cli(tmp_path, capsys):
     assert main(["--root", str(tmp_path), "--format", "json"]) == 1
     import json
     assert json.loads(capsys.readouterr().out)["errors"] == 1
+
+def test_unused_image_policy(tmp_path):
+    (tmp_path / "README.md").write_text("# Archive")
+    config = dict(CONFIG, validation={"unused_image_exclude_prefixes": ["composed/"]})
+    _, findings = audit(tmp_path, {"README.md", "composed/a.jpg", "img/a.jpg"}, config)
+    assert [(f.code, f.target) for f in findings] == [("W001", "img/a.jpg")]
+
+
+def test_raster_verification(tmp_path):
+    from PIL import Image
+    (tmp_path / "README.md").write_text("![ok](ok.png) ![bad](bad.png)")
+    Image.new("RGB", (2, 2)).save(tmp_path / "ok.png")
+    (tmp_path / "bad.png").write_bytes(b"not a PNG")
+    _, findings = audit(tmp_path, {"README.md", "ok.png", "bad.png"}, CONFIG, check_images=True)
+    assert [(f.code, f.target) for f in findings] == [("E002", "bad.png")]
