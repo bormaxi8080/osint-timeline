@@ -218,12 +218,14 @@ def audit(root, files, config, scope="all", check_images=False):
                 label = re.search(r"Timeline\s*\((\d+)\)", ref.label, re.I)
                 if m and label and int(m[1]) != int(label[1]):
                     add("E009", source, ref.line, target, "Timeline label and filename disagree")
+    timelines = {
+        path: ISSUE.fullmatch(PurePosixPath(path).name)
+        for path in sorted(documents)
+        if PurePosixPath(path).parent == PurePosixPath("timelines")
+    }
     if scope in {"all", "timelines", "readme"} and settings.get("check_timeline_integrity", True):
         numbers = defaultdict(list)
-        for path in sorted(documents):
-            if not path.startswith("timelines/") or "/" in path[len("timelines/"):]:
-                continue
-            m = ISSUE.fullmatch(PurePosixPath(path).name)
+        for path, m in timelines.items():
             valid = False
             if m:
                 numbers[int(m[1])].append(path)
@@ -252,10 +254,17 @@ def audit(root, files, config, scope="all", check_images=False):
             for number in sorted(set(range(1, max(numbers)+1)) - numbers.keys()):
                 add("W002", "README.md", 1, str(number), "Missing timeline number", "warning")
     if scope == "all" and settings.get("report_unused_images", True):
+        latest_issue = max((int(match[1]) for match in timelines.values() if match), default=0)
+        excluded_prefixes = settings.get("unused_image_exclude_prefixes", [])
         for path in sorted(files - referenced):
-            if (PurePosixPath(path).suffix.lower() in IMAGE_EXT
-                    and not any(path.startswith(prefix) for prefix in settings.get("unused_image_exclude_prefixes", []))):
-                add("W001", path, 1, path, "Image not referenced by parsed Markdown", "warning")
+            image = PurePosixPath(path)
+            if image.suffix.lower() not in IMAGE_EXT or any(path.startswith(prefix) for prefix in excluded_prefixes):
+                continue
+            # Covers are often committed before their issues are published.
+            if (latest_issue and image.parent == PurePosixPath("timelines/img")
+                    and re.fullmatch(r"[0-9]+", image.stem) and int(image.stem) > latest_issue):
+                continue
+            add("W001", path, 1, path, "Image not referenced by parsed Markdown", "warning")
     if check_images:
         from PIL import Image
         formats = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".gif": "GIF", ".webp": "WEBP", ".ico": "ICO", ".bmp": "BMP"}

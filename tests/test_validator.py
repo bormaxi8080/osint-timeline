@@ -84,6 +84,34 @@ def test_unused_image_policy(tmp_path):
     assert [(f.code, f.target) for f in findings] == [("W001", "img/a.jpg")]
 
 
+def test_future_timeline_covers(tmp_path):
+    from PIL import Image
+
+    timeline = "timelines/osintech-timeline_01_01.01.2026.md"
+    (tmp_path / "timelines/img").mkdir(parents=True)
+    (tmp_path / "img").mkdir()
+    (tmp_path / "README.md").write_text(f"[Timeline (1)]({timeline})")
+    (tmp_path / timeline).write_text("# One")
+
+    images = {
+        "timelines/img/01.jpg", "timelines/img/02.jpg",
+        "timelines/img/cover.jpg", "img/02.jpg",
+    }
+    for path in images:
+        Image.new("RGB", (2, 2)).save(tmp_path / path)
+    corrupt_cover = "timelines/img/03.jpg"
+    (tmp_path / corrupt_cover).write_bytes(b"not a JPEG")
+
+    files = images | {"README.md", timeline, corrupt_cover}
+    _, findings = audit(tmp_path, files, CONFIG, check_images=True)
+    assert {(f.code, f.target) for f in findings} == {
+        ("W001", "timelines/img/01.jpg"),
+        ("W001", "timelines/img/cover.jpg"),
+        ("W001", "img/02.jpg"),
+        ("E002", corrupt_cover),
+    }
+
+
 def test_raster_verification(tmp_path):
     from PIL import Image
     (tmp_path / "README.md").write_text("![ok](ok.png) ![bad](bad.png)")
