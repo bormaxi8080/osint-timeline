@@ -1,4 +1,4 @@
-![alt text](img/132.jpg)
+![alt text](img/132.png)
 
 Ark
 
