@@ -1,5 +1,7 @@
 # OSINTech's Timeline
 
+[![Repository Integrity](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml/badge.svg)](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml)
+
 **Welcome to OSINT Timeline Weekly Newsletter with collection of tools, services and investigations!**
 
 Every week, I manually curate tools, research, and services that are genuinely useful for OSINT, digital investigations, security research, and adjacent fields.

@@ -19,3 +19,5 @@ The default CI run treats warnings as non-blocking, including historical date ty
 Optional image verification uses Pillow for raster formats; SVG and other formats are checked for path existence only. Heading slug handling approximates GitHub rendering; inline link diagnostics point to the containing block's starting line, not necessarily the exact line. Bare external URLs, HTML srcset, GitHub issue/PR URLs and historical ref resolution are outside the current offline scope.
 
 GitHub Actions runs tests and the validator on main pushes, pull requests and manual dispatch. Download the JSON report from the workflow artifacts. External link monitoring is intentionally separate.
+
+The composed/ directory is an archive of generated collages; it is excluded only from unused-image warnings, not from link or raster integrity checks.

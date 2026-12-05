@@ -253,7 +253,8 @@ def audit(root, files, config, scope="all", check_images=False):
                 add("W002", "README.md", 1, str(number), "Missing timeline number", "warning")
     if scope == "all" and settings.get("report_unused_images", True):
         for path in sorted(files - referenced):
-            if PurePosixPath(path).suffix.lower() in IMAGE_EXT:
+            if (PurePosixPath(path).suffix.lower() in IMAGE_EXT
+                    and not any(path.startswith(prefix) for prefix in settings.get("unused_image_exclude_prefixes", []))):
                 add("W001", path, 1, path, "Image not referenced by parsed Markdown", "warning")
     if check_images:
         from PIL import Image
