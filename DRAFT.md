@@ -52,6 +52,19 @@ https://cybermap.jcelectronics.net/#globe
 
 **OSINT Tools, Services and Investigations:**
 
+Aliasmode. Free, open-source antidetect browser with its own open-source Firefox engine, Chromium support, unlimited profiles, Local mode, Cloud sync, and MCP:
+
+https://github.com/aliasmode/aliasmode
+
+Threat Landscape turns OSINT and darknet reporting into STIX 2.1-native intelligence.  
+Explore threat actors, CVEs, IOCs and TTPs with visual relationship graphs, clustered events and digests in the web platform, or query via REST, TAXII and MCP:
+
+https://threatlandscape.io/
+
+Red Witness. AI penetration testing platform: find prompt injection, jailbreaks, data leaks and poisoned MCP tools in LLM apps, RAG and agents. Signed scopes, replay-verified evidence, client-ready reports:
+
+https://github.com/capture0x/redwitness
+
 Claude Bug Hunter. A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices:
 
 https://github.com/elementalsouls/Claude-BugHunter
