@@ -56,6 +56,10 @@ Aliasmode. Free, open-source antidetect browser with its own open-source Firefox
 
 https://github.com/aliasmode/aliasmode
 
+OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched:
+
+https://github.com/ocrmypdf/OCRmyPDF
+
 Threat Landscape turns OSINT and darknet reporting into STIX 2.1-native intelligence.  
 Explore threat actors, CVEs, IOCs and TTPs with visual relationship graphs, clustered events and digests in the web platform, or query via REST, TAXII and MCP:
 
