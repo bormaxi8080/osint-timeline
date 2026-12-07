@@ -85,6 +85,10 @@ Awesome Codex Subagents. A collection of 130+ specialized Codex subagents coveri
 
 https://github.com/VoltAgent/awesome-codex-subagents
 
+ArtexPot. Honeypots that hack the hacking agent back. ARTEX is an autonomous AI pentest agent: give it a URL and it attacks. ArtexPot is seven fake targets built so that the attack itself ends with our code running inside the agent's own container. No prompt injection anywhere. Each honeypot offers the agent something it wants (credentials, source code, a working exploit) in a form whose normal handling executes code:
+
+https://github.com/NebuSec/ArtexPot
+
 Trigger.dev is the open-source platform for building AI workflows in TypeScript. Long-running tasks with retries, queues, LLM observability, and elastic scaling:
 
 https://github.com/triggerdotdev/trigger.dev
@@ -148,6 +152,10 @@ https://github.com/21cncstudio/project_aura
 IdentityForge. Name / username / email pattern generation free online tools for OSINT investigations - Names, Logins, Live Discovery, Email tools, Avatars, Unavatar, Permutator:
 
 https://alb4don.github.io/IdentityForge.github.io/
+
+Telegram Atlas. Map of 1 million Telegram channels, based on an analysis of more than 200 million posts. Help to find similar channels. Look for my channel somewhere between conspiracy theories and Ethiopian universities:
+
+https://tgpages.com/atlas/map/
 
 ----
 
