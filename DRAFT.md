@@ -60,6 +60,10 @@ OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be search
 
 https://github.com/ocrmypdf/OCRmyPDF
 
+Trek. The most complete open-source travel planner: real-time collaboration, bookings, budgets, packing lists, journals, offline PWA, SSO and an AI-ready MCP server, with planet-wide place search and routing built in:
+
+https://github.com/liketrek/TREK
+
 Threat Landscape turns OSINT and darknet reporting into STIX 2.1-native intelligence.  
 Explore threat actors, CVEs, IOCs and TTPs with visual relationship graphs, clustered events and digests in the web platform, or query via REST, TAXII and MCP:
 
@@ -85,9 +89,17 @@ Awesome Codex Subagents. A collection of 130+ specialized Codex subagents coveri
 
 https://github.com/VoltAgent/awesome-codex-subagents
 
+OpenCove. Your infinite canvas workspace for agents, tasks, knowledge, and research. An infinite canvas for Claude Code, Codex, terminals, tasks, and notes:
+
+https://github.com/DeadWaveWave/opencove
+
 ArtexPot. Honeypots that hack the hacking agent back. ARTEX is an autonomous AI pentest agent: give it a URL and it attacks. ArtexPot is seven fake targets built so that the attack itself ends with our code running inside the agent's own container. No prompt injection anywhere. Each honeypot offers the agent something it wants (credentials, source code, a working exploit) in a form whose normal handling executes code:
 
 https://github.com/NebuSec/ArtexPot
+
+Nanolize any repository into a nano one. Half the code, and preserve all (selected) behaviors:
+
+https://github.com/NVlabs/nanolize
 
 Trigger.dev is the open-source platform for building AI workflows in TypeScript. Long-running tasks with retries, queues, LLM observability, and elastic scaling:
 
