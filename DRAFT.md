@@ -89,6 +89,10 @@ Awesome Codex Subagents. A collection of 130+ specialized Codex subagents coveri
 
 https://github.com/VoltAgent/awesome-codex-subagents
 
+Awesome Free Models. A curated list of free AI models, APIs, and tools you can use without paying a cent:
+
+https://github.com/12britz/awesome-free-models
+
 OpenCove. Your infinite canvas workspace for agents, tasks, knowledge, and research. An infinite canvas for Claude Code, Codex, terminals, tasks, and notes:
 
 https://github.com/DeadWaveWave/opencove
@@ -124,6 +128,10 @@ https://github.com/hyperbrowserai/HyperAgent
 ----
 
 **Linux & DevOps:**
+
+Kiri. Small, fast containers on macOS, Windows and Linux, plus free public links to share what you're running:
+
+https://github.com/libracoder/kiri/
 
 Arcane. Modern Docker Management, Designed for Everyone:
 
