@@ -50,7 +50,7 @@ This collection contains **22 resources** in **5 sections**.
 
 | Resource | Description | Sources |
 |---|---|---|
-| [GitOSINT](https://github.com/C3n7ral051nt4g3ncy/GitOSINT_Bot) | is a Discord bot that helps to find information on GitHub user | [10:23](../timelines/osintech-timeline_10_09.06.2023.md) |
+| [GitOSINT](https://github.com/C3n7ral051nt4g3ncy/GitOSINT_Bot) | is a Discord bot that helps to find information on GitHub user | [10:23](osintech-timeline_10_09.06.2023.md) |
 | [Matterbridge](https://github.com/42wim/matterbridge) | Bridge between mattermost, IRC, gitter, xmpp, slack, discord, telegram, rocketchat, twitch, ssh-chat, zulip, whatsapp, keybase, matrix, microsoft teams, nextcloud, mumble, vk and more with REST API (mattermost not required!) | [88:72](../timelines/osintech-timeline_88_12.12.2024.md) |
 | [TLDSweep](https://github.com/DarkWebInformer/TLDSweep) | is a domain intelligence OSINT tool that sweeps 800+ TLDs to find registered variants of a domain, flag newly registered lookalikes, and alert via Telegram and Discord | [156:153](../timelines/osintech-timeline_156_02.04.2026.md) |
 | [POST4U Social Media Autopilot](https://github.com/ShadowSlayer03/Post4U-Schedule-Social-Media-Posts) | An open-source self-hosted app to schedule and automatically post content to X (Twitter), Telegram, Reddit and Discord made with FastAPI and Reflex | [159:84](../timelines/osintech-timeline_159_23.04.2026.md) |
