@@ -10,7 +10,7 @@ In a city without addresses.
 
 ```Analyze Any X (Twitter) Profile for Hidden Insights Using the Word "My"```: https://medium.com/@practicalosint/analyze-any-x-twitter-profile-for-hidden-insights-using-my-f4a193c05e1d
 
-```The Kitchen Sink```. A collection of Open-Source Intelligence resources: https://github.com/OSINTI4L/The-Kitchen-Sink
+```The Kitchen Sink```. A collection of Open-Source Intelligence resources: `https://github.com/OSINTI4L/The-Kitchen-Sink` (unavailable)
 
 ----
 

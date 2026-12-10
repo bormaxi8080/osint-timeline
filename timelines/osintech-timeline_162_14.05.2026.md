@@ -94,7 +94,7 @@ I have been searching the job boards and LinkedIn, but wanted to do something a 
 
 **PyDNS Scanner.** A modern, high-performance DNS scanner with a beautiful Terminal User Interface (TUI) built with Textual. This tool can scan millions of IP addresses to find working DNS servers with optional Slipstream proxy testing and automatic multi-platform client download:
 
-🔗 https://github.com/sy54dmin/pydns-scanner
+🔗 `https://github.com/sy54dmin/pydns-scanner` (unavailable)
 
 **Keyhacks** is a repository which shows quick ways in which API keys leaked by a bug bounty program can be checked to see if they're valid:
 
@@ -118,7 +118,7 @@ I have been searching the job boards and LinkedIn, but wanted to do something a 
 
 **Free LLM API Resources.** A list of free LLM inference resources accessible via API:
 
-🔗 https://github.com/cheahjs/free-llm-api-resources
+🔗 `https://github.com/cheahjs/free-llm-api-resources` (unavailable)
 
 **OpenHuman.** Your Personal AI super intelligence. Private, Simple and extremely powerful:
 
@@ -214,7 +214,7 @@ I have been searching the job boards and LinkedIn, but wanted to do something a 
 
 **Free online domain analysis.** Server Info, Meta-Tags, Spyder-Map, Connection-Urls, Screenshot, Domain Whois, Trace Route, HTTP Security, DNS Server, HSTS Check, Headers, Server Status, Email Configuration, Block Lists, Cookies, Social Tags, Linked Pages, Global Ranking and more:
 
-🔗 https://redmorph.com/
+🔗 `https://redmorph.com/` (unavailable)
 
 **DNS-Blocklists.** For a better internet - keep the internet clean:
 

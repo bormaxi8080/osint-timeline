@@ -10,7 +10,7 @@ Last week, the Bellingcat team hosted talks on open source techniques at RightsC
 
 If you want to know more about The Bellingcat Global Authentication Project , how to volunteer and the work the amazing team does, sign up for our mailing list via this link: [http://eepurl.com/iigd_v](http://eepurl.com/iigd_v)
 
-```ATLOS``` is being used by The Global Authentication Project to manage our data and community. For those interested, visit [atlos.org/waitlist](http://atlos.org/waitlist)  
+```ATLOS``` is being used by The Global Authentication Project to manage our data and community. For those interested, visit [the ATLOS website](https://www.atlos.org/).
   
 Bellingcat's Investigative Tech Team ran an in person workshop on methods for archiving online content. The team outlined why backing up online data is important and provided a demo on Bellingcat’s auto archiver tool. You can learn more about the tool here: [https://atlos.org/](https://atlos.org/)
 
@@ -22,7 +22,7 @@ Ukrainian Grain Exported Through Tax-Avoiding ‘Shell Firms,’ Robbing Country
 
 ----
 
-```Zerodium``` pays BIG bounties to security researchers to acquire their original and previously unreported zero-day research. While the majority of existing bug bounty programs accept almost any type of vulnerabilities and PoCs but pay very little, **at Zerodium we focus on high-risk vulnerabilities with fully functional exploits** and we pay the highest rewards in the market (**up to $2,500,000 per submission**): https://zerodium.com/program.html
+```Zerodium``` pays BIG bounties to security researchers to acquire their original and previously unreported zero-day research. While the majority of existing bug bounty programs accept almost any type of vulnerabilities and PoCs but pay very little, **at Zerodium we focus on high-risk vulnerabilities with fully functional exploits** and we pay the highest rewards in the market (**up to $2,500,000 per submission**): `https://zerodium.com/program.html` (unavailable)
 
 ----
 

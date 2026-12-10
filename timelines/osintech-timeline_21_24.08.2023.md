@@ -24,7 +24,7 @@ Elon Musk’s Shadow Rule - How the U.S. government came to rely on the tech bil
 
 ```Eyes``` is an OSINT tool to get existing accounts from an email: https://github.com/N0rz3/Eyes
 
-```OSINT Template Engine``` is a research-grade tool for [OSINT](https://securityonline.info/phoneinfoga/) Information gathering & Attack Surface Mapping which uses customizable templates to collect data from sources. It allows for new template creation and modification of existing ones which gives it a competitive advantage over other tools of the same category: https://securityonline.info/ote-osint-template-engine/
+```OSINT Template Engine``` is a research-grade tool for OSINT (`https://securityonline.info/phoneinfoga/`, unavailable) Information gathering & Attack Surface Mapping which uses customizable templates to collect data from sources. It allows for new template creation and modification of existing ones which gives it a competitive advantage over other tools of the same category: `https://securityonline.info/ote-osint-template-engine/` (unavailable)
 
 GitHub: https://github.com/3nock/OTE
 

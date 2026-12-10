@@ -43,7 +43,7 @@ FaceSeek. A tool for reverse face search by photo. Free functionality is limited
 
 LeakRadar. An online tool to search for data breaches where a domain or email has been found: https://leakradar.io
 
-instaclip.app allows to download content from Instagram without account: videos, photos, reels, stories, IGTV (convenient when you need to view Instagram content found in Google search results, but don't want to authorize): https://instaclip.app
+instaclip.app allows to download content from Instagram without account: videos, photos, reels, stories, IGTV (convenient when you need to view Instagram content found in Google search results, but don't want to authorize): `https://instaclip.app` (unavailable)
 
 Search engine for KQL Queries. KQL (Kusto Query Language) is a query language that allows to extract meaningful insights from large datasets. Widely used in the cybersecurity (detecting Social Engineering Attacks, search devices with CVEs and more): https://www.kqlsearch.com/
 
@@ -77,7 +77,7 @@ VormWeb. Search engine for .onion domains. Not too many indexed sites, but there
 
 Leakix. A search engine for web services where common types of vulnerabilities have been found (As well as a community of researchers and an online tool for analyzing domain links): https://leakix.net/about
 
-File Pursuit. Open Directory Search Engine. Search audio, video, archives, documents, mobile apps and other files. Browse list of IPs/domains with open directories: https://filepursuit.com/
+File Pursuit. Open Directory Search Engine. Search audio, video, archives, documents, mobile apps and other files. Browse list of IPs/domains with open directories: `https://filepursuit.com/` (unavailable)
 
 Archive org does not yet have full text search of saved copies of pages, except for collections (Telegram, Pastebin etc). But other web archives have such a feature. For example, Australian Troove (7,5B+ snapshots for .com domains + other domains): https://trove.nla.gov.au/search/
 
@@ -125,7 +125,7 @@ Hurricane Electric BGP Toolkit - Search IPs, domains and ASNs associated with sp
 
 OSINT for Investigations - List of tools and data sources for gathering information about Wars, Terrorism, Cyber Crime, Organized Crime and more.: https://github.com/CScorza/OSINTInvestigation
 
-FEAT (Factcheck Explorer Analysis Tool) - Analyses information on a wide variety of queries (most of what is written about lemons on the Internet is a lie): tag/source volume, timeline of claims, fact check details, statistics: https://feat.onrender.com/
+FEAT (Factcheck Explorer Analysis Tool) - Analyses information on a wide variety of queries (most of what is written about lemons on the Internet is a lie): tag/source volume, timeline of claims, fact check details, statistics: `https://feat.onrender.com/` (unavailable)
 
 - Geospy: http://geospy.web.app
 
@@ -211,7 +211,7 @@ GeoGuessr GPT  https://chatgpt.com/g/g-brlHi7t2R-geoguessr-gpt
 
 View username, display name and bio history of any Twitter user: http://twitter.lolarchiver.com
 
-Kali Linux OSINT VM. Build your own OSINT virtual machine with these shell scripts: https://github.com/midnit3Z0mbi3/Kali-Linux-OSINT-VM
+Kali Linux OSINT VM. Build your own OSINT virtual machine with these shell scripts: `https://github.com/midnit3Z0mbi3/Kali-Linux-OSINT-VM` (unavailable)
 
 A detailed guide to searching for sensitive information using Google Dorks (with real examples of documents found): https://www.trickster.dev/post/simple-ways-to-find-exposed-sensitive-information/
 
@@ -219,13 +219,13 @@ The OSINT Toolbox. Few days ago twitter.com/cqcore created a query builder to se
 
 Deep Tech Finder. Europe tech startups search engines. Search by startup name, investor name, growth stage, industry, patent technical field and more: https://datavisualisation.apps.epo.org/datav/public/dashboard-frontend/host_epoorg.html#/explore?dataSet=1
 
-SOCIAL MEDIA MAP 2023. When gathering information about a person or event on social networks, don't forget that besides market leaders, there are also many lesser known social networks. In this PDF from [@ovrdrv](https://x.com/ovrdrv) you can find the actual ones in 2024: https://t.co/b57Kp2HvN4
+SOCIAL MEDIA MAP 2023. When gathering information about a person or event on social networks, don't forget that besides market leaders, there are also many lesser known social networks. In this PDF from [@ovrdrv](https://x.com/ovrdrv) you can find the actual ones in 2024: https://www.ovrdrv.com/insights/overdrive-releases-the-2023-social-media-map
 
 How to use robots.txt for OSINT: What is a robots.txt File, Importance of robots.txt for OSINT & Cybersecurity Professionals, How to find a Robot.txt file on a website, How to Find Hidden Information in robots.txt: https://osintteam.blog/robots-txt-a-file-we-all-better-know-a-bit-about-218794b6c1c7
 
 Bitcoin Tracking for Law Enforcement - A Guide to Crypto Investigations by twitter.com/ervin_zubic: Bitcoin Addresses Explained, How Bitcoin Transactions Work, Following Bitcoin on the Blockchain, Identifying Change Addresses, Visualization Tools and more: https://www.acfcs.org/acfcs-contributor-report-bitcoin-tracking-for-law-enforcement
 
-Canadian OSINT: business and corporate info, archives and genealogy, legal and court info, people search and more (dozens of resources): https://github.com/S3V3N11S/Canadian-OSINT-
+Canadian OSINT: business and corporate info, archives and genealogy, legal and court info, people search and more (dozens of resources): `https://github.com/S3V3N11S/Canadian-OSINT-` (unavailable)
 
 Awesome Dutch OSINT. Companies, People, Laws, Geo-information, Airspace, Cars and more: https://github.com/wvanderp/awesome-dutch-osint
 
@@ -297,7 +297,7 @@ The Ultimate List of Websites for U.S. Intelligence Enthusiasts. 33 Must-Visit S
 OSINT Instagram Guide by [@DarknessGate](https://x.com/DarknessGate). Instagram Structure Inspecting Instagram user profile Inspect Instagram handle Instagram display name Profile picture Account bio Followers and following Account options Analyzing Instagram posts Searching Instagram: https://www.authentic8.com/blog/osint-instagram-guide
 
 ZEROX OCR. A quality open source text recognition tool that works very well with complex infographics.
-Free online demo (30 pages limit): https://getomni.ai/ocr-demo 
+Free online demo (30 pages limit): `https://getomni.ai/ocr-demo` (unavailable) 
 Github repo with #npm package: https://github.com/getomni-ai/zerox
 
 Cluthch․co  - major site for finding various services for business (350K+ service providers in 157 countries). This simple tool allows to collect data from it into a CSV file in a couple of clicks: https://thewebscrapingguy.com/free-tools/clutch-scraper
@@ -305,7 +305,7 @@ Cluthch․co  - major site for finding various services for business (350K+ se
 British Newspaper Archive. 85,470,487 newspaper's pages from the 1700s. England, Scotland, Ireland and Wales: https://www.britishnewspaperarchive.co.uk/
 
 Analyzing Email Headers and Content Using OSINT Tools by twitter.com/DeepWebOsint
-Accessing Email Header Data, Analyzing Email Headers, Interpreting Information from Email Headers, Extracting and Analyzing URLs, Cross-Referencing IPs, Domains, and Hashes: https://theosintguide.com/2024/10/25/analyzing-email-headers-and-content-using-osint-tools/
+Accessing Email Header Data, Analyzing Email Headers, Interpreting Information from Email Headers, Extracting and Analyzing URLs, Cross-Referencing IPs, Domains, and Hashes: https://theosintguidecom.wordpress.com/2024/10/25/analyzing-email-headers-and-content-using-osint-tools/
 
 Orhyginal Maps. Select location on map and open info about it in 400+ maps/geodata tools and services. Dozens of OSM maps, transport/routring, meteo, history, webcams and more: http://map.orhyginal.fr
 
@@ -323,7 +323,7 @@ Albania OSINT tools - business databases, licences databases, transaction of the
 
 Australian Public Data Sources - people/business/licence plates/professional licenses/obituary/newspaper search, web archives, property history, crime maps and more: https://t.co/QOBKw1aukf
 
-https://superbolt.web.app - A new tool from GrayLark allows to geolocate a photo by very small details (a window corner, a trash can, a bush on the sidewalk, etc.). So far only works for San Francisco, but many other cities are ahead.
+[Superbolt product documentation](https://graylark.net/raven/capabilities) - A new tool from GrayLark allows to geolocate a photo by very small details (a window corner, a trash can, a bush on the sidewalk, etc.). So far only works for San Francisco, but many other cities are ahead.
 
 ODIN IP search engine. Search by ip, domain name, ASN, geolocation, BGP prefix, ASN number, WHOIS updated date and other parameters: https://search.odin.io
 
@@ -345,13 +345,13 @@ Domain Digger. Free and simple domain info gathering tool: subdomains (with firs
 
 FLINFO. A partially free tool to monitor, search and quickly analyze news from many different sources in Mandarin, Russian, Arabic, French, Persian, Vietnamese (the tool automatically translates them into English): https://flinfo.com
 
-Linkedin Profile Viewer. Free shows profile picture and description in full + some information about experience and education. Useful for those who do not have a Linkedin account: https://nubela.co/proxycurl/demo/linkedin-profile-viewer
+Linkedin Profile Viewer. Free shows profile picture and description in full + some information about experience and education. Useful for those who do not have a Linkedin account: `https://nubela.co/proxycurl/demo/linkedin-profile-viewer` (unavailable)
 
 OpenSupplyHub. Search worldwide supply chain data by facility name, country,  company, product type and other filters: https://opensupplyhub.org/
 
 PugRecon. Search by 1.6 billion subdomains scrapped from multiple public (and private) sources: https://dash.pugrecon.celes.in/
 
-Nuclei Disaster Worldwide Map. Power reactor locations, known locations of nuclear weapons, states with nuclear weapons, declassified US nuclear targets: https://nucleardisastermap.com
+Nuclei Disaster Worldwide Map. Power reactor locations, known locations of nuclear weapons, states with nuclear weapons, declassified US nuclear targets: `https://nucleardisastermap.com` (unavailable)
 
 Data Portals. Search by 599 portals around the world. Goverment data, professional registries, courts records, cadastral maps and more: https://dataportals.org/search
 

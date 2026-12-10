@@ -30,7 +30,7 @@ Only things you can **open, verify, and actually use**.
 
 **SOCMINT.** The Art and Science of Social Media Intelligence
 
-🔗 https://blog.mcafeeinstitute.com/socmint/
+🔗 `https://blog.mcafeeinstitute.com/socmint/` (unavailable)
 
 **OSINT of South Africa** by Unishka Research Service
 
@@ -77,7 +77,7 @@ agentskills.io standard, Works with Claude Code, GitHub Copilot, Codex CLI, Curs
 
 🔗 https://github.com/gxcsoccer/wechat-article-crawler
 
-**Savr** is an app for saving online content to read later. It is [file-centric, offline first, future proof](https://github.com/jonocodes/savr/#offline-use), and [favors decentralization](https://github.com/jonocodes/savr/#how-to-use-it)
+**Savr** is an app for saving online content to read later. It is [file-centric, offline first, future proof](https://github.com/jonocodes/savr/#offline-use), and favors decentralization
 
 🔗 https://github.com/jonocodes/savr/
 
@@ -168,7 +168,7 @@ agentskills.io standard, Works with Claude Code, GitHub Copilot, Codex CLI, Curs
 
 **Pearcer.** An alternative, better tool similar to Wireshark
 
-🔗 https://github.com/Jackson-pearce/Pearcer
+🔗 `https://github.com/Jackson-pearce/Pearcer` (unavailable)
 
 **Vigil TUI.** Real-time terminal power monitor - CPU, GPU, RAM wattage dashboard Visibility
 

@@ -39,7 +39,7 @@ Download all **novayagazeta.ru articles** in Markdown format, along with their i
 
 Cyber Detective's OSINT tools collection. A collection of several hundred online tools for OSINT: 
 
-🔗 https://github.com/cipher387/osint_stuff_tool_collection#worldwide-events-monitoring
+🔗 https://github.com/cipher387/osint_stuff_tool_collection
 
 CF-Hero is a reconnaissance tool that uses multiple data sources to discover the origin IP addresses of Cloudflare-protected web applications:
 
@@ -51,7 +51,7 @@ Video to Frames. FREE and really quick online tool. Upload a video to extract ke
 
 WhatsApp MCP Server for AI Agents - TypeScript, Baileys and Cloud API:
 
-🔗 https://github.com/heitorcarvalhohlbryzeis6-cloud/whatsapp-mcp-server
+🔗 `https://github.com/heitorcarvalhohlbryzeis6-cloud/whatsapp-mcp-server` (unavailable)
 
 Papra. The minimalistic document archiving platform:
 

@@ -126,7 +126,7 @@ Tree of Thoughts. Deliberate Problem Solving with Large Language Models: https:/
 
 Magic. The first open-source all-in-one AI productivity platform (Generalist AI Agent + Workflow Engine + IM + Online collaborative office system): https://github.com/dtyq/magic
 
-All AI Tools. Browse our complete directory of AI tools with advanced filtering and discover the perfect solution for your needs: https://www.allaitools.dev/tools
+All AI Tools. Browse our complete directory of AI tools with advanced filtering and discover the perfect solution for your needs: `https://www.allaitools.dev/tools` (unavailable)
 
 https://github.com/atlas-bear/osint-ai-guide
 

@@ -23,8 +23,8 @@ This collection contains **23 resources** in **5 sections**.
 | [lk_scraper](https://github.com/jqueguiner/lk_scraper) | An fully configurable linkedin scrape, scrape anything within LinkedIn | [27:19](../timelines/osintech-timeline_27_05.10.2023.md) |
 | [ScrapedIn](https://github.com/dchrastil/ScrapedIn) | A tool to scrape LinkedIn without API restrictions for data reconnaissance | [37:21](../timelines/osintech-timeline_37_14.12.2023.md) |
 | [LinkedInDumper](https://github.com/l4rm4nd/LinkedInDumper) | Python 3 script to dump/scrape/extract company employees from LinkedIn API | [118:35](../timelines/osintech-timeline_118_10.07.2025.md) |
-| [StaffSpy](https://github.com/cullenwatson/StaffSpy) | Staff fetcher library for LinkedIn - obtain experiences, schools, skills & contact info | [170:53](../timelines/osintech-timeline_170_09.07.2026.md) |
-| [Mails/Phones/Any Bulk Scrape & Extractor Pro](https://github.com/peoslsodo/Emails-Phones-Any-Bulk-Scrape-Extractor) | is a powerful tool that allows you to bulk extract email and phone numbers from various social media platforms including Facebook, Twitter, Instagram, LinkedIn, Youtube, Pinterest, TikTok, Tumblr, Dribbble, VK, Discord, ok.ru, Line, Snapchat and any website | [71:53](../timelines/osintech-timeline_71_15.08.2024.md) |
+| StaffSpy (`https://github.com/cullenwatson/StaffSpy`, unavailable) | Staff fetcher library for LinkedIn - obtain experiences, schools, skills & contact info | [170:53](../timelines/osintech-timeline_170_09.07.2026.md) |
+| Mails/Phones/Any Bulk Scrape & Extractor Pro (`https://github.com/peoslsodo/Emails-Phones-Any-Bulk-Scrape-Extractor`, unavailable) | is a powerful tool that allows you to bulk extract email and phone numbers from various social media platforms including Facebook, Twitter, Instagram, LinkedIn, Youtube, Pinterest, TikTok, Tumblr, Dribbble, VK, Discord, ok.ru, Line, Snapchat and any website | [71:53](../timelines/osintech-timeline_71_15.08.2024.md) |
 
 ## 2. Profile Viewing, Contacts, and Activity Timelines
 
@@ -32,7 +32,7 @@ This collection contains **23 resources** in **5 sections**.
 |---|---|---|
 | [Signalhire](https://www.signalhire.com/) | searches and displays phone numbers, emails, and social media profiles like LinkedIn, Facebook, and Twitter, all in one place | [71:43](../timelines/osintech-timeline_71_15.08.2024.md) |
 | [Finding a LinkedIn Profile Owner’s Email](https://recruitryte.com) | Short source note recommending third-party contact databases, including Recruitryte, Amazing Hiring, Prospeo, and SalesQL. Recruitryte is the linked resource. | [87:33](../timelines/osintech-timeline_87_05.12.2024.md) |
-| [LinkedIn Profile Viewer](https://nubela.co/proxycurl/demo/linkedin-profile-viewer) | View a profile photo, full description, and selected experience and education details without a LinkedIn account, as described in the issue. | [91:71](../timelines/osintech-timeline_91_02.01.2025.md) |
+| LinkedIn Profile Viewer (`https://nubela.co/proxycurl/demo/linkedin-profile-viewer`, unavailable) | View a profile photo, full description, and selected experience and education details without a LinkedIn account, as described in the issue. | [91:71](../timelines/osintech-timeline_91_02.01.2025.md) |
 | [LinkdTime](https://github.com/Lucksi/LinkdTime) | Extract dates and times from LinkedIn post, comment, and activity URLs; later coverage also describes timeline generation. | [98:40](../timelines/osintech-timeline_98_20.02.2025.md), [106:23](../timelines/osintech-timeline_106_17.04.2025.md) |
 | [EpsteIn](https://github.com/cfinke/EpsteIn) | See which of your LinkedIn connections appear in the Epstein files | [149:35](../timelines/osintech-timeline_149_12.02.2026.md) |
 

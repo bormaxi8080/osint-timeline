@@ -146,7 +146,7 @@ Plan, delegate, review, and ship without leaving your editor:
 
 **VisorGoose.** Gov-TLD Ollama discovery via CT logs, Shodan, and DNS; detects CVE-2025-63389, cloud proxy takeovers, and RAG/distilled models across 25 government TLD patterns:
 
-🔗 https://github.com/nuclide-research/VisorGoose
+🔗 `https://github.com/nuclide-research/VisorGoose` (unavailable)
 
 **PromptFoo.** Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, Llama, and more. Simple declarative configs with command line and CI/CD integration. Used by OpenAI and Anthropic:
 

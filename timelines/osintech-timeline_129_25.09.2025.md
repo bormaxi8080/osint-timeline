@@ -20,7 +20,7 @@ OSINT of ```Nepal```: https://unishka.substack.com/p/osint-of-nepal
 
 ```Pakistan Sim Details Cnic Records```. Find Pakistani SIM and CNIC details, and track Pakistani mobile numbers with ease: https://pakistandatabase.com/index.php
 
-```Public Records Search Tools```. Court records, marriage records, birth and deaths records, voter records... Many countries have official and free online sources of information that openly publish full names, dates of birth, and information about key moments in people's biographies: https://osintbox.shellwriter.com/
+```Public Records Search Tools```. Court records, marriage records, birth and deaths records, voter records... Many countries have official and free online sources of information that openly publish full names, dates of birth, and information about key moments in people's biographies: `https://osintbox.shellwriter.com/` (unavailable)
 
 ```Explee```. Partially free service for searching companies worldwide (with numerous filters and settings): https://explee.com/
 

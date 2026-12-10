@@ -24,7 +24,7 @@ Compiled from **185 timeline issues published between April 6, 2023 and October 
 
 | Tool | Purpose | Issue |
 |---|---|---|
-| [Telegram Scraper](https://github.com/unnohwn/telegram-scraper) | Collect messages and media through Telethon, with continuous monitoring and export. | 84 |
+| Telegram Scraper (`https://github.com/unnohwn/telegram-scraper`, unavailable) | Collect messages and media through Telethon, with continuous monitoring and export. | 84 |
 | [TeleParser](https://github.com/artmih24/TeleParser) | Parse chats and channels with lemmatization; export to JSON, CSV, and MongoDB. | 71 |
 | [Telegram Post Downloader / TelegramOSINTPolo](https://github.com/Ironship/TelegramOSINTPolo) | Download posts from multiple channels within a selected date range and analyze them using an LLM. | 105 |
 | [TEx — Telegram Explorer](https://github.com/guibacellar/TEx) | Collect and process large volumes of Telegram group data for investigations. | 28 |
@@ -33,7 +33,7 @@ Compiled from **185 timeline issues published between April 6, 2023 and October 
 | [Telegram History Dump](https://github.com/tvdstaaij/telegram-history-dump) | Back up chat history using telegram-cli. | 117 |
 | [Telegram Files](https://github.com/jarvis2f/telegram-files) | Self-hosted file downloader for continuous, unattended operation. | 105 |
 | [V2RayCollector](https://github.com/mrvcoder/V2rayCollector) | Specialized collection of V2Ray configurations from Telegram channels. | 120 |
-| [V2Ray Configurations Hub](https://github.com/eQnz/configs-collector-v2ray) | Collect, process, classify, and deduplicate proxy configurations from public channels. | 121 |
+| V2Ray Configurations Hub (`https://github.com/eQnz/configs-collector-v2ray`, unavailable) | Collect, process, classify, and deduplicate proxy configurations from public channels. | 121 |
 
 ## 3. Investigating Accounts, Activity, and Relationships
 
@@ -43,7 +43,7 @@ Compiled from **185 timeline issues published between April 6, 2023 and October 
 | [SilverTGOSINT](https://github.com/silverxpymaster/silvertgosint) | Collect messages from selected users in groups and analyze their activity. | 108 |
 | [TeleTracker](https://github.com/tsale/TeleTracker) | Python scripts for gathering channel information and sending messages. | 58 |
 | [TGSpyder](https://github.com/Darksight-Analytics/tgspyder) | Telegram OSINT CLI tool by Darksight Analytics. | 141 |
-| [Telegram Checker](https://github.com/unnohwn/telegram-checker) | Check whether an account exists for a phone number and retrieve profile photos and information as JSON. | 87 |
+| Telegram Checker (`https://github.com/unnohwn/telegram-checker`, unavailable) | Check whether an account exists for a phone number and retrieve profile photos and information as JSON. | 87 |
 | [User Scanner](https://github.com/kaifcodec/user-scanner) | Check username availability across platforms, including Telegram. | 141 |
 | [Telephasma](https://github.com/vxshellew/Telephasma) | Analyze gift networks, users, and relationships with channel owners through bio information. | 145 |
 | [TGeocoder](https://github.com/MJCruickshank/TGeocoder) | Extract geographic references from messages and determine event coordinates. | 92 |
@@ -127,7 +127,7 @@ Compiled from **185 timeline issues published between April 6, 2023 and October 
 |---|---|---|
 | [Telegram Join Captcha Bot](https://github.com/J-Rios/TLG_JoinCaptchaBot) | Verify new members using a CAPTCHA and remove those who fail. | 112 |
 | [Samurai](https://github.com/Priler/samurai/tree/main) | Moderation with reports, logs, profanity filtering, AI anti-spam, and NSFW detection. | 150 |
-| [Telegram Reporter Tool](https://github.com/Telegram-Reporter/Telegram-Reporter-Tool) | Automate reporting and provide additional management functions. | 132 |
+| Telegram Reporter Tool (`https://github.com/Telegram-Reporter/Telegram-Reporter-Tool`, unavailable) | Automate reporting and provide additional management functions. | 132 |
 | [Whisper Bot](https://github.com/salatcs/whisper-telegram) | Post messages in public groups whose contents are visible to the sender and a selected recipient. | 142 |
 | [Photo Video Watermark](https://github.com/h1w/photo-video-watermark) | Add watermarks to photos and videos through a bot. | 103 |
 | [Google Drive Telegram Bot](https://github.com/viperadnan-git/google-drive-telegram-bot) | Manage, clone, and upload files to Google Drive. | 57 |
@@ -142,7 +142,7 @@ Compiled from **185 timeline issues published between April 6, 2023 and October 
 | [I-Intelligence — Telegram OSINT](https://www.osinthandbook.com/telegram) | Collection of Telegram tools. | 131 |
 | [Awesome Telegram Resources](https://github.com/ebertti/awesome-telegram) | Collection of Telegram resources. | 140 |
 | [TeleBotList](https://github.com/MoonWalker440/TeleBotList) | Collection of Telegram bot source code on GitHub. | 150 |
-| [GitHub Topic: telegram-channel-scraper](https://github.com/topics/telegram-channel-scraper) | Directory of channel data collection projects. | 115 |
+| GitHub Topic: telegram-channel-scraper (`https://github.com/topics/telegram-channel-scraper`, unavailable) | Directory of channel data collection projects. | 115 |
 | [Country-Specific OSINT Bots](https://airtable.com/appDoj6MX1GxpMJ8e/shrGXOv6HGjLojFfE/tbleF3EFRKW4Uf3Ak) | Telegram bots for country-specific OSINT. | 26 |
 | [OSINT Services and Bots](https://osintbot.gitbook.io/podborka-ssylok-dlya-probiva/boty-telegram-dlya-probiva) | Collection of OSINT services and Telegram bots. | 70 |
 | [FindMini](https://www.findmini.app) | Directory and statistics for Telegram bots and TON mini apps. | 171 |
@@ -164,7 +164,7 @@ In these entries, Telegram serves as an interface or a delivery channel for resu
 | [JAuth](https://github.com/Jipok/Jauth) | Authentication for self-hosted applications through Telegram and SSH. | 144 |
 | [Bandcamp Parser](https://github.com/andrey-rodionov/bandcamp-parser) | Notifications about new music releases. | 146 |
 | [Whiteintel](https://whiteintel.io/) | Monitor Telegram alongside dark web forums and stealer logs to detect compromised accounts. | 151 |
-| [TLDSweep](https://github.com/DarkWebInformer/TLDSweep) | Domain and lookalike registration alerts through Telegram and Discord. | 156 |
+| TLDSweep (`https://github.com/DarkWebInformer/TLDSweep`, unavailable) | Domain and lookalike registration alerts through Telegram and Discord. | 156 |
 | [Freqtrade](https://github.com/freqtrade/freqtrade) | Control a trading bot through Telegram. | 165 |
 | [Birdy-Edwards](https://github.com/jeet-ganguly/birdy-edwards) | Deliver PDF investigation reports to Telegram. | 177 |
 | [Mensarium](https://github.com/NGdust/mensarium) | Assign tasks to a self-hosted AI agent through Telegram. | 184 |

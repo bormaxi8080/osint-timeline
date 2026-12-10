@@ -36,13 +36,13 @@ This collection contains **28 resources** in **6 sections**.
 | [OpenResume](https://github.com/xitanggg/open-resume) | is a powerful open-source resume builder and resume parser. The goal of OpenResume is to provide everyone with free access to a modern professional resume design and enable anyone to apply for jobs with confidence | [14:45](../timelines/osintech-timeline_14_06.07.2023.md) |
 | [Resume Matcher](https://github.com/srbhr/Resume-Matcher) | Improve your resumes with Resume Matcher. Get insights, keyword suggestions and tune your resumes to job descriptions | [122:100](../timelines/osintech-timeline_122_07.08.2025.md) |
 | [self.so](https://www.self.so/) | LinkedIn to Website in one click. Turn your resume/LinkedIn into a professional website | [106:25](../timelines/osintech-timeline_106_17.04.2025.md) |
-| [OSINTers.bio](https://OSINTers.bio) | Portfolio platform for sharing OSINT work and attracting collaborations, freelance work, and employment opportunities. | [98:19](../timelines/osintech-timeline_98_20.02.2025.md) |
+| OSINTers.bio (`https://OSINTers.bio`, unavailable) | Portfolio platform for sharing OSINT work and attracting collaborations, freelance work, and employment opportunities. | [98:19](../timelines/osintech-timeline_98_20.02.2025.md) |
 
 ## 3. Job Boards and Employer Research
 
 | Resource | Description | Sources |
 |---|---|---|
-| [OSINT Jobs Board](https://www.osint-jobs.com/careers/post-a-job) | OSINT-focused job board; the source links to its employer job-posting page. | [28:7](../timelines/osintech-timeline_28_12.10.2023.md) |
+| [OSINT Jobs Board](https://www.osint-jobs.com/post-a-job) | OSINT-focused job board; the source links to its employer job-posting page. | [28:7](../timelines/osintech-timeline_28_12.10.2023.md) |
 | [Bellingcat Careers](https://www.bellingcat.com/about/careers/) | Page for advertised Bellingcat vacancies; availability of individual positions has not been checked. | [41:15](../timelines/osintech-timeline_41_18.01.2024.md) |
 | [THEORG](https://theorg.com/) | Firstly, it is a huge database of information about companies. You can search by industry, country, number of employees and stage of the life cycle. Secondly, a huge database of company employees. Search with dozens of different filters. Thirdly, a huge database of job vacancies (again with numerous filters) | [136:50](../timelines/osintech-timeline_136_13.11.2025.md) |
 | [OSINT HUB FR](https://github.com/Anadema/OSINT-HUB-FR) | OSINT Resources, OSINT Community, OSINT Courses, OSINT Jobs | [134:21](../timelines/osintech-timeline_134_30.10.2025.md) |
@@ -72,5 +72,5 @@ This collection contains **28 resources** in **6 sections**.
 | [Crew Data](https://crewdata.com/search.php) | Search across 120000+ seafarers CV (with last/first names, vessel's names, salaries and other interesting details) | [35:7](../timelines/osintech-timeline_35_30.11.2023.md) |
 | [Signalhire](https://www.signalhire.com/) | searches and displays phone numbers, emails, and social media profiles like LinkedIn, Facebook, and Twitter, all in one place | [71:43](../timelines/osintech-timeline_71_15.08.2024.md) |
 | [Finding a LinkedIn Profile Owner’s Email](https://recruitryte.com) | Short source note recommending third-party contact databases, including Recruitryte, Amazing Hiring, Prospeo, and SalesQL. Recruitryte is the linked resource. | [87:33](../timelines/osintech-timeline_87_05.12.2024.md) |
-| [StaffSpy](https://github.com/cullenwatson/StaffSpy) | Staff fetcher library for LinkedIn - obtain experiences, schools, skills & contact info | [170:53](../timelines/osintech-timeline_170_09.07.2026.md) |
+| StaffSpy (`https://github.com/cullenwatson/StaffSpy`, unavailable) | Staff fetcher library for LinkedIn - obtain experiences, schools, skills & contact info | [170:53](../timelines/osintech-timeline_170_09.07.2026.md) |
 | [CSEUtopia](https://start.me/p/EL84Km/cse-utopia) | CSEUtopia, StartMe page with hundreds Google Custom Search engines. OSINT/Hacking Search, Resumes and Profiles, Facebook/Linkedin, Misc & Social, People & Email & Phone Search, Code & Dev & Tech Search Engines, Resumes & Profiles and more | [124:19](../timelines/osintech-timeline_124_21.08.2025.md) |

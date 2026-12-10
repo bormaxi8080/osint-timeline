@@ -26,7 +26,7 @@ A list of OSINT resources and tools that may be useful when conducting investiga
 
 ```Alfred``` is a advanced OSINT information gathering tool that finds social media accounts based on inputs: 
 
-https://github.com/Abdulbluebird/alfred
+`https://github.com/Abdulbluebird/alfred` (unavailable)
 
 https://github.com/ParrotCoder1/alfredtest
 

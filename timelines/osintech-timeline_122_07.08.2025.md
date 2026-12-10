@@ -146,7 +146,7 @@ However, the TLS 1.2 protocol allows not adding SNI to the client request at all
 In this case, the server must assume a connection to one of the served sites by default. All provider filters tested by the author currently allow requests with missing SNI. Sometimes it is possible to send a fake value for better disguise.
 
 Unfortunately, it is impossible to remove or replace SNI by changing browser settings, even with the help of extensions. This program communicates with the site via connections initialized by ClientHello with a fake ServerName value.
-In order to be able to view pages, the program locally starts a web server that relays responses. Thus, the browser can communicate with the site via the address http://127.0.0.1:10000/
+In order to be able to view pages, the program locally starts a web server that relays responses. Thus, the browser can communicate with the site via the address `http://127.0.0.1:10000/`
 
 https://github.com/stopcenz/fakesni
 

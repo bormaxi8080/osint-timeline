@@ -98,7 +98,7 @@ A monorepo for ```puppeteer-extra```, a modular plugin framework for Puppeteer:
 
 ```Probe codebase of RIPE Atlas```, a global network measuring Internet connectivity and reachability: https://github.com/RIPE-NCC/ripe-atlas-software-probe
 
-[Merliot](https://merliot.io/) Hub is an AI-integrated device hub. What does that mean? It means you can control and interact with your physical devices, your security cameras, your thermometer, seamlessly using natural language from an LLM host such as [Claude Desktop](https://claude.ai/download) or [Cursor](https://cursor.com/). The hub is a gateway between AI and the physical world: https://github.com/merliot/hub
+[Merliot](https://merliot.io/) Hub is an AI-integrated device hub. What does that mean? It means you can control and interact with your physical devices, your security cameras, your thermometer, seamlessly using natural language from an LLM host such as [Claude Desktop](https://claude.ai/download) or [Cursor](https://cursor.com/). The hub is a gateway between AI and the physical world: `https://github.com/merliot/hub` (unavailable)
 
 ```Systemd Pilot```. Desktop application for managing systemd services: https://github.com/mfat/systemd-pilot
 

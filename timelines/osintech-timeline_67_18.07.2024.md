@@ -26,7 +26,7 @@ Copies of American drones for Russia. As a member of the “Marathons of desires
 
 ```Spidy```. The simple, easy to use command line web crawler: https://github.com/rivermont/spidy
 
-```SQL injection``` is, describe some common examples, explain how to find and exploit various kinds of SQL injection vulnerabilities, and summarize how to prevent SQL injection: https://github.com/payloadbox/sql-injection-payload-list
+```SQL injection``` is, describe some common examples, explain how to find and exploit various kinds of SQL injection vulnerabilities, and summarize how to prevent SQL injection: `https://github.com/payloadbox/sql-injection-payload-list` (unavailable)
 
 ```Spy-Pixel```. A spy pixel which can be emedded into web pages or emails: https://github.com/collinsmc23/spy-pixel
 

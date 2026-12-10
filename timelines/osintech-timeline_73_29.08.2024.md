@@ -44,11 +44,11 @@ A good script from [@dutch_osintguy](https://x.com/dutch_osintguy) to build inve
 
 ```SpoofMAC```. Change your MAC address for debugging: https://github.com/feross/SpoofMAC
 
-```Getcontact```. Find info about user by phone number using GetContact API: https://github.com/kovinevmv/getcontact
+```Getcontact```. Find info about user by phone number using GetContact API: `https://github.com/kovinevmv/getcontact` (unavailable)
 
 ```Findsploit```. Find exploits in local and online databases instantly: https://github.com/1N3/Findsploit
 
-```LampScan```. Automated security assessment tool for LAMP/WordPress servers using Nmap, featuring detailed scans, IPv6 support detection and logging of results: https://github.com/IntuitionAmiga/lampscan
+```LampScan```. Automated security assessment tool for LAMP/WordPress servers using Nmap, featuring detailed scans, IPv6 support detection and logging of results: `https://github.com/IntuitionAmiga/lampscan` (unavailable)
 
 ```iSniff-GPS```. Passive sniffing tool for capturing and visualising WiFi location data disclosed by iOS devices: https://github.com/hubert3/iSniff-GPS
 

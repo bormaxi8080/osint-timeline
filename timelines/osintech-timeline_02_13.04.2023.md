@@ -62,9 +62,9 @@ Top 10 SMTP Test Tools to Detect Server Issues & To Test Email Security: https:/
 
 - ```Quidam``` allows you to retrieve information thanks to the forgotten password function of some sites: https://github.com/megadose/Quidam
 
-- ```CertWatcher``` is a tool for capture and tracking certificate transparency logs, using YAML templates based DSL: https://github.com/drfabiocastro/certwatcher
+- ```CertWatcher``` is a tool for capture and tracking certificate transparency logs, using YAML templates based DSL: `https://github.com/drfabiocastro/certwatcher` (unavailable)
 
-- Community curated list of templates for the ```CertWatcher```: https://github.com/drfabiocastro/certwatcher-templates
+- Community curated list of templates for the ```CertWatcher```: `https://github.com/drfabiocastro/certwatcher-templates` (unavailable)
 
 - ```pbgopy``` acts like [pbcopy/pbpaste](https://www.unix.com/man-page/osx/1/pbcopy/) but for multiple devices. It lets you share data across devices like you copy and paste: https://github.com/nakabonne/pbgopy
 

@@ -59,7 +59,7 @@ Your project can be featured here. To collaborate, please send me a private mess
 
 **Profile summary for GitHub.** Visualize GitHub profile stats, including language distribution and commit volume:
 
-🔗 https://profile-summary-for-github.com/
+🔗 https://github.com/tipsy/profile-summary-for-github
 
 **Koodo Reader.** A modern ebook manager and reader with sync and backup capacities for Windows, macOS, Linux, Android, iOS and Web:
 

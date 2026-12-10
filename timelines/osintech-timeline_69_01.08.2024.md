@@ -14,7 +14,7 @@ The ceiling of the lower world is almost always the bottom of the upper.
 
 ```Obsidian OSINT Templates```
 
-by SystemSculpt: https://github.com/SystemSculpt/obsidian_templates
+by SystemSculpt: `https://github.com/SystemSculpt/obsidian_templates` (unavailable)
 
 by WebBreacher: https://github.com/WebBreacher/obsidian-osint-templates
 

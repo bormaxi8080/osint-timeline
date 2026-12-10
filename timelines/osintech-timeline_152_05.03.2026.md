@@ -96,7 +96,7 @@ A live Polymarket map for visualizing geopolitical prediction markets. **Polyg
 
 **CRACKAR.** Advanced Multi-Vector Penetration Testing Tool
 
-🔗 https://github.com/codingcreatively/crackar/tree/main
+🔗 `https://github.com/codingcreatively/crackar/tree/main` (unavailable)
 
 ----
 

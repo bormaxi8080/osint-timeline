@@ -38,7 +38,7 @@ Disclosure. ```Covert Web-to-App Tracking via Localhost on Android```: https://l
 
 **Software Development & APIs:**
 
-```OSRFramework```, the Open Sources Research Framework is a AGPLv3+ project by i3visio focused on providing API and tools to perform more accurate online researches: https://github.com/i3visio/osrframework
+```OSRFramework```, the Open Sources Research Framework is a AGPLv3+ project by i3visio focused on providing API and tools to perform more accurate online researches: https://pypi.org/project/osrframework/
 
 ----
 

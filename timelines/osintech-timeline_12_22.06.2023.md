@@ -17,11 +17,11 @@ How to use PGP keys as an information source in OSINT investigations: https://n
 
 ```TikTok Targeted OSINT Investigations``` (Part 1 - User): https://www.secjuice.com/tiktok-osint-part-1-user/
 
-```FleetMon's open database``` to track ships and ports in real-time: https://www.fleetmon.com/
+```FleetMon's open database``` to track ships and ports in real-time: [FleetMon merged with MarineTraffic](https://support.marinetraffic.com/en/articles/9552991-fleetmon-and-marinetraffic-merge-process-for-former-fleetmon-ais-partners-from-january-2024).
 
 Need to simulate where the sun will form a shade on a building? Try [http://shademap.app](http://shademap.app) that gives you an idea of the shade of a building at any time, date, and year.
 
-If you want to investigate flights, http://radarbox.com helps you track flight and aircraft data in real time.
+If you want to investigate flights, [AirNav Radar](https://www.airnavradar.com/) helps you track flight and aircraft data in real time.
 
 (Cyber_Detective) A few links with instructions how to delete information about yourself from various services:
 - Google Maps support.google.com/websearch/answer/4628134

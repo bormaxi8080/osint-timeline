@@ -58,7 +58,7 @@ This collection contains **27 resources** in **5 sections**.
 
 | Resource | Description | Sources |
 |---|---|---|
-| [Whatsapp Exploit](https://github.com/lichti/whats-spoofing) | to spoofing impersonate of reply message | [59:49](../timelines/osintech-timeline_59_23.05.2024.md) |
+| Whatsapp Exploit (`https://github.com/lichti/whats-spoofing`, unavailable) | to spoofing impersonate of reply message | [59:49](../timelines/osintech-timeline_59_23.05.2024.md) |
 | [WhatsApp Spy](https://github.com/wellrodrig/Whatsapp-Spy) | is an app designed to monitor and log all on-screen texts whenever a user opens WhatsApp / Whatsapp Business. It also supports Instagram and Messenger, sending logs to either Discord or Telegram, without port forwarding | [87:49](../timelines/osintech-timeline_87_05.12.2024.md) |
 | [Graphite](https://www.blackhatethicalhacking.com/news/israeli-spyware-graphite-exploits-whatsapp-0-click-attack-uncovered/) | Cybersecurity researchers at Citizen Lab, a digital rights watchdog based at the University of Toronto, have exposed the use of a highly sophisticated spyware tool named Graphite. Developed by Israeli cybersecurity firm Paragon Solutions, Graphite was deployed to target high-profile individuals, including journalists and human rights activists, by exploiting a zero-day vulnerability in WhatsApp | [103:15](../timelines/osintech-timeline_103_27.03.2025.md) |
 

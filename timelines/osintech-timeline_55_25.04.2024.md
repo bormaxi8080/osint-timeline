@@ -8,7 +8,7 @@ Why do we have a dreams?
 
 ```42 possible steps``` (with links to instructions) you can take to try to deanonymise a social media account: https://sowel.soxoj.com/Instructions/How+to+deanonymize+an+account (part of SOWEL - Socmint Weaknesses Enumeration List) by [Soxoj](https://t.me/soxoj_insides)
 
-```OSINT Resources```. Email Addresses (by CyberDetective): https://osintnewsletter.com/p/osint-resources-for-email-addresses
+```OSINT Resources```. Email Addresses (by CyberDetective): `https://osintnewsletter.com/p/osint-resources-for-email-addresses` (unavailable)
 
 ```Cybersecurity Career Path``` Datasheets: https://github.com/rezaduty/cybersecurity-career-path
 
@@ -58,7 +58,7 @@ A series of methods used to detect kernel shellcode for tencent game safe race 2
 
 ```LLM Scraper``` is a TypeScript library that allows you to convert **any** webpages into structured data using LLMs: https://github.com/mishushakov/llm-scraper
 
-```DarkGPT``` is an OSINT assistant based on GPT-4-200K (recommended use) designed to perform queries on leaked databases, thus providing an artificial intelligence assistant that can be useful in your traditional OSINT processes: https://github.com/luijait/DarkGPT
+```DarkGPT``` is an OSINT assistant based on GPT-4-200K (recommended use) designed to perform queries on leaked databases, thus providing an artificial intelligence assistant that can be useful in your traditional OSINT processes: `https://github.com/luijait/DarkGPT` (unavailable)
 
 ```yt-chat``` is a tool designed to help you summarize any Youtube video: https://github.com/Fonction-Labs/yt-chat
 

@@ -58,7 +58,7 @@ A list of OSINT tools and resources that may be useful to you when conducting in
 
 ```PugRecon```. Search by 1.6 billion subdomains scrapped from multiple public (and private) sources: https://dash.pugrecon.celes.in/
 
-```Nuclei Disaster Worldwide Map```. Power reactor locations, known locations of nuclear weapons, states with nuclear weapons, declassified US nuclear targets: https://nucleardisastermap.com
+```Nuclei Disaster Worldwide Map```. Power reactor locations, known locations of nuclear weapons, states with nuclear weapons, declassified US nuclear targets: `https://nucleardisastermap.com` (unavailable)
 
 ----
 

@@ -18,7 +18,7 @@ The world is running out of mackerel.
 
 A list of OSINT resources and tools that may be useful to you when conducting investigations related to the ```Democratic People's Republic of Korea``` (DPRK): https://github.com/paulpogoda/OSINT-Tools-North-Korea
 
-```Instagram OSINT```. Cheatsheet by Offensive Security. Tips, tricks and command line tools: https://cheatsheet.haax.fr/open-source-intelligence-osint/platforms-hunting/instagram/
+```Instagram OSINT```. Cheatsheet by Offensive Security. Tips, tricks and command line tools: `https://cheatsheet.haax.fr/open-source-intelligence-osint/platforms-hunting/instagram/` (unavailable)
 
 ```Digital Forensics Lab```. Interactive Digital Forensics Labs, Linux-Centric Lab Environment, Visual Learning Support, Holistic Coverage, Open Source Tools: https://github.com/frankwxu/digital-forensics-lab
 

@@ -115,7 +115,7 @@ Open-Source Intelligence or OSINT: **You Can’t Hide on Telegram**
 
 **MF0-1984** is a **local-first** single-page app for multi-provider LLM chat, structured workflows (Intro / Access / Rules / Help), a **Memory tree** (3D graph over SQLite), **themes** and dialogs, **analytics**, **favorites**, and **project profile** backup/restore (`.mf` bundles)
 
-🔗 https://github.com/PavelMuntyan/MF0-1984
+🔗 `https://github.com/PavelMuntyan/MF0-1984` (unavailable)
 
 **Cognee** is an open-source knowledge engine that lets you ingest data in any format or structure and continuously learns to provide the right context for AI agents. It combines vector search, graph databases and cognitive science approaches to make your documents both searchable by meaning and connected by relationships as they change and evolve
 
@@ -127,7 +127,7 @@ Open-Source Intelligence or OSINT: **You Can’t Hide on Telegram**
 
 **Pattern8.** Enforce zero-trust rules for AI agents to prevent hallucinations, unsafe actions, and policy bypasses
 
-🔗 https://github.com/NVFivem/pattern8
+🔗 `https://github.com/NVFivem/pattern8` (unavailable)
 
 **Multica.** The open-source managed agents platform. Turn coding agents into real teammates — assign tasks, track progress, compound skills
 

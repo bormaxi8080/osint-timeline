@@ -80,9 +80,9 @@ Guide. ```How to use Facebook``` for OSINT investigations: https://www.authentic
 
 ```PicDetective```. New reverse image search engine. Good in exact matches searches: https://picdetective.com/
 
-```Financial OSINT```. Guide to tracing corporate assets & networks. Foundational theory and ethical-legal framework, Applied methodology: step-by-step practical implementation, Verification and analysis for reporting, Practice and resources: https://spotlight.ebu.ch/p/guide-tracing-corporate-assets
+```Financial OSINT```. Guide to tracing corporate assets & networks. Foundational theory and ethical-legal framework, Applied methodology: step-by-step practical implementation, Verification and analysis for reporting, Practice and resources: `https://spotlight.ebu.ch/p/guide-tracing-corporate-assets` (unavailable)
 
-```Tracking digital footprints``` with username and alias correlation. Initial scan (Username enumeration), Visual correlation (Profile picture pivot), Content/pattern analysis (Digital footprinting), Data visualization, AI Assistance in analysis: https://spotlight.ebu.ch/p/tracking-digital-footprints-with
+```Tracking digital footprints``` with username and alias correlation. Initial scan (Username enumeration), Visual correlation (Profile picture pivot), Content/pattern analysis (Digital footprinting), Data visualization, AI Assistance in analysis: `https://spotlight.ebu.ch/p/tracking-digital-footprints-with` (unavailable)
 
 ----
 

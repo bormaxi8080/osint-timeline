@@ -94,7 +94,7 @@ BrewKit. Container-native build system. Meaning that BrewKit is a **single tool
 
 Probe codebase of RIPE Atlas, a global network measuring Internet connectivity and reachability: https://github.com/RIPE-NCC/ripe-atlas-software-probe
 
-[Merliot](https://merliot.io/) Hub is an AI-integrated device hub. What does that mean? It means you can control and interact with your physical devices, your security cameras, your thermometer, seamlessly using natural language from an LLM host such as [Claude Desktop](https://claude.ai/download) or [Cursor](https://cursor.com/). The hub is a gateway between AI and the physical world: https://github.com/merliot/hub
+[Merliot](https://merliot.io/) Hub is an AI-integrated device hub. What does that mean? It means you can control and interact with your physical devices, your security cameras, your thermometer, seamlessly using natural language from an LLM host such as [Claude Desktop](https://claude.ai/download) or [Cursor](https://cursor.com/). The hub is a gateway between AI and the physical world: `https://github.com/merliot/hub` (unavailable)
 
 Systemd Pilot. Desktop application for managing systemd services: https://github.com/mfat/systemd-pilot
 
@@ -109,7 +109,7 @@ KDiskMark is an HDD and SSD benchmark tool with a very friendly graphical user 
 Download: https://snapcraft.io/kdiskmark
 
 Unfortunately, it is impossible to remove or replace SNI by changing browser settings, even with the help of extensions. This program communicates with the site via connections initialized by ClientHello with a fake ServerName value.
-In order to be able to view pages, the program locally starts a web server that relays responses. Thus, the browser can communicate with the site via the address http://127.0.0.1:10000/
+In order to be able to view pages, the program locally starts a web server that relays responses. Thus, the browser can communicate with the site via the address `http://127.0.0.1:10000/`
 
 https://github.com/stopcenz/fakesni
 
@@ -188,7 +188,7 @@ An evolving how-to guide for securing a Linux server: https://github.com/imthena
 
 Dufs - A file server that supports static serving, uploading, searching, accessing control, webdav: https://github.com/sigoden/dufs
 
-HexVPN is a Python script that sets up a VPN connection using Riseup's VPN service. It fetches the necessary client certificates and VPN gateway configurations, measures latency to select the fastest gateway, and updates the configuration file accordingly: https://github.com/HexBuddy/HexVPN
+HexVPN is a Python script that sets up a VPN connection using Riseup's VPN service. It fetches the necessary client certificates and VPN gateway configurations, measures latency to select the fastest gateway, and updates the configuration file accordingly: `https://github.com/HexBuddy/HexVPN` (unavailable)
 
 Project Calico is an open-source project with an active development and user community. Calico Open Source has grown to be the most widely adopted solution for container networking and security, powering 8M+ nodes daily across 166 countries: https://github.com/projectcalico/calico
 

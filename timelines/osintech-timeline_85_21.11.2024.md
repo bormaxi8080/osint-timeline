@@ -28,7 +28,7 @@ Open Data and sources for OSINT in ```Tajikistan```: https://github.com/paulpogo
 
 ```NAPALM FTP Indexer``` lets you search and download files located on public FTP servers: https://www.searchftps.net/
 
-```FTP Miner```. An FTP search engine scraper, currently the following search engines: https://github.com/issarapong/FTP-Miner
+```FTP Miner```. An FTP search engine scraper, currently the following search engines: `https://github.com/issarapong/FTP-Miner` (unavailable)
 
 ```emp3r0r```. Linux/Windows post-exploitation framework made by linux user: https://github.com/jm33-m0/emp3r0r
 

@@ -41,7 +41,7 @@ Only things you can **open, verify, and actually use**.
 
 **GlobalCVE.** A unified, open-source hub for global vulnerability intelligence. Built for clarity, collaboration, and security
 
-🔗 https://globalcve.xyz/
+🔗 `https://globalcve.xyz/` (unavailable)
 
 ----
 
@@ -125,7 +125,7 @@ Is Your Site Agent-Ready? Scan your website to see how ready it is for AI agents
 
 **OnionClaw.** Provide AI agents with full Tor network access and dark web data through a zero-config OpenClaw skill or standalone tool
 
-🔗 https://github.com/christinminor459/OnionClaw
+🔗 `https://github.com/christinminor459/OnionClaw` (unavailable)
 
 ----
 

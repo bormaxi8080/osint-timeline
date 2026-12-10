@@ -22,7 +22,7 @@ There is such a thing called a countdown. For some it turns on at 50, for others
 
 ```Study```. When we see what others do, our brain sees not what we see, but what we expect: https://medicalxpress.com/news/2023-11-brain.html
 
-```Fav-up```. IP lookup by favicon using Shodan: https://hakin9.org/fav-up-ip-lookup-by-favicon-using-shodan/
+```Fav-up```. IP lookup by favicon using Shodan: `https://hakin9.org/fav-up-ip-lookup-by-favicon-using-shodan/` (unavailable)
 
 ```Google search bad```. What to do: https://medium.com/@cyb_detective/google-search-bad-what-to-do-fc1061d3a1ce
 

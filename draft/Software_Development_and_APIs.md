@@ -51,7 +51,7 @@ Kreuzberg. A text extraction library supporting PDFs, images, office documents a
 
 Lingui. A readable, automated, and optimized (3 kb) internationalization for JavaScript: https://github.com/lingui/js-lingui?tab=readme-ov-file
 
-OSRFramework, the Open Sources Research Framework is a AGPLv3+ project by i3visio focused on providing API and tools to perform more accurate online researches: https://github.com/i3visio/osrframework
+OSRFramework, the Open Sources Research Framework is a AGPLv3+ project by i3visio focused on providing API and tools to perform more accurate online researches: https://pypi.org/project/osrframework/
 
 pythontk is a collection of backend utilities for Python: https://github.com/m3trik/pythontk
 
@@ -121,7 +121,7 @@ Cloudproxy. Hide your scrapers IP behind the cloud. Provision proxy servers acro
 
 SlateDB. A cloud native embedded storage engine built on object storage: https://github.com/slatedb/slatedb
 
-DeltaBase. A lightweight, comprehensive solution for managing delta tables built on polars and deltalake: https://github.com/uname-n/deltabase
+DeltaBase. A lightweight, comprehensive solution for managing delta tables built on polars and deltalake: `https://github.com/uname-n/deltabase` (unavailable)
 
 Posting. Posting is an HTTP client, not unlike Postman and Insomnia. As a TUI application, it can be used over SSH and enables efficient keyboard-centric workflows. Your requests are stored locally in simple YAML files, so they're easy to read and version control: https://github.com/darrenburns/posting
 

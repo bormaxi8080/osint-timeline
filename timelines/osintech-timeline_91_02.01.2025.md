@@ -68,7 +68,7 @@ Azerbaijan Airlines flight J28243 crashed near Aktau, Kazakhstan, on 25 Decembe
 
 **New from CyberDetective:**
 
-```Linkedin Profile Viewer```. Free shows profile picture and description in full + some information about experience and education. Useful for those who do not have a Linkedin account: https://nubela.co/proxycurl/demo/linkedin-profile-viewer
+```Linkedin Profile Viewer```. Free shows profile picture and description in full + some information about experience and education. Useful for those who do not have a Linkedin account: `https://nubela.co/proxycurl/demo/linkedin-profile-viewer` (unavailable)
 
 ----
 

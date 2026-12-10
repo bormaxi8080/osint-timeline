@@ -18,7 +18,7 @@ If everyone around you lies and sells instead of making things, it means that th
 
 **OSINT Tools, Services and Investigations:**
 
-```Telegram Scraper```. A powerful Python script that allows you to scrape messages and media from Telegram channels using the Telethon library. Features include real-time continuous scraping, media downloading, and data export capabilities: https://github.com/unnohwn/telegram-scraper
+```Telegram Scraper```. A powerful Python script that allows you to scrape messages and media from Telegram channels using the Telethon library. Features include real-time continuous scraping, media downloading, and data export capabilities: `https://github.com/unnohwn/telegram-scraper` (unavailable)
 
 ```GoSearch```. OSINT tool for searching usernames across social networks, written in Go: https://github.com/ibnaleem/gosearch
 
@@ -56,7 +56,7 @@ A collection of ```Flipper Zero stuff```: https://github.com/rf-bandit/flipperze
 
 **New from CyberDetective:**
 
-Superbolt. A new tool from GrayLark allows to geolocate a photo by very small details (a window corner, a trash can, a bush on the sidewalk, etc.). So far only works for San Francisco, but many other cities are ahead: https://superbolt.web.app
+Superbolt. A new tool from GrayLark allows to geolocate a photo by very small details (a window corner, a trash can, a bush on the sidewalk, etc.). So far only works for San Francisco, but many other cities are ahead: [Graylark product documentation](https://graylark.net/raven/capabilities)
 
 ```Wayback Machine Telegram Collection Search```: 597,269,554 Telegram (t me) pages, ability to find deleted content, ability to see all search results (not just a small portion, as in Google), advanced search filters: web.archive.org/collection-search/telegram/
 

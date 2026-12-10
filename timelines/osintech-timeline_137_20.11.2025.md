@@ -20,7 +20,7 @@ https://www.tesari.ai
 
 ```OSINT Analysis Intelligence Report Writing``` by Nico Dekens: https://www.dutchosintguy.com/post/osint-analysis-intelligence-report-writing
 
-```Investigating on Signal```. Signal architecture, Inspecting Signal user profiles, Inspecting the Signal phone number, Advanced Signal phone number investigation techniques, Inspecting Signal username, Users behavioral pattern analysis, Start a new chat by username, Inspecting the Signal profile icon, Signal groups, Advanced group investigation techniques, Operational security for an OSINT analyst when inspecting Signal: https://www.authentic8.com/blog/investigating-signal
+```Investigating on Signal```. Signal architecture, Inspecting Signal user profiles, Inspecting the Signal phone number, Advanced Signal phone number investigation techniques, Inspecting Signal username, Users behavioral pattern analysis, Start a new chat by username, Inspecting the Signal profile icon, Signal groups, Advanced group investigation techniques, Operational security for an OSINT analyst when inspecting Signal: `https://www.authentic8.com/blog/investigating-signal` (unavailable)
 
 ```Maritime intelligence tips``` from OSINT expert Rae Baker. OSINT tips for investigating maritime vessels, OSINT tips for investigating ports: https://www.authentic8.com/blog/maritime-osint-rae-baker
 
@@ -38,7 +38,7 @@ https://www.tesari.ai
 
 ```Predicta Search```. Uncover a person's entire digital footprint from a single ID (email, phone, name, or username). This powerful Reverse Lookup tool instantly scans 100+ networks and websites, providing detailed, real-time reports: https://www.predictasearch.com/
 
-```Where Is This Photo?``` A free AI Photo Locator and Image Location Finder that uses advanced AI to analyze visual elements (landmarks, architecture, vegetation) and determine where any photo was taken, even without GPS metadata: https://www.whereisthisphoto.com/
+```Where Is This Photo?``` A free AI Photo Locator and Image Location Finder that uses advanced AI to analyze visual elements (landmarks, architecture, vegetation) and determine where any photo was taken, even without GPS metadata: `https://www.whereisthisphoto.com/` (unavailable)
 
 ```OSINT Toolkit```. Wayback Collector & URL Checker: https://github.com/Frib1t/osint-wayback-collector
 
@@ -54,7 +54,7 @@ https://www.tesari.ai
 
 **Universal Search & AI:**
 
-```Structured Prompt Builder```. A lightweight, browser‑first tool for designing well‑structured AI prompts with a clean UI, live previews, a local Prompt Library, and optional Gemini‑powered prompt optimization: https://github.com/Siddhesh2377/structured-prompt-builder
+```Structured Prompt Builder```. A lightweight, browser‑first tool for designing well‑structured AI prompts with a clean UI, live previews, a local Prompt Library, and optional Gemini‑powered prompt optimization: `https://github.com/Siddhesh2377/structured-prompt-builder` (unavailable)
 
 ```Pretty Prompt```. Grammarly for Prompting. Turn any text into perfect prompts: https://www.pretty-prompt.com/
 
@@ -88,7 +88,7 @@ Official specification for Token-Oriented Object Notation: https://github.com/to
 
 **New from CyberDetective:**
 
-```Investigating on Bluesky```. What is the Bluesky platform, Investigating Bluesky accounts, Bluesky account identifiers, Account join date, Bluesky profile and header images, Profile bio, Using Google dorks to search within Bluesky: https://www.authentic8.com/blog/investigating-bluesky
+```Investigating on Bluesky```. What is the Bluesky platform, Investigating Bluesky accounts, Bluesky account identifiers, Account join date, Bluesky profile and header images, Profile bio, Using Google dorks to search within Bluesky: `https://www.authentic8.com/blog/investigating-bluesky` (unavailable)
 
 ----
 

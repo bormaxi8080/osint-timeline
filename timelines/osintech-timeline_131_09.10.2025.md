@@ -21,7 +21,7 @@ Halo
 **OSINT Tools, Services and Investigations:**
 
 ```Social Finder```. Open source tool (based on Sherlock) to search for a person's account on thousands of social networks by first and last name.
-Online tool: https://lovedy.org/
+Online tool: `https://lovedy.org/` (unavailable)
 Github repo: https://github.com/MattiaPasti/Social-Finder
 
 ```Meta.Narka``` is a tool for in-depth analysis of web page metadata. It's main focus is datestamping assets that build up a page: https://meta.narka.io/analyze
@@ -72,7 +72,7 @@ Simple Flipper Zero nRF24 jammer for the 2.4Ghz spectrum: https://github.com/huu
 
 ```HashCut```. Free online tool for making YouTube video annotations. Select a video clip, add text or a sticker to it, and share the link with someone (no registration required): https://www.hashcut.com/
 
-```OSINT MOE```. An online tool that collects data about people, companies, and topics of interest using AI and visualizes this information in the form of a graph. Very fast and in-depth data processing. Free demo: https://osint.moe/
+```OSINT MOE```. An online tool that collects data about people, companies, and topics of interest using AI and visualizes this information in the form of a graph. Very fast and in-depth data processing. Free demo: `https://osint.moe/` (unavailable)
 
 ```List of socmint tools by I-intelligence```. Resources for information gathering on Facebook, Instagram, Twitter, Telegram, BlueSky, Mastodon, Vkontakte and other popular social media platforms: https://www.osinthandbook.com/facebook
 

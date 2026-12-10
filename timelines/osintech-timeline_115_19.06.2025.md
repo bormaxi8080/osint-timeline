@@ -70,7 +70,7 @@ Inevitable Death.
 
 **New from GitHub Community:**
 
-```GitHub topics for Telegram Channels``` Scraping: https://github.com/topics/telegram-channel-scraper
+```GitHub topics for Telegram Channels``` Scraping: `https://github.com/topics/telegram-channel-scraper` (unavailable)
 
 ----
 

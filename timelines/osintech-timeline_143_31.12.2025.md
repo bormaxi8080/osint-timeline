@@ -35,11 +35,11 @@ https://www.molfar.institute/en/analytics/registers/
 
 ```OSINT Anonymous```. Creation of Fake Identity - Social Profile Privacy Settings - Creation of Work Environment: https://github.com/CScorza/OSINTAnonymous
 
-```osintr```. OSINT tool for researching targets based on Email Address or Username using SerperDev, Firecrawl, HIBP & OSINT Industries APIs, and OpenAI GPT for data analysis: https://github.com/bellyfat/osintr
+```osintr```. OSINT tool for researching targets based on Email Address or Username using SerperDev, Firecrawl, HIBP & OSINT Industries APIs, and OpenAI GPT for data analysis: `https://github.com/bellyfat/osintr` (unavailable)
 
 ```GhostIG```. A lightweight and efficient command-line tool for gathering publicly available Instagram profile intelligence: https://github.com/fawadqureshi007/ghostig
 
-```CyberFind```. A next-generation OSINT reconnaissance tool designed for cybersecurity professionals, penetration testers, and digital investigators. Search for users across 200+ platforms with speed and accuracy: https://github.com/vazor-code/cyber-find
+```CyberFind```. A next-generation OSINT reconnaissance tool designed for cybersecurity professionals, penetration testers, and digital investigators. Search for users across 200+ platforms with speed and accuracy: `https://github.com/vazor-code/cyber-find` (unavailable)
 
 ```Emora``` is an OSINT tool like sherlock but with a GUI, which search for accounts by username across social networks: https://github.com/idefasoft/Emora-Project
 
@@ -47,15 +47,15 @@ https://www.molfar.institute/en/analytics/registers/
 
 ```LeakScope```. An all-in-one Shodan & ZoomEye supported tool to search, browse, preview and dump data leakage across 20+ services. Pulls real exposure straight from the sources instead of guessing. Drop it into your workflow and watch it surface leaks you won't find anywhere else: https://github.com/GainSec/LeakScope
 
-```LeakTor```. A blazingly fast secrets scanner with validation capabilities: https://github.com/reschjonas/leaktor
+```LeakTor```. A blazingly fast secrets scanner with validation capabilities: `https://github.com/reschjonas/leaktor` (unavailable)
 
-```Web Traffic Simulator```. Simulate realistic web traffic patterns for testing and research to improve application performance and identify traffic handling weaknesses: https://github.com/nitinsau000/web_traffic_simulator
+```Web Traffic Simulator```. Simulate realistic web traffic patterns for testing and research to improve application performance and identify traffic handling weaknesses: `https://github.com/nitinsau000/web_traffic_simulator` (unavailable)
 
 ----
 
 **Universal Search & AI:**
 
-```God-Eye```. AI-powered subdomain enumeration tool with local LLM analysis via Ollama - 100% private, zero API costs: https://github.com/Vyntral/god-eye
+```God-Eye```. AI-powered subdomain enumeration tool with local LLM analysis via Ollama - 100% private, zero API costs: `https://github.com/Vyntral/god-eye` (unavailable)
 
 ----
 

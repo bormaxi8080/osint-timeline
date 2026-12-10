@@ -224,9 +224,9 @@
   
   > Token Limit. Monitor how many tokens your code and configs consume in AI tools. Set budgets and get alerts when limits are hit: https://github.com/azat-io/token-limit
 
-- [All AI Tools.](https://www.allaitools.dev/tools)
+- All AI Tools. (`https://www.allaitools.dev/tools`, unavailable)
   
-  > All AI Tools. Browse our complete directory of AI tools with advanced filtering and discover the perfect solution for your needs: https://www.allaitools.dev/tools
+  > All AI Tools. Browse our complete directory of AI tools with advanced filtering and discover the perfect solution for your needs: `https://www.allaitools.dev/tools` (unavailable)
 
 - [Blinko.](https://github.com/blinkospace/blinko)
   

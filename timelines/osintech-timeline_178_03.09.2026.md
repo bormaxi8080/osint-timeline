@@ -87,7 +87,7 @@ Your project can be featured here. To collaborate, please send me a private mess
 
 **AIPass.** Persistent Agent Workspace - AI agents that remember, collaborate, and never start from zero:
 
-🔗 https://github.com/AIOSAI/AIPass
+🔗 `https://github.com/AIOSAI/AIPass` (unavailable)
 
 **Claude Meter.** macOS menu bar app for tracking Claude.ai plan usage in real-time. Monitor 5-hour session, 7-day weekly, and Sonnet-specific limits with color-coded indicators and smart notifications:
 
@@ -131,7 +131,7 @@ ZG. ZvecGrep is a Local-first search across your workspace, built for humans and
 
 **LatticeDB.** Embedded single-file knowledge graph database with vector search and full-text search for AI/RAG apps:
 
-🔗 https://github.com/jeffhajewski/latticedb§
+🔗 https://github.com/jeffhajewski/latticedb
 
 ----
 

@@ -33,7 +33,7 @@ GitHub: https://github.com/piplcom
 
 ```AD-AssessmentKit```. Contains a collection of Bash scripts designed for comprehensive security audits and network mapping of Active Directory (AD) environments. The scripts automate various tasks including LDAP querying, Kerberos ticket analysis, SMB enumeration, and exploitation of known vulnerabilities like Zerologon and PetitPotam: https://github.com/emrekybs/AD-AssessmentKit
 
-```MITMonster```. A monster cheatsheet on MITM attacks: https://github.com/wearecaster/MITMonster
+```MITMonster```. A monster cheatsheet on MITM attacks: `https://github.com/wearecaster/MITMonster` (unavailable)
 
 ----
 

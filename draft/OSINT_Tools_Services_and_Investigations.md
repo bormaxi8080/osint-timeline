@@ -109,7 +109,7 @@ Multi Checkers (Hma/Hulu/Spotify/Call of duty/Instagram/smtp2go/VyprVpn) in One 
 
 FileHunt. Search query builder for finding sensitive files on Google, DuckDuckGo, Bing, Yandex and Baidu. 
 Online tool: https://filehunt.3kh0.net/
-Github repo with source code: https://github.com/3kh0/filehuntv
+Github repo with source code: `https://github.com/3kh0/filehuntv` (unavailable)
 
 jshunter is a command-line tool designed for analyzing JavaScript files and extracting endpoints. This tool specializes in identifying sensitive data, such as API endpoints and potential security vulnerabilities, making it an essential resource for and bug bounty hunters and security researchers: https://github.com/cc1a2b/jshunter
 
@@ -145,7 +145,7 @@ img2table is a table identification and extraction Python Library for PDF and im
 
 DShell is a network forensic analysis framework: https://github.com/USArmyResearchLab/Dshell
 
-https://github.com/Abdulbluebird/alfred
+`https://github.com/Abdulbluebird/alfred` (unavailable)
 
 https://github.com/ParrotCoder1/alfredtest
 
@@ -153,7 +153,7 @@ Criminal OSINT. List of tool for searching criminal, prison, missing persons, mo
 
 A list of OSINT resources and tools that may be useful to you when conducting investigations related to the Democratic People's Republic of Korea (DPRK): https://github.com/paulpogoda/OSINT-Tools-North-Korea
 
-Instagram OSINT. Cheatsheet by Offensive Security. Tips, tricks and command line tools: https://cheatsheet.haax.fr/open-source-intelligence-osint/platforms-hunting/instagram/
+Instagram OSINT. Cheatsheet by Offensive Security. Tips, tricks and command line tools: `https://cheatsheet.haax.fr/open-source-intelligence-osint/platforms-hunting/instagram/` (unavailable)
 
 Digital Forensics Lab. Interactive Digital Forensics Labs, Linux-Centric Lab Environment, Visual Learning Support, Holistic Coverage, Open Source Tools: https://github.com/frankwxu/digital-forensics-lab
 
@@ -263,7 +263,7 @@ Romania OSINT Tools. People Search, Personal data, Maps, Land/Property records, 
 
 SpoonBill. A service that tracks updates to social media profiles, notifying you of changes in bios, names, and links, keeping you informed about your network: https://spoonbill.io/
 
-Pastebin Search. This script allows you to quickly search for terms on Pastebin using various search engines. It supports multiple browsers and handles special characters in search terms by URL encoding them: https://github.com/byfranke/PastebinSearch
+Pastebin Search. This script allows you to quickly search for terms on Pastebin using various search engines. It supports multiple browsers and handles special characters in search terms by URL encoding them: `https://github.com/byfranke/PastebinSearch` (unavailable)
 
 XCancel. Anonymous Twitter (X) search tool: https://xcancel.com/
 
@@ -316,7 +316,7 @@ DarkScrape. OSINT Tool For Scraping Dark Websites: https://github.com/itsmehacke
 
 Awesome Threat Detection and Hunting. A curated list of awesome threat detection and hunting resources: https://github.com/0x4D31/awesome-threat-detection
 
-V2Ray Configurations Hub is a cutting-edge, fully automated platform designed to collect, process, and distribute high-quality V2Ray configurations. Powered by intelligent algorithms, it systematically gathers **Vmess**, **Vless**, **Shadowsocks**, **Trojan**, **Hysteria2**, **TUIC**, and **Reality** configurations from publicly accessible Telegram channels. The platform categorizes configurations based on open and closed ports, eliminates duplicates, resolves addresses using IP addresses, and updates configuration titles to reflect server and protocol properties, including network type, security type, IP address, port, and associated country. With over 10,000 configurations spanning 100+ countries, it ensures reliable, secure, and optimized connections for users worldwide: https://github.com/eQnz/configs-collector-v2ray
+V2Ray Configurations Hub is a cutting-edge, fully automated platform designed to collect, process, and distribute high-quality V2Ray configurations. Powered by intelligent algorithms, it systematically gathers **Vmess**, **Vless**, **Shadowsocks**, **Trojan**, **Hysteria2**, **TUIC**, and **Reality** configurations from publicly accessible Telegram channels. The platform categorizes configurations based on open and closed ports, eliminates duplicates, resolves addresses using IP addresses, and updates configuration titles to reflect server and protocol properties, including network type, security type, IP address, port, and associated country. With over 10,000 configurations spanning 100+ countries, it ensures reliable, secure, and optimized connections for users worldwide: `https://github.com/eQnz/configs-collector-v2ray` (unavailable)
 
 Telegram Message Forwarder Bot. A telegram bot to forward messages automatically when they arrived: https://github.com/viperadnan-git/telegram-message-forwarder-bot
 
@@ -396,7 +396,7 @@ Ferox Buster. A fast, simple, recursive content discovery tool written in Rust: 
 
 Matkap is intended for educational and research purposes only. This tool is designed to help cybersecurity professionals analyze and understand Telegram bot interactions, particularly those that may pose security risks: https://github.com/0x6rss/matkap
 
-Clear My Spam is an open source and mobile friendly Ruby on Rails app designed to declutter your Gmail inbox, with an emphasis on simplicity, usability, and security: https://github.com/jonathanchen7/clearmyspam
+Clear My Spam is an open source and mobile friendly Ruby on Rails app designed to declutter your Gmail inbox, with an emphasis on simplicity, usability, and security: `https://github.com/jonathanchen7/clearmyspam` (unavailable)
 
 Mindmap Generator. An intelligent document analysis tool that uses Large Language Models to generate comprehensive, hierarchical mindmaps from any text document: https://github.com/Dicklesworthstone/mindmap-generator
 
@@ -408,7 +408,7 @@ OSINT Tutorials. Cybercrime, Cryptocurrencies, Dating, Darkweb, Search engines, 
 
 Meawfy is a web app that lets you comb through the massive number of files on [Mega.nz](http://mega.nz/) using intelligent crawler technology. Find everything from educational resources to open source software to documentaries, using Meawfy’s intelligent crawlers that make it the most advanced and comprehensive file search engine for [Mega.nz](http://mega.nz/) on the web. Try it out yourself here: [https://meawfy.com/](https://meawfy.com/)
 
-Email Permulator. Enter first name, last name, maiden name, nickname, date of birth, custom email domain and other parameters to generate possible emails variations for person of interest [app](https://app--ethereal-mail-9717472e.base44.app/)
+Email Permulator. Enter first name, last name, maiden name, nickname, date of birth, custom email domain and other parameters to generate possible emails variations for person of interest app (`https://app--ethereal-mail-9717472e.base44.app/`, unavailable)
 
 iKnowWhatYouDownload. Monitors BitTorrent activity by IP, showing what content is being downloaded: https://iknowwhatyoudownload.com/ru/peer/
 
@@ -590,7 +590,7 @@ PhatCrack - Modern web-based distributed hashcracking solution, built on [hashca
 
 BlueToolkit is an extensible Bluetooth Classic vulnerability testing framework that helps uncover new and old vulnerabilities in Bluetooth-enabled devices. Could be used in the vulnerability research, penetration testing and bluetooth hacking. We also collected and classified Bluetooth vulnerabilities in an "Awesome Bluetooth Security" way: https://github.com/sgxgsx/BlueToolkit
 
-Whatsapp Exploit to spoofing impersonate of reply message: https://github.com/lichti/whats-spoofing
+Whatsapp Exploit to spoofing impersonate of reply message: `https://github.com/lichti/whats-spoofing` (unavailable)
 
 ext Watermark - allows invisible watermarking of text and invisible encrypted messages. Uses 17 different invisible characters as HEX + delimiter. Includes encoder, decoder, spammer and other tools‬⁨⁠⁪⁢⁠⁪⁩⁠​⁪⁠⁪⁩⁠​‎⁠‎­⁠‎⁬⁠⁩‍⁠⁪⁮⁠​⁩⁠‎⁬⁠​⁨⁠​⁬⁠⁪⁮⁠​‬⁠​‬⁠⁪⁩⁠⁪‬⁠‎⁬⁠⁪‍⁠​‬⁠‎⁬⁠⁨⁯⁠‎‍⁠: https://github.com/jaceddd/text_watermark
 
@@ -668,7 +668,7 @@ Conpass will get all domain users and try a list of password provided in a pass
 
 Malice's mission is to be a free open source version of VirusTotal that anyone can use at any scale from an independent researcher to a fortune 500 company: https://github.com/maliceio/malice
 
-Phantom - A multi-platform HTTP(S) Reverse Shell Server and Client in Python 3: https://github.com/EONRaider/BCA-Phantom
+Phantom - A multi-platform HTTP(S) Reverse Shell Server and Client in Python 3: `https://github.com/EONRaider/BCA-Phantom` (unavailable)
 
 PingRAT - PingRAT secretly passes C2 traffic through firewalls using ICMP payloads: https://github.com/umutcamliyurt/PingRAT
 
@@ -751,7 +751,7 @@ Universal feed parser: https://pythonhosted.org/feedparser/
 
 Spidy - The simple, easy to use command line web crawler: https://github.com/rivermont/spidy
 
-SQL injection is, describe some common examples, explain how to find and exploit various kinds of SQL injection vulnerabilities, and summarize how to prevent SQL injection: https://github.com/payloadbox/sql-injection-payload-list
+SQL injection is, describe some common examples, explain how to find and exploit various kinds of SQL injection vulnerabilities, and summarize how to prevent SQL injection: `https://github.com/payloadbox/sql-injection-payload-list` (unavailable)
 
 Spy-Pixel - A spy pixel which can be emedded into web pages or emails: https://github.com/collinsmc23/spy-pixel
 
@@ -833,13 +833,13 @@ Raven - This app uses APIs and web scraping to fetch news articles: https://gith
 
 Aduana - Frontera backend to guide a crawl using PageRank, HITS or other ranking algorithms based on the link structure of the web graph, even when making big crawls (one billion pages): https://github.com/scrapinghub/aduana
 
-Mails/Phones/Any Bulk Scrape & Extractor Pro is a powerful tool that allows you to bulk extract email and phone numbers from various social media platforms including Facebook, Twitter, Instagram, LinkedIn, Youtube, Pinterest, TikTok, Tumblr, Dribbble, VK, Discord, ok.ru, Line, Snapchat and any website: https://github.com/peoslsodo/Emails-Phones-Any-Bulk-Scrape-Extractor
+Mails/Phones/Any Bulk Scrape & Extractor Pro is a powerful tool that allows you to bulk extract email and phone numbers from various social media platforms including Facebook, Twitter, Instagram, LinkedIn, Youtube, Pinterest, TikTok, Tumblr, Dribbble, VK, Discord, ok.ru, Line, Snapchat and any website: `https://github.com/peoslsodo/Emails-Phones-Any-Bulk-Scrape-Extractor` (unavailable)
 
 Tik-Spyder - A Python command-line tool designed to collect TikTok data from Google's search results using SerpAPI: https://github.com/estebanpdl/tik-spyder
 
 TikTok Scraper Selenium - Quick and dirty script that uses selenium and a webdriver binary to scrape public TikTok profiles: https://github.com/slouchd/tiktok-scraper-selenium
 
-TikTok Crawler - A custom Python crawler written in Selenium for downloading Tiktok videos as mp4 files along with their metadata in a json file (author, tags, captions, etc.): https://github.com/jeppbautista/tiktok-crawler
+TikTok Crawler - A custom Python crawler written in Selenium for downloading Tiktok videos as mp4 files along with their metadata in a json file (author, tags, captions, etc.): `https://github.com/jeppbautista/tiktok-crawler` (unavailable)
 
 Zefoy - Bot likes, followers, shares and views on TikTok: https://github.com/drakyanerlanggarizkiwardhana/zefoy
 
@@ -857,7 +857,7 @@ Trace URL redirects with Redirect Detective, a free tool to uncover hidden, pote
 
 StealthMessage is a designed platform that allows users to send and receive anonymous messages without revealing its identity: https://github.com/nordszamora/Stealth-Message
 
-G-Scraper - A GUI web scraper, written completely in Python: https://github.com/muaaz-ur-habibi/G-Scraper
+G-Scraper - A GUI web scraper, written completely in Python: `https://github.com/muaaz-ur-habibi/G-Scraper` (unavailable)
 
 JDownloader is a free, open-source download management tool with a huge community that makes downloading as easy and fast as it should be. Users can start, stop or pause downloads, set bandwith limitations, auto-extract archives and much more. It's an easy-to-extend framework that can save hours of your valuable time every day. Created version for Linux Void: https://github.com/johna23-lab/jdownloader2
 
@@ -869,11 +869,11 @@ isBot - Detect bots/crawlers/spiders using the user agent string: https://github
 
 SpoofMAC - Change your MAC address for debugging: https://github.com/feross/SpoofMAC
 
-Getcontact - Find info about user by phone number using GetContact API: https://github.com/kovinevmv/getcontact
+Getcontact - Find info about user by phone number using GetContact API: `https://github.com/kovinevmv/getcontact` (unavailable)
 
 Findsploit - Find exploits in local and online databases instantly: https://github.com/1N3/Findsploit
 
-LampScan - Automated security assessment tool for LAMP/WordPress servers using Nmap, featuring detailed scans, IPv6 support detection and logging of results: https://github.com/IntuitionAmiga/lampscan
+LampScan - Automated security assessment tool for LAMP/WordPress servers using Nmap, featuring detailed scans, IPv6 support detection and logging of results: `https://github.com/IntuitionAmiga/lampscan` (unavailable)
 
 iSniff-GPS - Passive sniffing tool for capturing and visualising WiFi location data disclosed by iOS devices: https://github.com/hubert3/iSniff-GPS
 
@@ -949,7 +949,7 @@ BruteCMS - Multi-threaded CMS BruteForcer to WordPress, Joomla, Drupal, OpenCart
 
 Efficient and lightweight Golang-based tool for validating email addresses with syntax checks and domain verification: https://github.com/zeeshanahmad0201/email_verification_tool
 
-OSINTR - OSINT tool for researching individuals based on user input such as email, username, name or company. OFM Stage 1 tool for GRASS (Google Recursive Advanced Search & Scrape) via SerperDev and Firecrawl: https://github.com/0SINTr/osintr
+OSINTR - OSINT tool for researching individuals based on user input such as email, username, name or company. OFM Stage 1 tool for GRASS (Google Recursive Advanced Search & Scrape) via SerperDev and Firecrawl: `https://github.com/0SINTr/osintr` (unavailable)
 
 Video Transcoder Go - fficiently scalable video transcoding service, designed for seamless conversion across multiple formats, ensuring high performance and loose coupling between cloud-based components: https://github.com/harsh082ip/Video-transcoder_Go
 
@@ -969,7 +969,7 @@ Comet - A cross-platform desktop app powered by FFmpeg for easy, beautiful media
 
 Awesome list of browser exploitation tutorials: https://github.com/Escapingbug/awesome-browser-exploit
 
-Telegram Scraper - A powerful Python script that allows you to scrape messages and media from Telegram channels using the Telethon library. Features include real-time continuous scraping, media downloading, and data export capabilities: https://github.com/unnohwn/telegram-scraper
+Telegram Scraper - A powerful Python script that allows you to scrape messages and media from Telegram channels using the Telethon library. Features include real-time continuous scraping, media downloading, and data export capabilities: `https://github.com/unnohwn/telegram-scraper` (unavailable)
 
 GoSearch - OSINT tool for searching usernames across social networks, written in Go: https://github.com/ibnaleem/gosearch
 
@@ -979,7 +979,7 @@ Favicon Downloader - Ultimate Favicon Checking & Downloading Tool: https://githu
 
 NAPALM FTP Indexer lets you search and download files located on public FTP servers: https://www.searchftps.net/
 
-FTP Miner - An FTP search engine scraper, currently the following search engines: https://github.com/issarapong/FTP-Miner
+FTP Miner - An FTP search engine scraper, currently the following search engines: `https://github.com/issarapong/FTP-Miner` (unavailable)
 
 emp3r0r - Linux/Windows post-exploitation framework made by linux user: https://github.com/jm33-m0/emp3r0r
 
@@ -989,7 +989,7 @@ yt-fts - YouTube Full Text Search - Search all of a YouTube channel from the com
 
 Pipet - Swiss-army tool for scraping and extracting data from online assets, made for hackers: https://github.com/bjesus/pipet
 
-Telegram Checker - A Python tool for checking Telegram accounts via phone numbers. Automatically verifies account existence, downloads profile pictures, and provides detailed user information in a clean JSON format. Built with Telethon API for reliable Telegram interaction: https://github.com/unnohwn/telegram-checker
+Telegram Checker - A Python tool for checking Telegram accounts via phone numbers. Automatically verifies account existence, downloads profile pictures, and provides detailed user information in a clean JSON format. Built with Telethon API for reliable Telegram interaction: `https://github.com/unnohwn/telegram-checker` (unavailable)
 
 WhatsApp Spy is an app designed to monitor and log all on-screen texts whenever a user opens WhatsApp / Whatsapp Business. It also supports Instagram and Messenger, sending logs to either Discord or Telegram, without port forwarding: https://github.com/wellrodrig/Whatsapp-Spy
 
@@ -1017,7 +1017,7 @@ Excellent tool set summary: anything you need for geolocating stuff. GEOINTInves
 
 Encompasses maps, satellite imagery, GPS data, and analytical instruments: https://github.com/CScorza/GEOINTInvestigation
 
-Hawker. An OSINT tool in python to find information about an email or phone number and get information about a URL then get information about an IP address: https://github.com/RetrO-M/Hawker
+Hawker. An OSINT tool in python to find information about an email or phone number and get information about a URL then get information about an IP address: `https://github.com/RetrO-M/Hawker` (unavailable)
 
 Bug Bounty Tricks and useful payloads and bypasses for Web Application Security: https://github.com/Mehdi0x90/Web_Hacking
 
@@ -1129,11 +1129,11 @@ GitMiner. Tool for advanced mining for content on Github: https://github.com/Unk
 
 Realm OSINT Ex. A tool to check Microsoft's user real endpoint to get data about a tenant: https://github.com/nix2intel/realm_osint_ex
 
-Remove All Twitter/X Followers Script. This script automates the process of removing your Twitter/X followers. Originally inspired by [this Reddit post](https://www.reddit.com/r/Twitter/comments/1gs601u/removing_all_my_followers/), the code was initially generated with the help of ChatGPT: https://github.com/DarkWebInformer/remove-twitter-x-followers
+Remove All Twitter/X Followers Script. This script automates the process of removing your Twitter/X followers. Originally inspired by [this Reddit post](https://www.reddit.com/r/Twitter/comments/1gs601u/removing_all_my_followers/), the code was initially generated with the help of ChatGPT: `https://github.com/DarkWebInformer/remove-twitter-x-followers` (unavailable)
 
 ExifTool meta information reader/writer: https://github.com/exiftool/exiftool
 
-FBI Watchdog is an OSINT tool that monitors domain seizures and DNS record changes in real time, alerting users to law enforcement takedowns and other DNS modifications: https://github.com/DarkWebInformer/FBI_Watchdog
+FBI Watchdog is an OSINT tool that monitors domain seizures and DNS record changes in real time, alerting users to law enforcement takedowns and other DNS modifications: `https://github.com/DarkWebInformer/FBI_Watchdog` (unavailable)
 
 IronCalc is a new, modern, work-in-progress spreadsheet engine and set of tools to work with spreadsheets in diverse settings: https://github.com/ironcalc/IronCalc
 
@@ -1173,15 +1173,15 @@ Sn1per. Discover hidden assets and vulnerabilities in your environment: https://
 
 HExHTTP is a tool designed to perform tests on HTTP headers and analyze the results to identify vulnerabilities and interesting behaviors: https://github.com/c0dejump/HExHTTP
 
-YogSec Search is a powerful and flexible search tool designed to fetch search results from Bing: https://github.com/yogsec/YogSec-Search
+YogSec Search is a powerful and flexible search tool designed to fetch search results from Bing: `https://github.com/yogsec/YogSec-Search` (unavailable)
 
 DorkTerm is a terminal-themed web-based security tool designed to assist security researchers in performing Google Dork queries efficiently. The tool generates multiple Google Dork search queries for a given domain and opens them in new browser tabs to help identify potential vulnerabilities: https://github.com/yogsec/DorkTerm
 
 BugBoard. A comprehensive open-source cybersecurity tool for vulnerability detection and bug hunting: https://github.com/yogsec/BugBoard
 
-Web History Analysis is an advanced tool for classifying and categorizing URLs from browser history logs using machine learning techniques: https://github.com/yogsec/Web-History-Analysis
+Web History Analysis is an advanced tool for classifying and categorizing URLs from browser history logs using machine learning techniques: `https://github.com/yogsec/Web-History-Analysis` (unavailable)
 
 Endpoints Extractor. A powerful Bash script for extracting URLs and API endpoints from HTML, JavaScript, and JSON content of web pages. Designed for security researchers, bug bounty hunters, and developers to streamline endpoint discovery. Simple to use, supports single or multiple URLs, and offers file-saving capabilities: https://github.com/yogsec/endpoints-extractor
 
-CORS Scanner is a Bash script designed to detect and analyze CORS misconfigurations in web applications. With its efficient concurrency and detailed output, it empowers developers and security researchers to identify potential vulnerabilities in Access-Control headers, ensuring robust web security: https://github.com/yogsec/CorsScanner
+CORS Scanner is a Bash script designed to detect and analyze CORS misconfigurations in web applications. With its efficient concurrency and detailed output, it empowers developers and security researchers to identify potential vulnerabilities in Access-Control headers, ensuring robust web security: `https://github.com/yogsec/CorsScanner` (unavailable)
 

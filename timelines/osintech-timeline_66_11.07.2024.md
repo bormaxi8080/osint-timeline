@@ -72,7 +72,7 @@ A self-service engineering platform, [Meshery](https://meshery.io/), is the ope
 
 ```View username```, display name and bio history of any Twitter user: http://twitter.lolarchiver.com
 
-```Kali Linux OSINT VM```. Build your own OSINT virtual machine with these shell scripts: https://github.com/midnit3Z0mbi3/Kali-Linux-OSINT-VM
+```Kali Linux OSINT VM```. Build your own OSINT virtual machine with these shell scripts: `https://github.com/midnit3Z0mbi3/Kali-Linux-OSINT-VM` (unavailable)
 
 ----
 

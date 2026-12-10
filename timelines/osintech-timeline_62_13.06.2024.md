@@ -50,7 +50,7 @@ Children's dream is sparrow happiness.
 
 ```Malice```'s mission is to be a free open source version of VirusTotal that anyone can use at any scale from an independent researcher to a fortune 500 company: https://github.com/maliceio/malice
 
-```Phantom```. A multi-platform HTTP(S) Reverse Shell Server and Client in Python 3: https://github.com/EONRaider/BCA-Phantom
+```Phantom```. A multi-platform HTTP(S) Reverse Shell Server and Client in Python 3: `https://github.com/EONRaider/BCA-Phantom` (unavailable)
 
 ```PingRAT```. PingRAT secretly passes C2 traffic through firewalls using ICMP payloads: https://github.com/umutcamliyurt/PingRAT
 
@@ -74,7 +74,7 @@ Children's dream is sparrow happiness.
 
 ```Dufs```. A file server that supports static serving, uploading, searching, accessing control, webdav: https://github.com/sigoden/dufs
 
-```HexVPN``` is a Python script that sets up a VPN connection using Riseup's VPN service. It fetches the necessary client certificates and VPN gateway configurations, measures latency to select the fastest gateway, and updates the configuration file accordingly: https://github.com/HexBuddy/HexVPN
+```HexVPN``` is a Python script that sets up a VPN connection using Riseup's VPN service. It fetches the necessary client certificates and VPN gateway configurations, measures latency to select the fastest gateway, and updates the configuration file accordingly: `https://github.com/HexBuddy/HexVPN` (unavailable)
 
 ----
 

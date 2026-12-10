@@ -19,7 +19,7 @@ This collection contains **6 resources** in **4 sections**.
 
 | Resource | Description | Sources |
 |---|---|---|
-| [Investigating on Signal](https://www.authentic8.com/blog/investigating-signal) | Signal architecture, Inspecting Signal user profiles, Inspecting the Signal phone number, Advanced Signal phone number investigation techniques, Inspecting Signal username, Users behavioral pattern analysis, Start a new chat by username, Inspecting the Signal profile icon, Signal groups, Advanced group investigation techniques, Operational security for an OSINT analyst when inspecting Signal | [137:23](../timelines/osintech-timeline_137_20.11.2025.md) |
+| Investigating on Signal (`https://www.authentic8.com/blog/investigating-signal`, unavailable) | Signal architecture, Inspecting Signal user profiles, Inspecting the Signal phone number, Advanced Signal phone number investigation techniques, Inspecting Signal username, Users behavioral pattern analysis, Start a new chat by username, Inspecting the Signal profile icon, Signal groups, Advanced group investigation techniques, Operational security for an OSINT analyst when inspecting Signal | [137:23](../timelines/osintech-timeline_137_20.11.2025.md) |
 
 ## 2. Device Activity and Delivery Receipt Research
 

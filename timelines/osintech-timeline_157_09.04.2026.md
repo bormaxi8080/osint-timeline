@@ -123,7 +123,7 @@ Analysis of Bot Protection systems with available countermeasures. How to defeat
 
 **Autumn** is an open-source pricing & billing platform
 
-🔗 https://github.com/useautumn/autumn
+🔗 https://useautumn.com/
 
 **Annoy** is a C++ library with Python bindings to search for points in space that are close to a given query point. It also creates large read-only file-based data structures that are [mmapped](https://en.wikipedia.org/wiki/Mmap) into memory so that many processes may share the same data
 

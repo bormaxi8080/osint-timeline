@@ -102,7 +102,7 @@ Keeping track of crypto markets often means juggling charts, sentiment tools, an
 
 **MiroMiro.** Turn any website into your design toolkit. Extract colors, fonts, images & animations in one click. No more eyeballing. No more guessing hex codes
 
-🔗 https://miromiro.app/https://miromiro.app/
+🔗 https://miromiro.app/
 
 ----
 
@@ -158,7 +158,7 @@ Keeping track of crypto markets often means juggling charts, sentiment tools, an
 
 **Async Scanner.** Fast asynchronous Rust TCP port scanner with configurable concurrency
 
-🔗 https://github.com/NickIBrody/async-scanner
+🔗 `https://github.com/NickIBrody/async-scanner` (unavailable)
 
 **OpenWrt Multi-Channel Sniffer.** OpenWrt-based Access Point multi-channel WiFi Probe Request sniffer
 
@@ -182,7 +182,7 @@ Keeping track of crypto markets often means juggling charts, sentiment tools, an
 
 **Trafexia Mobile Traffic Interceptor.** A powerful desktop application for intercepting and analyzing HTTP/HTTPS traffic from mobile devices. Built with Electron, Vue 3, and TypeScript
 
-🔗 https://github.com/danieldev23/trafexia
+🔗 `https://github.com/danieldev23/trafexia` (unavailable)
 
 ----
 

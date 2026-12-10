@@ -75,7 +75,7 @@ And they went underground.
 ```British Newspaper Archive```. 85,470,487 newspaper's pages from the 1700s. England, Scotland, Ireland and Wales: https://www.britishnewspaperarchive.co.uk/
 
 ```Analyzing Email Headers and Content Using OSINT Tools``` by twitter.com/DeepWebOsint
-Accessing Email Header Data, Analyzing Email Headers, Interpreting Information from Email Headers, Extracting and Analyzing URLs, Cross-Referencing IPs, Domains, and Hashes: https://theosintguide.com/2024/10/25/analyzing-email-headers-and-content-using-osint-tools/
+Accessing Email Header Data, Analyzing Email Headers, Interpreting Information from Email Headers, Extracting and Analyzing URLs, Cross-Referencing IPs, Domains, and Hashes: https://theosintguidecom.wordpress.com/2024/10/25/analyzing-email-headers-and-content-using-osint-tools/
 
 ```Orhyginal Maps```. Select location on map and open info about it in 400+ maps/geodata tools and services. Dozens of OSM maps, transport/routring, meteo, history, webcams and more: http://map.orhyginal.fr
 

@@ -4,7 +4,7 @@ Those who don’t want to see will never see, even if the whole world is covered
 
 ----
 
-```Ubuntu 23.10``` released: https://cdimage.ubuntu.com/daily-live/current/
+```Ubuntu 23.10``` released: https://old-releases.ubuntu.com/releases/mantic/
 
 ```Various OSINT tools and scripts```, total 308 repos: https://github.com/sgxgsx/osint-tools
 

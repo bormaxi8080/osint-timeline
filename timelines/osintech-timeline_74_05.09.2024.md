@@ -38,7 +38,7 @@ More than anything in the world, the procurator hated the smell of rose oil, and
 
 **AI:**
 
-```PixelGuard``` protects images from AI scraping and unauthorized use in AI training, such as facial recognition models or style transfer algorithms. It employs multiple invisible protection techniques that mostly imperceptible to the eye but can interfere with AI processing: https://github.com/captainzero93/Protect-Images-from-AI-PixelGuard
+```PixelGuard``` protects images from AI scraping and unauthorized use in AI training, such as facial recognition models or style transfer algorithms. It employs multiple invisible protection techniques that mostly imperceptible to the eye but can interfere with AI processing: `https://github.com/captainzero93/Protect-Images-from-AI-PixelGuard` (unavailable)
 
 ```MARS5```. A novel speech model for insane prosody: https://github.com/Camb-ai/MARS5-TTS
 

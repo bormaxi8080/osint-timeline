@@ -12,13 +12,13 @@ Hackers Exploit Job Boards, Stealing Millions of Resumes and Personal Data: http
 
 ----
 
-```Betaface``` is a face recognition software vendor, offers ready components, such as face recognition SDKs, as well as custom software development services and hosted web services with a focus on image and video analysis, faces and objects recognition: https://www.betaface.com/wpa/
+```Betaface``` is a face recognition software vendor, offers ready components, such as face recognition SDKs, as well as custom software development services and hosted web services with a focus on image and video analysis, faces and objects recognition: `https://www.betaface.com/wpa/` (unavailable)
 
 Demo page: https://www.betafaceapi.com/demo.html
 
 Betaface API for Go: https://github.com/enriquebris/gobetafaceapi
 
-Betaface API for Java: https://github.com/MrNeuronix/BetaFace
+Betaface API for Java: `https://github.com/MrNeuronix/BetaFace` (unavailable)
 
 The unofficial ruby Gem of the Betaface API: https://github.com/jrm2194/betaface
 

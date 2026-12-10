@@ -41,7 +41,7 @@ BountyOS. New Linux distro for different cybersecurity tasks: based on Debian 12
 
 Igatha is an open-source SOS signaling and recovery app designed for war zones and disaster areas, enabling offline emergency communication when traditional networks fail: https://github.com/igatha/flare-gun
 
-GitHub topics for Telegram Channels Scraping: https://github.com/topics/telegram-channel-scraper
+GitHub topics for Telegram Channels Scraping: `https://github.com/topics/telegram-channel-scraper` (unavailable)
 
 Cosmos Server. The Most Secure and Easy Selfhosted Home Server. Take control of your data and privacy without sacrificing security and stability (Authentication, anti-DDOS, anti-bot): https://github.com/azukaar/Cosmos-Server
 
@@ -71,7 +71,7 @@ note.md. A command-line tool to convert handwritten notes to markdown files: htt
 
 Strawberry Browser. The power of AI  in your daily workflows: https://strawberrybrowser.com/
 
-4me.tools - Free Online Tools. Convert images, download videos, generate UUIDs, create passwords, check IP addresses, and convert playlists with ease. Our comprehensive suite of free online tools is designed to simplify your digital tasks: https://4me.tools/
+4me.tools - Free Online Tools. Convert images, download videos, generate UUIDs, create passwords, check IP addresses, and convert playlists with ease. Our comprehensive suite of free online tools is designed to simplify your digital tasks: `https://4me.tools/` (unavailable)
 
 EnChat. End-to-end encrypted, ephemeral, self-hosted terminal chat — no accounts, no history, no cloud: https://github.com/sudodevdante/enchat
 
@@ -125,7 +125,7 @@ SecLists is the security tester's companion. It's a collection of multiple types
 
 tsuru - Open source and extensible Platform as a Service (PaaS): https://github.com/tsuru/tsuru
 
-Bearer - Code security scanning tool (SAST) to discover, filter and prioritize security and privacy risks: https://github.com/Bearer/bearer#golang
+Bearer - Code security scanning tool (SAST) to discover, filter and prioritize security and privacy risks: https://github.com/Bearer/bearer
 
 Listmonk - High performance, self-hosted, newsletter and mailing list manager with a modern dashboard: https://github.com/knadh/listmonk
 

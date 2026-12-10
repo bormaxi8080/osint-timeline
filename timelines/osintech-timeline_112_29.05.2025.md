@@ -64,7 +64,7 @@ REST API provides programmatic access to ```GoLogin App```. Create a new browser
 
 ```LeakRadar```. An online tool to search for data breaches where a domain or email has been found: https://leakradar.io
 
-```instaclip.app``` allows to download content from Instagram without account: videos, photos, reels, stories, IGTV (convenient when you need to view Instagram content found in Google search results, but don't want to authorize): https://instaclip.app
+```instaclip.app``` allows to download content from Instagram without account: videos, photos, reels, stories, IGTV (convenient when you need to view Instagram content found in Google search results, but don't want to authorize): `https://instaclip.app` (unavailable)
 
 ```Search engine for KQL Queries```. KQL (Kusto Query Language) is a query language that allows to extract meaningful insights from large datasets. Widely used in the cybersecurity (detecting Social Engineering Attacks, search devices with CVEs and more): https://www.kqlsearch.com/
 
