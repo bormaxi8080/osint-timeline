@@ -51,7 +51,7 @@ Image Optimizer. A powerful desktop application for performant batch image compr
 
 ```Unhype```. Browser extension to unhype/neutralise headers on the web: https://github.com/av/unhype
 
-```BloodCat```. A tool for collecting publicly exposed network cameras, with support for specifying country and region: https://github.com/MartinxMax/BloodCat
+```BloodCat```. A tool for collecting publicly exposed network cameras, with support for specifying country and region: `https://github.com/MartinxMax/BloodCat` (unavailable)
 
 ```Bypass Bot Detection```. Burp Suite extension that mutates ciphers to bypass TLS-fingerprint based bot detection: https://github.com/PortSwigger/bypass-bot-detection
 
@@ -97,7 +97,7 @@ Image Optimizer. A powerful desktop application for performant batch image compr
 
 ```Demystifying online tracking for OSINT researchers``` article by Nihad A. Hassan. Online tracking techniques, Cookies, Tracking pixel, Browser fingerprinting, Device identifiers, Location tracking, Protecting your research from online trackers: https://authentic8.com/blog/demystifying-online-tracking-osint-researchers
 
-```WhereIsThisPhoto```. Another online service for approximate geolocation of photos using AI. Partly free: https://www.whereisthisphoto.com/
+```WhereIsThisPhoto```. Another online service for approximate geolocation of photos using AI. Partly free: `https://www.whereisthisphoto.com/` (unavailable)
 
 ```OPENLEI```. Global Legal Entity Identifier records search engine, Search by LEI, company/entity name, registration number, part of address or other keywords, Filter by country, legal form and LOU (Local Operating Units): https://openleis.com
 

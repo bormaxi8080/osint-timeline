@@ -45,7 +45,7 @@ Fake Chrome errors are used to launch PowerShell scripts: https://xakep.ru/2024/
 
 ```Verba```. The Golden RAGtriever, an open-source application designed to offer an end-to-end, streamlined, and user-friendly interface for Retrieval-Augmented Generation (RAG) out of the box. In just a few easy steps, explore your datasets and extract insights with ease, either locally with HuggingFace and Ollama or through LLM providers such as OpenAI, Cohere, and Google: https://github.com/weaviate/Verba
 
-```ScrapeGraphAI``` is a web scraping Python library that uses LLM and direct graph logic to create scraping pipelines for websites and local documents (XML, HTML, JSON, etc.): https://github.com/VinciGit00/Scrapegraph-ai
+```ScrapeGraphAI``` is a web scraping Python library that uses LLM and direct graph logic to create scraping pipelines for websites and local documents (XML, HTML, JSON, etc.): https://github.com/ScrapeGraphAI/Scrapegraph-ai
 
 ----
 

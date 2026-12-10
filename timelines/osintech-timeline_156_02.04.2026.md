@@ -152,7 +152,7 @@ Code base of **'PAPER2WEB: LET’S MAKE YOUR PAPER ALIVE!'** integrating the oth
 
 **TLDSweep** is a domain intelligence OSINT tool that sweeps 800+ TLDs to find registered variants of a domain, flag newly registered lookalikes, and alert via Telegram and Discord
 
-🔗 https://github.com/DarkWebInformer/TLDSweep
+🔗 `https://github.com/DarkWebInformer/TLDSweep` (unavailable)
 
 **Breach House.** Last ransomware attack list (classification, target odentity, source / actor, discovered, location, business category, intel link) with interactive map and statistics
 

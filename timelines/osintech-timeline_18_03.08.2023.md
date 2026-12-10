@@ -22,7 +22,7 @@ Integrating Wireless Data into Your OSINT Investigations from Maltego: https://w
 
 ```Awesome Browser Extensions for OSINT``` - A collection of awesome browser extension useful for OSINT along with their use case: https://github.com/osintambition/Awesome-Browser-Extensions-for-OSINT
 
-```Social-Media-OSINT-Tools-Collection``` - A collection of most useful OSINT tools for SOCINT: https://github.com/osintambition/Social-Media-OSINT-Tools-Collection
+```Social-Media-OSINT-Tools-Collection``` - A collection of most useful OSINT tools for SOCINT: `https://github.com/osintambition/Social-Media-OSINT-Tools-Collection` (unavailable)
 
 ```OSINT resources for CTI```: https://www.authentic8.com/resources/OSINT-resources
 

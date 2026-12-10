@@ -21,7 +21,7 @@ Introducing ```OSINTers.bio```:
 - Easily share your portfolio on your socials to attract potential collaborations, job offers, or freelance gigs.
 - Showcase your work - anything your project from SOCMINT (Social Media Intelligence) to GEOINT (Geospatial Intelligence) and beyond.
 
-Link: https://OSINTers.bio
+Link: `https://OSINTers.bio` (unavailable)
 
 ----
 
@@ -79,7 +79,7 @@ https://osintinsider.com/
 
 **Software Development & APIs:**
 
-```DeltaBase```. A lightweight, comprehensive solution for managing delta tables built on polars and deltalake: https://github.com/uname-n/deltabase
+```DeltaBase```. A lightweight, comprehensive solution for managing delta tables built on polars and deltalake: `https://github.com/uname-n/deltabase` (unavailable)
 
 ```Posting```. Posting is an HTTP client, not unlike Postman and Insomnia. As a TUI application, it can be used over SSH and enables efficient keyboard-centric workflows. Your requests are stored locally in simple YAML files, so they're easy to read and version control: https://github.com/darrenburns/posting
 

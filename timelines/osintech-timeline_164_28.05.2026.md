@@ -209,7 +209,7 @@ Python client for the [Get SMS Online](https://getsms.online/) API. Receive SM
 
 **CyberStrikeAI** is an AI-native security testing platform built in Go. It integrates 100+ security tools, an intelligent orchestration engine, role-based testing with predefined security roles, a skills system with specialized testing skills, and comprehensive lifecycle management capabilities:
 
-🔗 https://github.com/Ed1s0nZ/CyberStrikeAI
+🔗 `https://github.com/Ed1s0nZ/CyberStrikeAI` (unavailable)
 
 **RocketRide.** High-performance AI pipeline engine with a C++ core and 50+ Python-extensible nodes. Build, debug, and scale LLM workflows with 13+ model providers, 8+ vector databases, and agent orchestration, all from your IDE. Includes VS Code extension, TypeScript/Python SDKs, and Docker deployment:
 

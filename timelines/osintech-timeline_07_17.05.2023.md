@@ -40,7 +40,7 @@ Espionage campaign linked to Russian intelligence services: https://www.gov.pl/w
 
 ```Bashfuscator``` - a fully configurable and extendable Bash obfuscation framework. This tool is intended to help both red team and blue team: https://github.com/Bashfuscator/Bashfuscator
 
-```Metlo``` - an open-source API security platform: https://github.com/metlo-labs/metlo
+```Metlo``` - an open-source API security platform: `https://github.com/metlo-labs/metlo` (unavailable)
 
 ```Evilginx``` - Standalone man-in-the-middle attack framework used for phishing login credentials along with session cookies, allowing for the bypass of 2-factor authentication: https://github.com/kgretzky/evilginx2
 

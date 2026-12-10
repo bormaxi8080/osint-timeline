@@ -416,7 +416,7 @@ Free to read. Manually curated. Minimal noise.
 
 [OSINTech's Timeline (11) - 15.06.2023](./timelines/osintech-timeline_11_15.06.2023.md)
 
-[OSINTech's Timeline (10) - 09.06.2023](osintech-timeline_10_09.06.2023.md)
+[OSINTech's Timeline (10) - 09.06.2023](./timelines/osintech-timeline_10_09.06.2023.md)
 
 [OSINTech's Timeline (09) - 01.06.2023](./timelines/osintech-timeline_09_01.06.2023.md)
 

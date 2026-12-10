@@ -50,13 +50,13 @@ China has built more than 50 new settlements along its disputed borders and paid
 
 ```Aduana```. Frontera backend to guide a crawl using PageRank, HITS or other ranking algorithms based on the link structure of the web graph, even when making big crawls (one billion pages): https://github.com/scrapinghub/aduana
 
-```Mails/Phones/Any Bulk Scrape & Extractor Pro``` is a powerful tool that allows you to bulk extract email and phone numbers from various social media platforms including Facebook, Twitter, Instagram, LinkedIn, Youtube, Pinterest, TikTok, Tumblr, Dribbble, VK, Discord, ok.ru, Line, Snapchat and any website: https://github.com/peoslsodo/Emails-Phones-Any-Bulk-Scrape-Extractor
+```Mails/Phones/Any Bulk Scrape & Extractor Pro``` is a powerful tool that allows you to bulk extract email and phone numbers from various social media platforms including Facebook, Twitter, Instagram, LinkedIn, Youtube, Pinterest, TikTok, Tumblr, Dribbble, VK, Discord, ok.ru, Line, Snapchat and any website: `https://github.com/peoslsodo/Emails-Phones-Any-Bulk-Scrape-Extractor` (unavailable)
 
 ```Tik-Spyder```. A Python command-line tool designed to collect TikTok data from Google's search results using SerpAPI: https://github.com/estebanpdl/tik-spyder
 
 ```TikTok Scraper Selenium``` - Quick and dirty script that uses selenium and a webdriver binary to scrape public TikTok profiles: https://github.com/slouchd/tiktok-scraper-selenium
 
-```TikTok Crawler```. A custom Python crawler written in Selenium for downloading Tiktok videos as mp4 files along with their metadata in a json file (author, tags, captions, etc.): https://github.com/jeppbautista/tiktok-crawler
+```TikTok Crawler```. A custom Python crawler written in Selenium for downloading Tiktok videos as mp4 files along with their metadata in a json file (author, tags, captions, etc.): `https://github.com/jeppbautista/tiktok-crawler` (unavailable)
 
 ```Zefoy```. Bot likes, followers, shares and views on TikTok: https://github.com/drakyanerlanggarizkiwardhana/zefoy
 

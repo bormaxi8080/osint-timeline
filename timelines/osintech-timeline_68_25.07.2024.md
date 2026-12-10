@@ -92,7 +92,7 @@ Quickly and easily transcribe audio files into text with OpenAI's state-of-the-a
 
 ```Deep Tech Finder```. Europe tech startups search engines. Search by startup name, investor name, growth stage, industry, patent technical field and more: https://datavisualisation.apps.epo.org/datav/public/dashboard-frontend/host_epoorg.html#/explore?dataSet=1
 
-```SOCIAL MEDIA MAP 2023```. When gathering information about a person or event on social networks, don't forget that besides market leaders, there are also many lesser known social networks. In this PDF from [@ovrdrv](https://x.com/ovrdrv) you can find the actual ones in 2024: https://t.co/b57Kp2HvN4
+```SOCIAL MEDIA MAP 2023```. When gathering information about a person or event on social networks, don't forget that besides market leaders, there are also many lesser known social networks. In this PDF from [@ovrdrv](https://x.com/ovrdrv) you can find the actual ones in 2024: https://www.ovrdrv.com/insights/overdrive-releases-the-2023-social-media-map
 
 ----
 

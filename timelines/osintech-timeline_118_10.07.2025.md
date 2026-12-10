@@ -26,7 +26,7 @@ Guide. ```Using Reddit in OSINT```. Detailed article by Nihad Hassan. Reddit arc
 
 ```SpoonBill```. A service that tracks updates to social media profiles, notifying you of changes in bios, names, and links, keeping you informed about your network: https://spoonbill.io/
 
-```Pastebin Search```. This script allows you to quickly search for terms on Pastebin using various search engines. It supports multiple browsers and handles special characters in search terms by URL encoding them: https://github.com/byfranke/PastebinSearch
+```Pastebin Search```. This script allows you to quickly search for terms on Pastebin using various search engines. It supports multiple browsers and handles special characters in search terms by URL encoding them: `https://github.com/byfranke/PastebinSearch` (unavailable)
 
 ```XCancel```. Anonymous Twitter (X) search tool: https://xcancel.com/
 
@@ -64,7 +64,7 @@ Guide. ```Using Reddit in OSINT```. Detailed article by Nihad Hassan. Reddit arc
 
 **New from CyberDetective:**
 
-```OSINT Link```. Tools + Guides Directory: government records, people search, social media intelligence, grey literature, image search engines, files search engines and more: https://osintac.link
+```OSINT Link```. Tools + Guides Directory: government records, people search, social media intelligence, grey literature, image search engines, files search engines and more: `https://osintac.link` (unavailable)
 
 ```ODCrawler```. Open directory search engine. Search videos, audio, images, archives and more: https://odcrawler.xyz/
 

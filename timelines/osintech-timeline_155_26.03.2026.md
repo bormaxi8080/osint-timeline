@@ -75,7 +75,7 @@ Amazing data visualisation of historical **FIMI operations**. Great way to take 
 
 **OceanScrape.** Scraper for marine traffic data - amass AIS data fast & for free without being detected; ready for AI pipeline integration
 
-🔗 https://github.com/theSchaefer/OceanScrape
+🔗 `https://github.com/theSchaefer/OceanScrape` (unavailable)
 
 **SubScraper.** Subdomain and target enumeration tool built for offensive security testing
 

@@ -34,9 +34,9 @@ Async Parser for ```Telegra.ph```: https://github.com/Ladvix/telegraph-parser
 
 ```Capsaicin```. Next-generation intelligent Web Fuzzer & Directory Scanner written in Go. Features WAF detection, secret scanning, auto-calibration, and smart 403 bypass: https://github.com/hawtsauceTR/capsaicin
 
-```Mail OSINT Tools```. Discover OSINT tools that uncover information tied to any email address, like leaks, social media accounts, and phone numbers: https://github.com/johnacelazatin/mail-osint-tools
+```Mail OSINT Tools```. Discover OSINT tools that uncover information tied to any email address, like leaks, social media accounts, and phone numbers: `https://github.com/johnacelazatin/mail-osint-tools` (unavailable)
 
-```JS Key Hunter```. Discover and extract AWS, Azure, Stripe, Firebase, JWT, and high-entropy keys from any app in just 10 seconds with this one-click bookmarklet: https://github.com/SHDWWasTaken/js-key-hunter
+```JS Key Hunter```. Discover and extract AWS, Azure, Stripe, Firebase, JWT, and high-entropy keys from any app in just 10 seconds with this one-click bookmarklet: `https://github.com/SHDWWasTaken/js-key-hunter` (unavailable)
 
 ```Robin```. AI-Powered Dark Web OSINT Tool: https://github.com/apurvsinghgautam/robin
 
@@ -44,7 +44,7 @@ Async Parser for ```Telegra.ph```: https://github.com/Ladvix/telegraph-parser
 
 ```BloodSOCer``` is a Python automation tool that aggregates threat intelligence data from multiple sources ([Mitre ATT&CK](https://attack.mitre.org/), [Sigma rules](https://github.com/SigmaHQ/sigma), [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team)) and produces JSON files to ingest in BloodHound in OpenGraph format. BloodSOCer can also upload the files to BloodHound and set the icons for the custom objects if it has API Tokens defined in the configuration. Security analysts can then visualize the data from any angle, and a few Cypher queries are provided to help you get started: https://github.com/Scoubi/BloodSOCer
 
-```IOC Ranger```. Check and analyze hashes, IPs, domains, and URLs swiftly with IOC-Ranger for enhanced cybersecurity insights and reputation assessment: https://github.com/valoranthater/IOC-Ranger
+```IOC Ranger```. Check and analyze hashes, IPs, domains, and URLs swiftly with IOC-Ranger for enhanced cybersecurity insights and reputation assessment: `https://github.com/valoranthater/IOC-Ranger` (unavailable)
 
 ```Web Cache Vulnerability Scanner``` is a Go-based CLI tool for testing for web cache poisoning. It is developed by Hackmanit GmbH: https://github.com/Hackmanit/Web-Cache-Vulnerability-Scanner
 

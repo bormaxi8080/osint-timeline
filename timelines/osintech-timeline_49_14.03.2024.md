@@ -14,7 +14,7 @@ How To Use Bellingcat's Telegram Phone Number Checker from Bellingcat: https://w
 
 ----
 
-```Python for OSINT Tooling PDF```: https://hakin9.org/download/python-for-osint-tooling-preview/
+```Python for OSINT Tooling PDF```: `https://hakin9.org/download/python-for-osint-tooling-preview/` (unavailable)
 
 ```awesome-appsec```. A curated list of resources for learning about application security: https://github.com/paragonie/awesome-appsec
 

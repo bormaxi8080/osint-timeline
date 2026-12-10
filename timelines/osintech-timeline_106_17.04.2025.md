@@ -30,7 +30,7 @@ Time has judged. The bustle has praised the calendar without days off.
 
 ```FileHunt```. Search query builder for finding sensitive files on Google, DuckDuckGo, Bing, Yandex and Baidu.
 Online tool: https://filehunt.3kh0.net/
-Github repo with source code: https://github.com/3kh0/filehuntv
+Github repo with source code: `https://github.com/3kh0/filehuntv` (unavailable)
 
 ```jshunter``` is a command-line tool designed for analyzing JavaScript files and extracting endpoints. This tool specializes in identifying sensitive data, such as API endpoints and potential security vulnerabilities, making it an essential resource for and bug bounty hunters and security researchers: https://github.com/cc1a2b/jshunter
 

@@ -74,7 +74,7 @@ A short list of tools for AI document analysis:
 🔗 HiPDF: https://lnkd.in/d2ZqeZJ8
 🔗 PDFAI : https://pdf.ai/demo
 🔗 SmallPDF: https://lnkd.in/exZUZswt
-🔗 DocAnalyzer: https://docanalyzer.ai/app
+🔗 DocAnalyzer: https://docanalyzer.ai/
 🔗 Search+ : https://www.searchplus.ai/
 🔗 Merge: https://pdfguru.com/app/merge-pdf
 
@@ -120,7 +120,7 @@ A short list of tools for AI document analysis:
 🔗 https://github.com/ni5arga/sightline
 
 **mr7.AI.** Next-Gen AI forCybersecurity Experts. A flexible response system designed for ethical hackers, penetration testers, and security researchers. Context-aware, developer-friendly, and built for advanced users
-🔗 http://mr7.ai/
+🔗 `http://mr7.ai/` (unavailable)
 
 **Claude-mem.** A Claude Code plugin that automatically captures everything Claude does during your coding sessions, compresses it with AI (using Claude's agent-sdk), and injects relevant context back into future sessions
 🔗 https://github.com/thedotmack/claude-mem

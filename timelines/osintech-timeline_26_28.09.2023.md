@@ -5,7 +5,7 @@ I became different. Now I’m not scared, even when I’m scared.
 
 ----
 
-```Uncovering Data From Phone Numbers``` by Gergo Varga: https://hakin9.org/uncovering-data-from-phone-numbers/
+```Uncovering Data From Phone Numbers``` by Gergo Varga: `https://hakin9.org/uncovering-data-from-phone-numbers/` (unavailable)
 
 Uncovering the ```Easy Stealer``` Infostealer: https://www.bridewell.com/insights/blogs/detail/uncovering-the-easy-stealer-infostealer
 

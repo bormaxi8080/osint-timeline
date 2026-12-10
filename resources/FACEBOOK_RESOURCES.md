@@ -36,8 +36,8 @@ This collection contains **41 resources** in **7 sections**.
 
 | Resource | Description | Sources |
 |---|---|---|
-| [Facebook Group Members Extractor](https://github.com/floriandiud/facebook-group-members-scraper) | Download Facebook group members in CSV | [52:23](../timelines/osintech-timeline_52_04.04.2024.md) |
-| [Mails/Phones/Any Bulk Scrape & Extractor Pro](https://github.com/peoslsodo/Emails-Phones-Any-Bulk-Scrape-Extractor) | is a powerful tool that allows you to bulk extract email and phone numbers from various social media platforms including Facebook, Twitter, Instagram, LinkedIn, Youtube, Pinterest, TikTok, Tumblr, Dribbble, VK, Discord, ok.ru, Line, Snapchat and any website | [71:53](../timelines/osintech-timeline_71_15.08.2024.md) |
+| Facebook Group Members Extractor (`https://github.com/floriandiud/facebook-group-members-scraper`, unavailable) | Download Facebook group members in CSV | [52:23](../timelines/osintech-timeline_52_04.04.2024.md) |
+| Mails/Phones/Any Bulk Scrape & Extractor Pro (`https://github.com/peoslsodo/Emails-Phones-Any-Bulk-Scrape-Extractor`, unavailable) | is a powerful tool that allows you to bulk extract email and phone numbers from various social media platforms including Facebook, Twitter, Instagram, LinkedIn, Youtube, Pinterest, TikTok, Tumblr, Dribbble, VK, Discord, ok.ru, Line, Snapchat and any website | [71:53](../timelines/osintech-timeline_71_15.08.2024.md) |
 | [fbsh](https://github.com/stephentu/fbsh) | An attempt to expose Facebook to the commandline. So far the only things you can do are to read your profile, newsfeed, and post a status update | [106:21](../timelines/osintech-timeline_106_17.04.2025.md) |
 | [Facebook JSON to RSS](https://github.com/khawkins98/facebook-json-to-rss) | Converts the JSON from Facebook's Graph API to RSS | [109:27](../timelines/osintech-timeline_109_08.05.2025.md) |
 | [Doxcord](https://github.com/boringthegod/doxcord) | OSINT tool designed to scan Discord servers for social media links containing tracking parameters. The tool can identify Instagram, TikTok, and Facebook links that include tracking identifiers, and organize them by user and server | [131:31](../timelines/osintech-timeline_131_09.10.2025.md) |
@@ -67,7 +67,7 @@ This collection contains **41 resources** in **7 sections**.
 
 | Resource | Description | Sources |
 |---|---|---|
-| [Alternative Facebook Page ID Numbers](https://plessas.net/blog/2024/3/19/new-facebook-id-numbers-for-pages) | Article explaining alternative Page IDs and their implications for Facebook searches. | [51:15](../timelines/osintech-timeline_51_28.03.2024.md) |
+| Alternative Facebook Page ID Numbers (`https://plessas.net/blog/2024/3/19/new-facebook-id-numbers-for-pages`, unavailable) | Article explaining alternative Page IDs and their implications for Facebook searches. | [51:15](../timelines/osintech-timeline_51_28.03.2024.md) |
 | [How to scrape Facebook group members](https://www.datablist.com/how-to/scrape-facebook-group-members-linkedin) | and enrich them with LinkedIn profiles | [52:25](../timelines/osintech-timeline_52_04.04.2024.md) |
 | [How to Analyze Facebook Posts](https://www.digitaldigging.org/p/how-to-analyze-facebook-posts-using) | Using AI | [75:11](../timelines/osintech-timeline_75_12.09.2024.md) |
 | [Using Facebook in OSINT](https://www.authentic8.com/blog/guide-facebook-osint) | Guide. Using Facebook in OSINT Article by Nihad A. Hassan: Facebook background information Facebook profiles Inspecting Facebook user's profiles Practical techniques for inspecting Facebook profiles | [118:17](../timelines/osintech-timeline_118_10.07.2025.md), [142:19](../timelines/osintech-timeline_142_25.12.2025.md) |

@@ -12,7 +12,7 @@ Trust your intuition. Always, no matter what. Logic will certainly justify it la
 
 Researching phone numbers with ```Phunter```: https://denniskeefe.me/researching-phone-numbers-with-phunter/
 
-Facebook has alternative ID numbers for Pages. If your searches have been wonky lately, this should solve it: https://plessas.net/blog/2024/3/19/new-facebook-id-numbers-for-pages
+Facebook has alternative ID numbers for Pages. If your searches have been wonky lately, this should solve it: `https://plessas.net/blog/2024/3/19/new-facebook-id-numbers-for-pages` (unavailable)
 
 Deep Dive OSINT, about ships related to OSINT: https://www.youtube.com/watch?v=dxiNByvkvU8
 

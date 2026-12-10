@@ -42,7 +42,7 @@ List of ```Dutch``` OSINT Sources for profilers and fact-checkers: https://githu
 
 Excellent tool set summary: anything you need for geolocating stuff. ```GEOINTInvestigation``` by CScorza - an open-source repository offering tools and resources for GEOINT investigations: https://github.com/CScorza/GEOINTInvestigation
 
-```Hawker```. An OSINT tool in python to find information about an email or phone number and get information about a URL then get information about an IP address: https://github.com/RetrO-M/Hawker
+```Hawker```. An OSINT tool in python to find information about an email or phone number and get information about a URL then get information about an IP address: `https://github.com/RetrO-M/Hawker` (unavailable)
 
 ```Bug Bounty Tricks``` and useful payloads and bypasses for Web Application Security: https://github.com/Mehdi0x90/Web_Hacking
 

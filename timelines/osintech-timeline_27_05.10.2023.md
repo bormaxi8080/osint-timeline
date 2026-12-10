@@ -18,7 +18,7 @@ How to Get Into OSINT by Ritu Gill: https://www.sans.org/blog/how-to-get-into-os
 
 ```lk_scraper```. An fully configurable linkedin scrape, scrape anything within LinkedIn: https://github.com/jqueguiner/lk_scraper
 
-```Pinkerton``` is an JavaScript file crawler and secret finder tool developed in Python: https://github.com/ronin-dojo/Pinkerton2
+```Pinkerton``` is an JavaScript file crawler and secret finder tool developed in Python: `https://github.com/ronin-dojo/Pinkerton2` (unavailable)
 
 ```Mantra```. A tool used to hunt down API key leaks in JS files and pages: https://github.com/MrEmpy/mantra
 
@@ -42,7 +42,7 @@ How to Get Into OSINT by Ritu Gill: https://www.sans.org/blog/how-to-get-into-os
 
 ```Ghauri```. An advanced cross-platform tool that automates the process of detecting and exploiting SQL injection security flaws: https://github.com/r0oth3x49/ghauri
 
-```fishsec```. Generating fishing links: https://github.com/fuckwbored/fishsec
+```fishsec```. Generating fishing links: `https://github.com/fuckwbored/fishsec` (unavailable)
 
 ```PoshC2```. A proxy aware C2 framework used to aid red teamers with post-exploitation and lateral movement: https://github.com/nettitude/PoshC2
 

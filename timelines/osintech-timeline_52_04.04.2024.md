@@ -14,13 +14,13 @@ The solution to the "Havana syndrome". How the GRU cripples American diplomats w
 
 ----
 
-```The Gemini``` ecosystem represents Google's most capable AI. Our Gemini models are built from the ground up for multimodality - reasoning seamlessly across text, images, audio, video, and code: https://deepmind.google/technologies/gemini/#introduction
+```The Gemini``` ecosystem represents Google's most capable AI. Our Gemini models are built from the ground up for multimodality - reasoning seamlessly across text, images, audio, video, and code: https://deepmind.google/models/gemini/
 
 ```Flipper Zero``` detailed review: https://habr.com/ru/articles/775706/
 
 ----
 
-```Facebook Group Members Extractor```. Download Facebook group members in CSV: https://github.com/floriandiud/facebook-group-members-scraper
+```Facebook Group Members Extractor```. Download Facebook group members in CSV: `https://github.com/floriandiud/facebook-group-members-scraper` (unavailable)
 
 ```How to scrape Facebook group members``` and enrich them with LinkedIn profiles: https://www.datablist.com/how-to/scrape-facebook-group-members-linkedin
 
@@ -48,7 +48,7 @@ https://github.com/0xcyberpj/tweet-machine
 
 ----
 
-```AnyBT```. A tool for searching magnet link of all kinds of BitTorrent contents: https://github.com/j2qk3b/AnyBT
+```AnyBT```. A tool for searching magnet link of all kinds of BitTorrent contents: `https://github.com/j2qk3b/AnyBT` (unavailable)
 
 ```CamRaptor``` is a tool that exploits several vulnerabilities in popular DVR cameras to obtain network camera credentials: https://github.com/EntySec/CamRaptor
 

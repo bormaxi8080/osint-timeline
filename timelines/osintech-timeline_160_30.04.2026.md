@@ -47,7 +47,7 @@ Only things you can **open, verify, and actually use**.
 
 **RuVPK.RIP.** Interactive map of enterprises and employees of the Russian military-industrial complex
 
-🔗 https://ruvpk.rip/
+🔗 `https://ruvpk.rip/` (unavailable)
 
 ----
 
@@ -107,7 +107,7 @@ YaCy. Distributed Peer-to-Peer Web Search Engine and Intranet Search Appliance
 
 **Octopoda OS.** The open-source memory operating system for AI agents. Persistent memory, semantic search, loop detection, agent messaging, crash recovery, and real-time observability
 
-🔗 https://github.com/RyjoxTechnologies/Octopoda-OS
+🔗 `https://github.com/RyjoxTechnologies/Octopoda-OS` (unavailable)
 
 **design-md-chrome.** Chrome extension to extract styles from any website and generate DESIGN.md files and design skills for AI based on TypeUI
 

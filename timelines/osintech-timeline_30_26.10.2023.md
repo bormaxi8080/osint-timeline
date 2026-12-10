@@ -24,7 +24,7 @@ A set of social media OSINT tools that I use when participating in Trace Labs Se
 
 OSINT TOOLS - BULGARIA: https://github.com/LinaYorda/OSINT-Tools-Bulgaria
 
-Scientific site of European demography: https://population-europe.org/ 
+Scientific site of European demography: `https://population-europe.org/` (unavailable)
 
 The Human Fertility Database (HFD) is the leading scientific data resource on fertility in the developed countries. This open access database provides detailed and high-quality historical and recent data on period and cohort fertility by age of mother and birth order. The HFD is entirely based on official vital statistics and places a great emphasis on rigorous data checking and documentation. The HFD adopts uniform methodology to warrant data comparability across time and between countries. The database follows open data principles: https://www.humanfertility.org/
 
@@ -50,7 +50,7 @@ The Human Fertility Database (HFD) is the leading scientific data resource on fe
 
 ```Moriarty Project``` is a powerful web based phone number investigation tool. It has 6 features and it allows you to choose either all features, or the features you like. You can visit documentation page to learn more about features: https://github.com/AzizKpln/Moriarty-Project
 
-```comHunter```. Script to get comments from a site: https://github.com/Aetsu/comHunter
+```comHunter```. Script to get comments from a site: `https://github.com/Aetsu/comHunter` (unavailable)
 
 ```usbdeath```. Anti-forensic tool that writes udev rules for known usb devices and do some things at unknown usb insertion or specific usb device removal: https://github.com/trpt/usbdeath
 
@@ -68,7 +68,7 @@ The Human Fertility Database (HFD) is the leading scientific data resource on fe
 
 ```hackerEnv``` is an automation tool that quickly and easily sweep IPs and scan ports, vulnerabilities and exploit them. Then, it hands you an interactive shell for further testing. Also, it generates HTML and docx reports. It uses other tools such as nmap, nikto, metasploit and hydra. Works in kali linux and Parrot OS: https://github.com/abdulr7mann/hackerEnv
 
-```gethead```. HTTP Header Analysis Vulnerability Tool: https://github.com/Aetsu/gethead
+```gethead```. HTTP Header Analysis Vulnerability Tool: `https://github.com/Aetsu/gethead` (unavailable)
 
 ```Beautify Nessus``` scan output: https://github.com/Aetsu/beautyCoon
 

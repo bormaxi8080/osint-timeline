@@ -16,13 +16,13 @@ They laughed happily.
 
 ----
 
-```Operation Archive```. Saving the history behind Cybercriminal Arrests, Documentation, Raids, Seizures, and more: https://github.com/DarkWebInformer/OperationArchive
+```Operation Archive```. Saving the history behind Cybercriminal Arrests, Documentation, Raids, Seizures, and more: `https://github.com/DarkWebInformer/OperationArchive` (unavailable)
 
 Crime Data Frontend. Visualization and download tools for exploring the ```FBI’s Uniform Crime Reporting``` (UCR) data: https://github.com/fbi-cde/crime-data-frontend
 
 ---
 
-A simple Python tool to retrieve the current revenue of a company using its stock ticker, powered by [Yahoo Finance](https://finance.yahoo.com/): https://github.com/DarkWebInformer/company-revenue-lookup
+A simple Python tool to retrieve the current revenue of a company using its stock ticker, powered by [Yahoo Finance](https://finance.yahoo.com/): `https://github.com/DarkWebInformer/company-revenue-lookup` (unavailable)
 
 ----
 
@@ -30,11 +30,11 @@ A simple Python tool to retrieve the current revenue of a company using its stoc
 
 ```Realm OSINT Ex```. A tool to check Microsoft's user real endpoint to get data about a tenant: https://github.com/nix2intel/realm_osint_ex
 
-```Remove All Twitter/X Followers Script```. This script automates the process of removing your Twitter/X followers. Originally inspired by [this Reddit post](https://www.reddit.com/r/Twitter/comments/1gs601u/removing_all_my_followers/), the code was initially generated with the help of ChatGPT: https://github.com/DarkWebInformer/remove-twitter-x-followers
+```Remove All Twitter/X Followers Script```. This script automates the process of removing your Twitter/X followers. Originally inspired by [this Reddit post](https://www.reddit.com/r/Twitter/comments/1gs601u/removing_all_my_followers/), the code was initially generated with the help of ChatGPT: `https://github.com/DarkWebInformer/remove-twitter-x-followers` (unavailable)
 
 ```ExifTool``` meta information reader/writer: https://github.com/exiftool/exiftool
 
-```FBI Watchdog``` is an OSINT tool that monitors domain seizures and DNS record changes in real time, alerting users to law enforcement takedowns and other DNS modifications: https://github.com/DarkWebInformer/FBI_Watchdog
+```FBI Watchdog``` is an OSINT tool that monitors domain seizures and DNS record changes in real time, alerting users to law enforcement takedowns and other DNS modifications: `https://github.com/DarkWebInformer/FBI_Watchdog` (unavailable)
 
 ```IronCalc``` is a new, modern, work-in-progress spreadsheet engine and set of tools to work with spreadsheets in diverse settings: https://github.com/ironcalc/IronCalc
 

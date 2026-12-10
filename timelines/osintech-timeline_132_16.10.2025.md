@@ -36,9 +36,9 @@ A new community project dedicated to Adversarial Prompts called ```PromptIntel``
 
 ```HyperBrowser```. Cloud Browser for your AI Agents. Supercharge your AI agents with lightning-fast cloud browsers. Seamlessly connect your AI to the entire web — no limits, no compromises: https://www.hyperbrowser.ai/
 
-```Doppio Labs```. Search & Match with professionals. Meaningful and carefully personally tailored relationships: https://www.doppio-labs.com/
+```Doppio Labs```. Search & Match with professionals. Meaningful and carefully personally tailored relationships: `https://www.doppio-labs.com/` (unavailable)
 
-```Telegram Reporter Tool```. Tool to automate the process of reporting and many more functions (+43 functions). No coding skills required and very easy to use: https://github.com/Telegram-Reporter/Telegram-Reporter-Tool
+```Telegram Reporter Tool```. Tool to automate the process of reporting and many more functions (+43 functions). No coding skills required and very easy to use: `https://github.com/Telegram-Reporter/Telegram-Reporter-Tool` (unavailable)
 
 ```Bases``` is a core plugin that lets you create database-like views of your notes. Using a base you can view, edit, sort, and filter files and their [properties](https://help.obsidian.md/properties). Bases can help you organize everything from projects to travel plans, reading lists, and more: https://help.obsidian.md/bases
 

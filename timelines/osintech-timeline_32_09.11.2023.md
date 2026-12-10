@@ -16,7 +16,7 @@ Don't type texts on the Internet, or ```Obfuscating the time between keystrokes 
 
 ----
 
-```FerretDB``` was founded to become the de-facto open-source substitute to MongoDB. FerretDB is an open-source proxy, converting the MongoDB 6.0+ wire protocol queries to SQL - using PostgreSQL or SQLite as a database engine: https://www.ferretdb.com/
+```FerretDB``` was founded to become the de-facto open-source substitute to MongoDB. FerretDB is an open-source proxy, converting the MongoDB 6.0+ wire protocol queries to SQL - using PostgreSQL or SQLite as a database engine: https://github.com/FerretDB/FerretDB
 
 GitHub: https://github.com/FerretDB/FerretDB
 
@@ -60,7 +60,7 @@ Juicy info: https://github.com/cipher387/juicyinfo-nuclei-templates
 
 ```Kics```. Find security vulnerabilities, compliance issues, and infrastructure misconfigurations early in the development cycle of your infrastructure-as-code with KICS by Checkmarx: https://github.com/Checkmarx/kics
 
-```Erlik```. Vulnerable Soap Service: https://github.com/anil-yelken/Vulnerable-Soap-Service
+```Erlik```. Vulnerable Soap Service: `https://github.com/anil-yelken/Vulnerable-Soap-Service` (unavailable)
 
 ```ROP``` (Return Oriented Programming) Gadgets are small snippets of a few assembly instructions typically ending in a `ret` instruction which already exist as executable code within each binary or library. These gadgets may be used for binary exploitation and to subvert vulnerable executables: https://github.com/Ben-Lichtman/ropr
 

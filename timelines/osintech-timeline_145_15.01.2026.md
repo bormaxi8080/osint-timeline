@@ -26,7 +26,7 @@ MATE is gone. KDE Plasma 6 on Wayland is the new default. And yes, they made it 
 
 The big shift: Debian 13 base with Linux kernel 6.12 LTS.
 
-https://parrotsec.org/
+`https://parrotsec.org/` (unavailable)
 
 ----
 

@@ -91,10 +91,10 @@ Tesari is designed as an entry point into complex investigations: structure, con
 🔗 https://fleetleaks.com/
 
 **TRACK 2 THREAT** Intelligence Platform
-🔗 https://www.track2pulse.com/
+🔗 `https://www.track2pulse.com/` (unavailable)
 
 **Hades Dark Web Intelligence** Platform
-🔗 https://hades.aikostek.com/
+🔗 `https://hades.aikostek.com/` (unavailable)
 
 **Exegol.** Fully featured and community-driven hacking environment
 🔗 https://github.com/ThePorgs/Exegol

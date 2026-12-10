@@ -60,7 +60,7 @@ Only things you can **open, verify, and actually use**.
 
 **SikkerAPI.** Cybersecurity platform for IP reputation & threat intelligence from a global honeypot network:
 
-🔗 https://sikkerapi.com
+🔗 `https://sikkerapi.com` (unavailable)
 
 ----
 

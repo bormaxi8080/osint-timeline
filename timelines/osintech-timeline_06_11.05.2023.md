@@ -26,7 +26,7 @@ PentestGPT.  GPT-empowered penetration testing tool: https://github.com/GreyDGL/
 
 ### Platforms
 
-```Ethos```. The OT-centric, open-source platform for sharing anonymous early warning threat information: https://www.ethos-org.io/
+```Ethos```. The OT-centric, open-source platform for sharing anonymous early warning threat information: `https://www.ethos-org.io/` (unavailable)
 
 ----
 

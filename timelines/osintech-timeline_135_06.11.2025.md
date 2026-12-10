@@ -77,7 +77,7 @@ GitHub: https://github.com/ail-project/ail-framework
 
 ```Vehicle AI```. AI tool designed to identify vehicles from images. Upload a photo of any car, truck, or motorcycle, and the system instantly recognizes its make, model, year, and other details: https://vehicle-ai.vercel.app/
 
-```WebCleaner```. Search engine designed for efficiency. It allows users to query the top Internet search engines simultaneously from a single, clean interface: https://www.webcleaner.com/
+```WebCleaner```. Search engine designed for efficiency. It allows users to query the top Internet search engines simultaneously from a single, clean interface: `https://www.webcleaner.com/` (unavailable)
 
 ```PrompTessor```. Evaluate, Improve, and Optimize Your AI Prompts: https://promptessor.com/
 

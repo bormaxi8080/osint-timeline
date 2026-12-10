@@ -91,7 +91,7 @@ WiFi/USB capable version of the famous ```BlackMagicProbe``` (or DapLink) debugg
 
 ```Leakix```. A search engine for web services where common types of vulnerabilities have been found (As well as a community of researchers and an online tool for analyzing domain links): https://leakix.net/about
 
-```File Pursuit```. Open Directory Search Engine. Search audio, video, archives, documents, mobile apps and other files. Browse list of IPs/domains with open directories: https://filepursuit.com/
+```File Pursuit```. Open Directory Search Engine. Search audio, video, archives, documents, mobile apps and other files. Browse list of IPs/domains with open directories: `https://filepursuit.com/` (unavailable)
 
 Archive org does not yet have full text search of saved copies of pages, except for collections (Telegram, Pastebin etc). But other web archives have such a feature. For example, ```Australian Troove``` (7,5B+ snapshots for .com domains + other domains): https://trove.nla.gov.au/search/
 

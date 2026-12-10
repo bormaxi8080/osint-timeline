@@ -62,7 +62,7 @@ It's a project created by team Watch Cats during participation in [Bellingcat's
 
 ```Lumina-T2X``` is a unified framework for Text to Any Modality Generation: https://github.com/Alpha-VLLM/Lumina-T2X
 
-Apps that utilize the astounding power of ChatGPT or enhance its UX: https://github.com/adamlui/chatgpt-apps
+Apps that utilize the astounding power of ChatGPT or enhance its UX: `https://github.com/adamlui/chatgpt-apps` (unavailable)
 
 ----
 

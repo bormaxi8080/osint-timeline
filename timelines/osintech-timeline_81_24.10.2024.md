@@ -8,17 +8,17 @@ The main ethical problem of modern recruitment: business must become social.
 
 ----
 
-```Parrot OS 6.2``` released: https://www.parrotsec.org/blog/2024-10-23-parrot-6.2-release-notes/
+```Parrot OS 6.2``` released: `https://www.parrotsec.org/blog/2024-10-23-parrot-6.2-release-notes/` (unavailable)
 
 ----
 
-```A quick overview of what a Social Links OSINT CoE``` (Center of Excellence) is: https://github.com/SocialLinks-IO/center-of-excellence
+```A quick overview of what a Social Links OSINT CoE``` (Center of Excellence) is: `https://github.com/SocialLinks-IO/center-of-excellence` (unavailable)
 
 ```Social Links gives an API to a suite of data extraction and analysis``` methods covering social media, blockchains, messengers, and the Dark Web: https://github.com/SocialLinks-IO/sociallinks-api
 
 ```Interpol Notices transforms for Maltego```. A list of transforms for searching Red, Yellow, and UNSC notices by Name or Phrase: https://github.com/SocialLinks-IO/interpol-notices-maltego
 
-```A free transform to get a reputation of an email address``` in a second with **the power of [emailrep.io](https://github.com/SocialLinks-IO/emailrep-maltego/blob/master/emailrep.io)**: https://github.com/SocialLinks-IO/emailrep-maltego
+```A free transform to get a reputation of an email address``` in a second with **the power of EmailRep**: https://github.com/SocialLinks-IO/emailrep-maltego
 
 ----
 
@@ -34,7 +34,7 @@ The main ethical problem of modern recruitment: business must become social.
 
 ```Efficient and lightweight Golang-based tool for validating email addresses``` with syntax checks and domain verification: https://github.com/zeeshanahmad0201/email_verification_tool
 
-```OSINTR```. OSINT tool for researching individuals based on user input such as email, username, name or company. OFM Stage 1 tool for GRASS (Google Recursive Advanced Search & Scrape) via SerperDev and Firecrawl: https://github.com/0SINTr/osintr
+```OSINTR```. OSINT tool for researching individuals based on user input such as email, username, name or company. OFM Stage 1 tool for GRASS (Google Recursive Advanced Search & Scrape) via SerperDev and Firecrawl: `https://github.com/0SINTr/osintr` (unavailable)
 
 ```Video Transcoder Go```. Efficiently scalable video transcoding service, designed for seamless conversion across multiple formats, ensuring high performance and loose coupling between cloud-based components: https://github.com/harsh082ip/Video-transcoder_Go
 
@@ -79,7 +79,7 @@ The main ethical problem of modern recruitment: business must become social.
 ```OSINT Instagram Guide``` by [@DarknessGate](https://x.com/DarknessGate). Instagram Structure Inspecting Instagram user profile Inspect Instagram handle Instagram display name Profile picture Account bio Followers and following Account options Analyzing Instagram posts Searching Instagram: https://www.authentic8.com/blog/osint-instagram-guide
 
 ```ZEROX OCR```. A quality open source text recognition tool that works very well with complex infographics.
-Free online demo (30 pages limit): https://getomni.ai/ocr-demo
+Free online demo (30 pages limit): `https://getomni.ai/ocr-demo` (unavailable)
 Github repo with #npm package: https://github.com/getomni-ai/zerox
 
 ----

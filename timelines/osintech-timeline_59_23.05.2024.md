@@ -10,7 +10,7 @@ How open source journalism transformed investigations: https://www.youtube.com/w
 
 ----
 
-```hackyx```. The Search Engine for Cybersecurity: https://hackyx.io/ (GitHub: https://github.com/aituglo/hackyx)
+```hackyx```. The Search Engine for Cybersecurity: https://hackyx.io/ (GitHub: `https://github.com/aituglo/hackyx` (unavailable))
 
 ```Browse Awesome Maps + Data```, where vast amounts of information are beautifully mapped and visualized: https://github.com/thedoubler/awesome-maps-data
 
@@ -46,7 +46,7 @@ Many headphones can send commands to its device, such as Airpods, with a single 
 
 ```BlueToolkit``` is an extensible Bluetooth Classic vulnerability testing framework that helps uncover new and old vulnerabilities in Bluetooth-enabled devices. Could be used in the vulnerability research, penetration testing and bluetooth hacking. We also collected and classified Bluetooth vulnerabilities in an "Awesome Bluetooth Security" way: https://github.com/sgxgsx/BlueToolkit
 
-```Whatsapp Exploit``` to spoofing impersonate of reply message: https://github.com/lichti/whats-spoofing
+```Whatsapp Exploit``` to spoofing impersonate of reply message: `https://github.com/lichti/whats-spoofing` (unavailable)
 
 ----
 

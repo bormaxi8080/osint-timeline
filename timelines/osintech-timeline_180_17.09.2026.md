@@ -134,7 +134,7 @@ The **FinanceDatabase** serves the role of providing anyone with any type of f
 
 **OpenVibe** is an open-source, locally running agentic coding environment built with Tauri, Rust, React, and Monaco. It combines an AI conversation workspace, code editing, source control, terminal and language-server integration, MCP tools, sub-agent research, and an isolated agent-controlled browser in one lightweight desktop application:
 
-🔗 https://github.com/nihmadev/OpenVibe
+🔗 `https://github.com/nihmadev/OpenVibe` (unavailable)
 
 **Wechaty** is a conversational RPA SDK that simplifies the process of building chatbots. It's like a Swiss Army knife for chatbot development, providing a universal interface to various messaging platforms such as WhatsApp, WeChat, and more. With Wechaty, you write your bot code once, and it runs on any of the supported platforms. This means you can focus on creating engaging conversational experiences without worrying about the underlying complexities of each platform's API. It's open-source, easy to use, and backed by a vibrant community that's ready to help you bring your chatbot ideas to life:
 

@@ -51,7 +51,7 @@ Your project can be featured here. To collaborate, please send me a private mess
 
 **Chimeras.** Multi-agent AI security testing framework:
 
-🔗 https://github.com/Cybathreat/Chimeras
+🔗 `https://github.com/Cybathreat/Chimeras` (unavailable)
 
 **Transcriber.** AI-powered transcription for audio & video with Whisper - self-hosted, fast, and open-source:
 

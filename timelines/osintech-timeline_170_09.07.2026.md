@@ -52,7 +52,7 @@ Add **Dashboard++** to your Obsidian vault. This repository is an Obsidian vault
 
 **StaffSpy.** Staff fetcher library for LinkedIn - obtain experiences, schools, skills & contact info:
 
-🔗 https://github.com/cullenwatson/StaffSpy
+🔗 `https://github.com/cullenwatson/StaffSpy` (unavailable)
 
 **Netrix Astra v2.** The world's most sophisticated street level image geolocation software:
 

@@ -44,7 +44,7 @@ A list of OSINT tools that may be useful to you when conducting investigations r
 
 **OSINT Tools, Services and Investigations:**
 
-```Telegram Checker```. A Python tool for checking Telegram accounts via phone numbers. Automatically verifies account existence, downloads profile pictures, and provides detailed user information in a clean JSON format. Built with Telethon API for reliable Telegram interaction: https://github.com/unnohwn/telegram-checker
+```Telegram Checker```. A Python tool for checking Telegram accounts via phone numbers. Automatically verifies account existence, downloads profile pictures, and provides detailed user information in a clean JSON format. Built with Telethon API for reliable Telegram interaction: `https://github.com/unnohwn/telegram-checker` (unavailable)
 
 ```WhatsApp Spy``` is an app designed to monitor and log all on-screen texts whenever a user opens WhatsApp / Whatsapp Business. It also supports Instagram and Messenger, sending logs to either Discord or Telegram, without port forwarding: https://github.com/wellrodrig/Whatsapp-Spy
 

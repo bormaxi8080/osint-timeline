@@ -30,7 +30,7 @@ Fallen.
 
 ----
 
-```Flood Runner```. An open-source framework that allows you to easily monitor your web applications, using end-to-end browser tests: https://www.floodrunner.dev/
+```Flood Runner```. An open-source framework that allows you to easily monitor your web applications, using end-to-end browser tests: `https://www.floodrunner.dev/` (unavailable)
 
 GitHub: https://github.com/FloodRunner/FloodRunner
 
@@ -40,7 +40,7 @@ GitHub: https://github.com/FloodRunner/FloodRunner
 
 ```Awesome Threat Detection and Hunting```. A curated list of awesome threat detection and hunting resources: https://github.com/0x4D31/awesome-threat-detection
 
-```V2Ray Configurations Hub``` is a cutting-edge, fully automated platform designed to collect, process, and distribute high-quality V2Ray configurations. Powered by intelligent algorithms, it systematically gathers **Vmess**, **Vless**, **Shadowsocks**, **Trojan**, **Hysteria2**, **TUIC**, and **Reality** configurations from publicly accessible Telegram channels. The platform categorizes configurations based on open and closed ports, eliminates duplicates, resolves addresses using IP addresses, and updates configuration titles to reflect server and protocol properties, including network type, security type, IP address, port, and associated country. With over 10,000 configurations spanning 100+ countries, it ensures reliable, secure, and optimized connections for users worldwide: https://github.com/eQnz/configs-collector-v2ray
+```V2Ray Configurations Hub``` is a cutting-edge, fully automated platform designed to collect, process, and distribute high-quality V2Ray configurations. Powered by intelligent algorithms, it systematically gathers **Vmess**, **Vless**, **Shadowsocks**, **Trojan**, **Hysteria2**, **TUIC**, and **Reality** configurations from publicly accessible Telegram channels. The platform categorizes configurations based on open and closed ports, eliminates duplicates, resolves addresses using IP addresses, and updates configuration titles to reflect server and protocol properties, including network type, security type, IP address, port, and associated country. With over 10,000 configurations spanning 100+ countries, it ensures reliable, secure, and optimized connections for users worldwide: `https://github.com/eQnz/configs-collector-v2ray` (unavailable)
 
 ```Telegram Message Forwarder Bot```. A telegram bot to forward messages automatically when they arrived: https://github.com/viperadnan-git/telegram-message-forwarder-bot
 

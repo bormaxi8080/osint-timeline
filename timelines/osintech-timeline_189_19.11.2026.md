@@ -144,7 +144,7 @@ Your project can be featured here. To collaborate, please send me a private mess
 
 **WEB CAPTURING OSINT TOOLS.** Tools developed specifically for OSINT and forensic. Simple web content saving tools. Proof & Evidence Verification Tools:
 
-🔗 https://github.com/cipher387/osint_stuff_tool_collection#web-capturing-tools
+🔗 https://github.com/cipher387/osint_stuff_tool_collection/blob/main/README.md
 
 **They sent it.** Free archive of marketing email (really large). 70,965 brands, 5,125,646 emails, 187,867 sending domains:
 

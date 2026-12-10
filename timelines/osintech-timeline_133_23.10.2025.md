@@ -32,7 +32,7 @@ Open Source Guide to Investigating ```Chinese Companies```: https://gijn.org/res
 
 ```Sussex Global Analysis``` start.me collection: https://start.me/p/ADypgr/intelligence-subject-matter
 
-```SAWEST Public Sources 2024```. Websites with open data for different countries - National portal, ministries and government organizations, Registers, Public Records, Statistics, Laws/Legislation, News, TV/Radio, Social networks, forums: https://sawest.eu
+```SAWEST Public Sources 2024```. Websites with open data for different countries - National portal, ministries and government organizations, Registers, Public Records, Statistics, Laws/Legislation, News, TV/Radio, Social networks, forums: `https://sawest.eu` (unavailable)
 
 ```Open Source Intelligence: Free Satellite Services for Investigations```. Detailed article with technical specifications and limitations by _aircorridor_ for Hackers Arise. NASA Earth, EOSDA, Copernicus and Google Earth: https://hackers-arise.com/open-source-intelligence-free-satellite-services-for-investigations/
 

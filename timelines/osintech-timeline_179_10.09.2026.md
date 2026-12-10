@@ -47,7 +47,7 @@ Your project can be featured here. To collaborate, please send me a private mess
 
 **Moli Browser.** A browser engine built for AI agents. Real JavaScript, DOM, and browser APIs · One-shot, non-retained layout and CPU rendering · CLI, CDP, WebDriver Classic, and WebDriver BiDi:
 
-🔗 https://github.com/moli-browser/moli-
+🔗 https://github.com/lexmount/moli
 
 **Digital Asset Inventory.** Local-first scanner for discovering accounts and digital assets from data you already have: bookmarks, password-manager exports, browser history, local email archives, and saved Google/Apple connected-app pages:
 

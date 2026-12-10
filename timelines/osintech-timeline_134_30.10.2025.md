@@ -24,7 +24,7 @@ Breath
 
 ```Maps for OSINT```. Traffic, Cameras, Flight, Maritime, Wildfire/Disaster and others: https://start.me/p/8ykwnj/mappy
 
-```Nadir.Space```. Track satellites in real time. A simple, fast way to see what’s above you. Open the tracker, pick an object, and watch it move: https://nadir.space/
+```Nadir.Space```. Track satellites in real time. A simple, fast way to see what’s above you. Open the tracker, pick an object, and watch it move: `https://nadir.space/` (unavailable)
 
 ```AntiPublic```. Historical tool and database offering lookup services for billions of compromised credentials (email/password pairs) sourced from public data breaches: https://antipublic.net
 
@@ -48,7 +48,7 @@ A brutally honest ```WhatsApp Web analyzer``` (Chrome extension). It quietly mon
 
 ```OpenAI Academy```. Unlock the opportunities of the AI era by equipping yourself with the knowledge and skills to harness artificial intelligence effectively: https://academy.openai.com/
 
-```OpenAI Prompt Packs``` - ChatGPT for any Role: https://academy.openai.com/public/tags/prompt-packs-6849a0f98c613939acef841c
+```OpenAI Prompt Packs``` - ChatGPT for any Role: https://academy.openai.com/public/search?query=prompt+packs&type=contents
 
 ```AIDEFEND```. An AI-focused defensive countermeasures knowledge base: https://edward-playground.github.io/aidefense-framework/
 
@@ -102,7 +102,7 @@ GitHub: https://github.com/kiisu-io/kiisu4
 
 ```Cold Relation```. Online OSINT toolkit. Domain dossier, exif viewer, cryptocurrency addresses info search, social media search tools, Chine social media search tools and more: https://coldrelation.com/
 
-```Spottr```. An online tool for finding specific objects in videos. Simply describe what you want to find in words and receive timecodes where it appears: https://usespottr.com/
+```Spottr```. An online tool for finding specific objects in videos. Simply describe what you want to find in words and receive timecodes where it appears: `https://usespottr.com/` (unavailable)
 
 ----
 

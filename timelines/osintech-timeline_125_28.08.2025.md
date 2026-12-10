@@ -30,7 +30,7 @@ I'm like a chronicle. I'm like Chthon. I've always been like this. Serebryansky 
 
 ```Matkap``` is intended for educational and research purposes only. This tool is designed to help cybersecurity professionals analyze and understand Telegram bot interactions, particularly those that may pose security risks: https://github.com/0x6rss/matkap
 
-```Clear My Spam``` is an open source and mobile friendly Ruby on Rails app designed to declutter your Gmail inbox, with an emphasis on simplicity, usability, and security: https://github.com/jonathanchen7/clearmyspam
+```Clear My Spam``` is an open source and mobile friendly Ruby on Rails app designed to declutter your Gmail inbox, with an emphasis on simplicity, usability, and security: `https://github.com/jonathanchen7/clearmyspam` (unavailable)
 
 ```Mindmap Generator```. An intelligent document analysis tool that uses Large Language Models to generate comprehensive, hierarchical mindmaps from any text document: https://github.com/Dicklesworthstone/mindmap-generator
 
@@ -76,7 +76,7 @@ Python Implementation of ```MUVERA``` (Multi-Vector Retrieval via Fixed Dimensio
 
 ```Strawberry Browser```. The power of AI  in your daily workflows: https://strawberrybrowser.com/
 
-```4me.tools``` - Free Online Tools. Convert images, download videos, generate UUIDs, create passwords, check IP addresses, and convert playlists with ease. Our comprehensive suite of free online tools is designed to simplify your digital tasks: https://4me.tools/
+```4me.tools``` - Free Online Tools. Convert images, download videos, generate UUIDs, create passwords, check IP addresses, and convert playlists with ease. Our comprehensive suite of free online tools is designed to simplify your digital tasks: `https://4me.tools/` (unavailable)
 
 ----
 

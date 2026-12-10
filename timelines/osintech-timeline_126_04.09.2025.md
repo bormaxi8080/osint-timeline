@@ -40,7 +40,7 @@ All materials are for educational purposes only and from open sources. We are no
 
 ```Meawfy``` is a web app that lets you comb through the massive number of files on [Mega.nz](http://mega.nz/) using intelligent crawler technology. Find everything from educational resources to open source software to documentaries, using Meawfy’s intelligent crawlers that make it the most advanced and comprehensive file search engine for [Mega.nz](http://mega.nz/) on the web. Try it out yourself here: [https://meawfy.com/](https://meawfy.com/)
 
-```Email Permulator```. Enter first name, last name, maiden name, nickname, date of birth, custom email domain and other parameters to generate possible emails variations for person of interest [app](https://app--ethereal-mail-9717472e.base44.app/)
+```Email Permulator```. Enter first name, last name, maiden name, nickname, date of birth, custom email domain and other parameters to generate possible emails variations for person of interest app (`https://app--ethereal-mail-9717472e.base44.app/`, unavailable)
 
 ```iKnowWhatYouDownload```. Monitors BitTorrent activity by IP, showing what content is being downloaded: https://iknowwhatyoudownload.com/ru/peer/
 

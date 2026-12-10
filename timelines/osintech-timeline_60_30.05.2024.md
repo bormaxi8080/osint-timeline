@@ -16,7 +16,7 @@ Dissecting Scattered Spider with Maltego. Profiling requires conducting in-depth
 
 Hack-a-sat writeups: [https://github.com/solar-wine/writeups…](https://t.co/PIkGXuAKSN)
 
-Hack-a-sat players corner: [https://hackasat.com/players-corner/](https://t.co/aQwVw117nU)
+Hack-a-sat players corner: `https://hackasat.com/players-corner/` (`https://t.co/aQwVw117nU`, unavailable)
 
 ----
 

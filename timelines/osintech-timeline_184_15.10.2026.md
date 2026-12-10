@@ -111,7 +111,7 @@ A curated collection of cutting-edge AI agent frameworks, developer tools, and a
 
 **HoneyComb.** AI coding agents forget. They forget across sessions, and they forget across tools. A decision you reached in Claude Code at midnight is invisible to Cursor the next morning. Honeycomb fixes that. Learn something once; recall it everywhere:
 
-🔗 https://github.com/legioncodeinc/honeycomb
+🔗 `https://github.com/legioncodeinc/honeycomb` (unavailable)
 
 **CortexDB.** AI memory and a knowledge graph in one SQLite file. Pure Go: vectors, RAG, agent memory, RDF/SPARQL, Cypher, 80+ MCP tools. Works without an embedding model:
 

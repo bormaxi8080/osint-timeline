@@ -60,7 +60,7 @@ A list of useful payloads and bypass for Web Application Security and Pentest/CT
 
 ```HackSys Extreme Vulnerable Driver (HEVD)``` for Windows & Linux: https://github.com/hacksysteam/HackSysExtremeVulnerableDriver
 
-```GivingStorm```. The beginnings of a C2 framework. Currently without all the C2 stuff so far. Generates a dual stage VBS infection vector, and a dual stage HTA infection vector. The variables take into account C2 addresses, Koadic/Empire payloads, and a few delivery mechanisms. The payload files are output to an aptly named directory "Payloads" that is created if not already present: https://github.com/LiveGray/GIVINGSTORM
+```GivingStorm```. The beginnings of a C2 framework. Currently without all the C2 stuff so far. Generates a dual stage VBS infection vector, and a dual stage HTA infection vector. The variables take into account C2 addresses, Koadic/Empire payloads, and a few delivery mechanisms. The payload files are output to an aptly named directory "Payloads" that is created if not already present: `https://github.com/LiveGray/GIVINGSTORM` (unavailable)
 
 ----
 
