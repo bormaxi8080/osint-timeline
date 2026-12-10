@@ -9,6 +9,8 @@ Every week, I manually curate tools, research, and services that are genuinely u
 No hype. No SEO noise. No “AI startups that change everything”.  
 Only things you can **open, verify, and actually use**.
 
+[Link audit for 10 December 2026](reports/LINK_AUDIT_2026-12-10.md) · [Unconfirmed URLs](reports/LINK_AUDIT_2026-12-10.md#unconfirmed-external-urls) · [Confirmed broken links](reports/LINK_AUDIT_2026-12-10.md#confirmed-broken-links)
+
 ## 📚 Browse Resources by Topic
 
 Explore **11 thematic collections** of tools, articles, and guides from the timelines, organized by task with source references.
