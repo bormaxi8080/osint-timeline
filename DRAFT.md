@@ -42,25 +42,49 @@ The World's End
 
 **OSINT Tools, Services and Investigations:**
 
+Maruvan. Archive websites, Telegram channels, cloud folders and other resources into open formats (WARC/WACZ, BagIt, JSON):
 
+https://github.com/maruvan/maruvan
+
+FluxMRC. Offline MRC PDF Compressor with on-device OCR, PDF/A-1b & Adaptive AI - by Fariborz Developer:
+
+https://github.com/Fariborz-devs/FluxMRC
+
+Vorssaint. Free and open-source macOS menu bar toolkit. Per app volume, a real system monitor, a better app switcher, window snapping, Dock previews, clipboard history, text snippets, a file shelf, an uninstaller. The utilities Mac users usually buy one by one, together behind a single menu bar icon, with no account, no telemetry and no subscription:
+
+https://github.com/vorssaint/vorssaint-utils
 
 ----
 
 **Universal Search & AI:**
 
+Synapse. Local-first knowledge base that turns JSONL records into a searchable graph, backed by SurrealDB, Ollama embeddings, and Neo4j, with hybrid BM25 and vector search and a read-only MCP server for coding agents. Includes a demo dataset and setup scripts:
 
+https://github.com/Keutonim/Synapse
 
 ----
 
 **Software Development & APIs:**
 
+Atlas is a Claude Code plugin. Run `/atlas` in a repo. Claude reads the code and groups it by what it _does_, then a builder adds the facts (real imports, database tables, outside services, git history). The result is a single interactive page: the app as one box, which opens into frontend / backend / database, then meaningful groups, then files:
 
+https://github.com/papapitufo/atlas
+
+Fluree. Data you can trust, at speeds you don't expect. Temporal, verifiable and standards-compliant, with git-like branching and merging, integrated vector, text and geo search, and fine-grained access control: no external dependencies:
+
+https://github.com/fluree/db
+
+Material 3 Expressive. Give AI coding agents the judgment to design coherent, usable, production-minded interfaces. An Agent Skill for designing, implementing, modernizing, and reviewing Material 3 Expressive experiences across native and cross-platform projects:
+
+https://github.com/asimawdah/material-expressive-skill
 
 ----
 
 **Linux & DevOps:**
 
+DeadWeight. Fast CLI tool to audit disk usage of dev artifacts (venv, node_modules, build caches) and clean them safely:
 
+https://github.com/ASCTeam-prog/deadweight
 
 ----
 
