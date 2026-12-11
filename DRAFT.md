@@ -98,7 +98,9 @@ https://github.com/21cncstudio/project_aura
 
 **New from CyberDetective:**
 
+Historical Aerial View. Historic Aerial View unifies 14 authoritative public aerial and satellite archives (1924-2026) into one workspace:
 
+https://historicaerialview.com/
 
 ----
 
