@@ -36,7 +36,9 @@ The World's End
 
 ----
 
+Well-Kept Secrets Educational Platform. More than 80 interactive lessons about Secrets, Identity, Cryptography, Critical Infrastructure, AI and other:
 
+https://well-kept-secrets.vercel.app/
 
 ----
 
@@ -93,6 +95,14 @@ https://github.com/ASCTeam-prog/deadweight
 Project Aura AQ is an open-source ESP32-S3 air-quality station built for makers who want a polished, finished device rather than a temporary sensor prototype. You print the enclosure, install top-tier sensors, flash the firmware from a browser, and get a touchscreen air-quality monitor with a local web dashboard, OTA updates, MQTT/Home Assistant integration, optional 0-10V ventilation control, and no cloud dependency:
 
 https://github.com/21cncstudio/project_aura
+
+nyanBOX. A compact ESP32 Wroom32U toolkit for wireless security-scan, analyze, and spoof RF, Wi-Fi, and BLE protocols, all from an intuitive menu-driven interface. No complex commands or coding required. Designed for ease of use while exploring wireless communication in a responsible, educational manner:
+
+https://github.com/jbohack/nyanBOX
+
+**ESP-Drone** is an open-source drone solution for Espressif SoCs. The flight hardware can be controlled by a mobile app or gamepad over **Wi-Fi**. ESP-Drone has **simple hardware** and an extensible architecture, making it suitable for **STEAM education** and prototyping. The flight-control core is derived from the **Crazyflie** open-source project and is licensed under GPL-3.0:
+
+https://github.com/espressif/esp-drone
 
 ----
 
