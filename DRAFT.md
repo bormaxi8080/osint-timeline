@@ -68,6 +68,34 @@ Graphity. Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into
 
 https://github.com/Graphify-Labs/graphify
 
+Carry. Automatic ChatGPT backup to a folder you own. Carry saves each chat as Markdown and keeps the original attachments alongside it. About every two hours while your browser is open, Carry checks for new chats and adds new replies to the same notes:
+
+https://carry.md/chatgpt-backup/
+
+confab is the CLI for Confabulous Code. Sync and explore Claude Code, Codex, OpenCode, and Cursor sessions. Connect `confab` to your Confabulous Code backend to capture transcripts in real time for exploration, sharing, and analysis:
+
+https://github.com/ConfabulousDev/confab
+
+Agent History. Every agent session, one board. A local-first task board + searchable librarian for your**Claude Code** and **Codex** sessions - live status, full-text search over every transcript, click-to-jump, and one-click resume:
+
+https://github.com/LinnkLabs/AgentHistory
+
+SessionMaster. One live menu-bar console for every AI coding session on your Mac - Claude Code and Codex, across CLI **and** desktop apps. Stop juggling a dozen terminal and app windows: see every session, know which one needs you, and jump straight to it:
+
+https://github.com/wushan/session-master
+
+Claudine. A kanban board for managing Claude Code and OpenAI Codex conversations:
+
+https://github.com/salam/claudine
+
+Switchyard. One local yard for every AI coding session: search the archive, watch agents live, track schedules, and hand a chat to another account or tool when the limit hits. Switchyard is a local web app (Next.js, runs on `127.0.0.1`) that reads the session files Codex, Claude Code, OpenCode and Antigravity already write to your disk. It keeps a searchable SQLite archive of them, streams open conversations as they change, lists the scheduled tasks of each tool with their run history, and packages a conversation so another account or another tool can continue it with verified context:
+
+https://github.com/huseyinkaplandev/switchyard
+
+ChatGPT Markdown Export. A lightweight browser extension for archiving ChatGPT conversations in durable, reusable formats - Markdown, HTML, and ZIP:
+
+https://github.com/thekester/chatgpt-export
+
 ----
 
 **Software Development & APIs:**
