@@ -36,6 +36,10 @@ The World's End
 
 ----
 
+GIJN’s Top Investigative Tools of 2026:
+
+https://gijn.org/stories/top-investigative-tools-2026/
+
 Awesome ATS. A curated global directory of applicant tracking systems, employer career pages, job boards and job search engines:
 
 https://github.com/bormaxi8080/awesome-ats
