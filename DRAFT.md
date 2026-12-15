@@ -36,6 +36,12 @@ The World's End
 
 ----
 
+Cybersecurity Tech Map  
+  
+Worldwide interactive map of 3K+ companies. Search by location, company name or founder.955 investors, 1523 deals:
+
+https://securitytechmap.com/
+
 Well-Kept Secrets Educational Platform. More than 80 interactive lessons about Secrets, Identity, Cryptography, Critical Infrastructure, AI and other:
 
 https://well-kept-secrets.vercel.app/
@@ -47,6 +53,10 @@ https://well-kept-secrets.vercel.app/
 Maruvan. Archive websites, Telegram channels, cloud folders and other resources into open formats (WARC/WACZ, BagIt, JSON):
 
 https://github.com/maruvan/maruvan
+
+Mobile Agent Testers. AI testers that use your mobile app like real users. 20 Claude Code agents on 20 iOS and Android phones, in parallel, on GitHub Actions. They report broken flows, translation, layout and accessibility bugs:
+
+https://github.com/pierridotite/mobile-agent-testers
 
 FluxMRC. Offline MRC PDF Compressor with on-device OCR, PDF/A-1b & Adaptive AI - by Fariborz Developer:
 
