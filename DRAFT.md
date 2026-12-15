@@ -158,6 +158,10 @@ Historical Aerial View. Historic Aerial View unifies 14 authoritative public aer
 
 https://historicaerialview.com/
 
+Baltic Firms. 828,713 active companies of 🇱🇹 Lithuania, 🇱🇻 Latvia and 🇪🇪 Estonia in one database. Status, finances, taxes, employees and risks:
+
+https://www.balticfirms.eu/
+
 ----
 
 
