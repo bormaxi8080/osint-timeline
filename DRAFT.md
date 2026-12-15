@@ -86,6 +86,10 @@ confab is the CLI for Confabulous Code. Sync and explore Claude Code, Codex, Op
 
 https://github.com/ConfabulousDev/confab
 
+AIUsage. One dashboard to manage all your AI subscriptions - track quotas, costs, accounts, Claude Code proxy, and Codex proxy in one place:
+
+https://github.com/sylearn/AIUsage
+
 Agent History. Every agent session, one board. A local-first task board + searchable librarian for your**Claude Code** and **Codex** sessions - live status, full-text search over every transcript, click-to-jump, and one-click resume:
 
 https://github.com/LinnkLabs/AgentHistory
