@@ -36,6 +36,10 @@ The World's End
 
 ----
 
+Awesome ATS. A curated global directory of applicant tracking systems, employer career pages, job boards and job search engines:
+
+https://github.com/bormaxi8080/awesome-ats
+
 Cybersecurity Tech Map  
   
 Worldwide interactive map of 3K+ companies. Search by location, company name or founder.955 investors, 1523 deals:
