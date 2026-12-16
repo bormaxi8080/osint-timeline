@@ -2,6 +2,12 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.5.1 · 2026-12-16
+
+- Navigate the homepage calendar by month, year or swipe, with links to the corresponding archive month and a shortcut back to the latest edition.
+- Open subscription links and GitHub Markdown sources in separate tabs, keeping issue line anchors intact.
+- Show eight recent issues below the featured issue on the homepage. Check their order and desktop and mobile grid layouts in browser tests.
+
 ## 1.5.0 · 2026-12-16
 
 - Add local bookmarks, portable backups, downloads and feeds, publication analytics, change tracking and editorial review artifacts.

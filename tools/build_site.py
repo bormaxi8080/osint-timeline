@@ -123,6 +123,14 @@ def build():
             year=y,
         )
 
+    years = sorted({int(i["date"][:4]) for i in issues}, reverse=True)
+    months = [month(y, m) for y in years for m in range(1, 13)]
+    first, last = min(dates)[:7], max(dates)[:7]
+    active_months = [
+        m
+        for m in sorted(months, key=lambda m: (m["year"], m["month"]))
+        if first <= f"{m['year']}-{m['month']:02d}" <= last
+    ]
     page(
         "",
         "home",
@@ -131,16 +139,17 @@ def build():
         new=activity["new"],
         history=history,
         dates=dates,
-        month=month(today.year, today.month),
+        years=years,
+        months=months,
+        active_months=active_months,
     )
-    years = sorted({int(i["date"][:4]) for i in issues}, reverse=True)
     page(
         "archive/",
         "archive",
         "Archive",
         years=years,
         dates=dates,
-        months=[month(y, m) for y in years for m in range(1, 13)],
+        months=months,
     )
     rows = list(search_rows(issues, resources))
     for key, title, records in [

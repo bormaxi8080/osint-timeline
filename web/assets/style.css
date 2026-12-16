@@ -305,6 +305,70 @@ button[aria-pressed="true"],
 .days a {
   border-radius: 7px;
 }
+#home-calendar {
+  padding: 16px;
+  container-type: inline-size;
+}
+.calendar-controls {
+  display: grid;
+  grid-template-columns: 34px 1fr 72px 34px;
+  gap: 3px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.calendar-controls:not([hidden]) + .calendar-grid h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.calendar-controls select {
+  width: 100%;
+  padding: 7px 1px;
+  font-size: 15px;
+  font-weight: 650;
+  border-color: transparent;
+}
+#pick-year {
+  color: var(--muted);
+  font: 14px var(--mono);
+}
+.calendar-controls button {
+  font:
+    23px/32px Arial,
+    sans-serif;
+  padding: 0;
+}
+#home-calendar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  border-color: transparent;
+}
+#home-calendar .row {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 12px;
+}
+#latest-month {
+  color: var(--ink);
+  padding: 4px 0;
+  border: none;
+}
+#home-calendar .days {
+  min-height: 242px;
+  grid-auto-rows: 32px;
+  touch-action: pan-y pinch-zoom;
+}
+@container (max-width: 257px) {
+  .calendar-controls {
+    grid-template-columns: 30px 1fr 63px 30px;
+  }
+  .calendar-controls select {
+    font-size: 13px;
+  }
+}
 aside > .month {
   margin: 12px 0 30px;
 }

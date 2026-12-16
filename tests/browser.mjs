@@ -67,8 +67,87 @@ try {
         await p.locator(".latest").getAttribute("href"),
         "/osint-timeline/issues/" + latest.id + "/",
       );
+      const recent = p.locator(".split .gallery .card");
+      assert.deepEqual(
+        await recent.evaluateAll((cards) => cards.map((card) => card.pathname)),
+        issues
+          .slice(1, 9)
+          .map(({ id }) => "/osint-timeline/issues/" + id + "/"),
+      );
+      const columns = engine === webkit ? 2 : 4;
+      const rows = await recent.evaluateAll((cards) =>
+        cards.map((card) => card.getBoundingClientRect().top),
+      );
+      assert.equal(rows.length, 8);
+      assert.equal(new Set(rows).size, 8 / columns);
+      for (const top of new Set(rows)) {
+        assert.equal(rows.filter((y) => y === top).length, columns);
+      }
       if (process.env.PREVIEW)
         await p.screenshot({ path: "../" + engine.name() + ".png" });
+      const visiblePeriod = () =>
+        p
+          .locator("#home-calendar [data-period]:visible")
+          .getAttribute("data-period");
+      assert.equal(await visiblePeriod(), latest.date.slice(0, 7));
+      assert(await p.isDisabled("#next-month"));
+      assert.equal(
+        await p.locator("#home-calendar .days a").count(),
+        issues.length,
+      );
+      await p.click("#prev-month");
+      await p.selectOption("#pick-year", "2024");
+      await p.selectOption("#pick-month", "1");
+      await p.click("#prev-month");
+      assert.equal(await visiblePeriod(), "2023-12");
+      await p.click("#next-month");
+      assert.equal(await visiblePeriod(), "2024-01");
+      await p.selectOption("#pick-month", "2");
+      assert.equal(
+        await p
+          .locator('#home-calendar a[aria-label^="2024-02-29"]')
+          .getAttribute("href"),
+        "/osint-timeline/issues/47/",
+      );
+      assert.equal(
+        await p.locator("#calendar-link").getAttribute("href"),
+        "/osint-timeline/archive/?view=calendar&year=2024&month=02",
+      );
+
+      // Open a real tab, but intercept the destination in CI.
+      async function expectNewTab(link, expected) {
+        const original = p.url();
+        assert.equal(await link.getAttribute("href"), expected);
+        await p
+          .context()
+          .route(expected.split("#")[0], (route) =>
+            route.fulfill({
+              contentType: "text/html",
+              body: "External destination",
+            }),
+          );
+        const opened = p.context().waitForEvent("page", { timeout: 10000 });
+        await link.click();
+        const popup = await opened;
+        await popup.waitForURL(expected, { timeout: 10000 });
+        assert.equal(await popup.evaluate(() => window.opener === null), true);
+        await popup.close();
+        assert.equal(p.url(), original);
+      }
+      await expectNewTab(
+        p.getByRole("link", { name: /Subscribe via Substack/ }),
+        "https://osintech.substack.com/subscribe",
+      );
+      assert.equal(await visiblePeriod(), "2024-02");
+      await p.selectOption("#pick-year", "2023");
+      assert.equal(await visiblePeriod(), "2023-04");
+      assert(await p.isDisabled("#prev-month"));
+      await p.click("#latest-month");
+      assert.equal(await visiblePeriod(), latest.date.slice(0, 7));
+      if (process.env.PREVIEW)
+        await p
+          .locator("#home-calendar")
+          .screenshot({ path: "../calendar-" + engine.name() + ".png" });
       await p.click("#theme");
       await go("archive/?view=calendar&year=" + latest.date.slice(0, 4));
       assert(await p.locator("html.light").count());
@@ -101,6 +180,10 @@ try {
       await p.click("#results h3 a");
       await p.waitForSelector("article h2");
       assert((await p.locator("article").innerText()).includes("#47"));
+      const markdown = p.getByRole("link", { name: /Markdown · L/ }).first();
+      const destination = await markdown.getAttribute("href");
+      assert.match(destination, /\.md#L\d+$/);
+      await expectNewTab(markdown, destination);
       await go("issues/47/");
       assert(
         (

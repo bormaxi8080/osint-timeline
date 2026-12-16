@@ -1,11 +1,15 @@
 {% macro calendar(m,dates) %}
 <section class="month" data-year="{{m.year}}" data-month="{{m.month}}">
-<h3>{{m.label}} <span>{{m.year}}</span></h3><div class="days">
+<h3>{{m.label}} <span>{{m.year}}</span></h3>
+{{days(m,dates)}}
+</section>{% endmacro %}
+{% macro days(m,dates) %}
+<div class="days">
 {% for d in 'MTWTFSS' %}<small>{{d}}</small>{% endfor %}
 {% for week in m.weeks %}{% for d in week %}
 {% set dt='%04d-%02d-%02d'|format(m.year,m.month,d) %}
 {% if dt in dates %}<a aria-label="{{dt}} · Issue {{dates[dt].id}}" title="#{{dates[dt].id}} · {{dates[dt].intro}}" href="{{root}}issues/{{dates[dt].id}}/">{{d}}</a>{% else %}<span>{{d or ''}}</span>{% endif %}
-{% endfor %}{% endfor %}</div></section>{% endmacro %}
+{% endfor %}{% endfor %}</div>{% endmacro %}
 {% macro card(i) %}
 <a href="{{root}}issues/{{i.id}}/" class="card" data-date="{{i.date}}">
 <img width="270" height="355" src="{{root}}covers/{{i.id}}-sm.webp" alt="" loading="lazy">

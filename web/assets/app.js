@@ -28,6 +28,67 @@ for (let a of all(".copy"))
       location.hash = a.hash;
     }
   };
+if ($("#home-calendar")) {
+  const periods = all("#home-calendar [data-period]");
+  const month = $("#pick-month"),
+    year = $("#pick-year");
+  const prev = $("#prev-month"),
+    next = $("#next-month"),
+    latest = $("#latest-month");
+  const last = periods.length - 1;
+  let current = last;
+
+  function showPeriod(index) {
+    if (index < 0 || index > last) return;
+    periods[current].hidden = true;
+    current = index;
+    periods[current].hidden = false;
+    const [y, m] = periods[current].dataset.period.split("-");
+    year.value = y;
+    month.value = String(Number(m));
+    for (const option of month.options) {
+      option.disabled = !periods.some(
+        (p) => p.dataset.period === y + "-" + option.value.padStart(2, "0"),
+      );
+    }
+    prev.disabled = current === 0;
+    next.disabled = latest.disabled = current === last;
+    $("#calendar-link").href =
+      root + "archive/?view=calendar&year=" + y + "&month=" + m;
+  }
+  function selectPeriod() {
+    const wanted = year.value + "-" + month.value.padStart(2, "0");
+    const index = periods.findIndex((p) => p.dataset.period >= wanted);
+    showPeriod(index === -1 ? last : index);
+  }
+  month.onchange = year.onchange = selectPeriod;
+  prev.onclick = () => showPeriod(current - 1);
+  next.onclick = () => showPeriod(current + 1);
+  latest.onclick = () => showPeriod(last);
+  const grid = $(".calendar-grid");
+  let start;
+  grid.addEventListener(
+    "touchstart",
+    (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    },
+    { passive: true },
+  );
+  grid.addEventListener(
+    "touchend",
+    (e) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5)
+        showPeriod(current - Math.sign(dx));
+    },
+    { passive: true },
+  );
+  showPeriod(last);
+  $(".calendar-controls").hidden = latest.hidden = false;
+}
 if ($("#editions")) {
   const modes = all("[data-view]"),
     year = $("#year"),

@@ -7,11 +7,11 @@
 {% for e in i.entries if e.heading and not e.editorial %}<a href="#{{e.anchor}}">{{e.text}}</a>{% else %}<a href="#article">Full issue</a>{% endfor %}</details></aside>
 <article id="article" data-pagefind-body>
 <small class="eyebrow">{{i.date|pretty}}</small><h1 data-pagefind-meta="title">Issue #{{i.id}}</h1>
-<div class="bar" data-pagefind-ignore><a href="{{github}}/blob/main/{{i.path}}">Markdown ↗</a>
+<div class="bar" data-pagefind-ignore><a href="{{github}}/blob/main/{{i.path}}" target="_blank" rel="noopener noreferrer">Markdown ↗</a>
 {% for url in i.substack %}<a href="{{url}}">{{'Substack' if loop.first else 'Archived edition'}} ↗</a>{% endfor %}
 <button class="save" data-label="Issue #{{i.id}}">Save issue</button><button id="focus">Read mode</button><button id="print">Print</button></div>
 {% for e in i.entries %}<div id="{{e.anchor}}" class="entry" {% if e.editorial %}data-pagefind-ignore{% endif %}>{{e.html|safe}}
-{% if e.text and not e.heading and not e.editorial %}<div class="actions" data-pagefind-ignore><button class="save" data-anchor="{{e.anchor}}" data-label="#{{i.id}} · {{e.text[:80]}}">Save</button><a href="#{{e.anchor}}" class="copy">Copy link</a><a href="{{github}}/blob/main/{{i.path}}#L{{e.line}}">Source ↗</a>
+{% if e.text and not e.heading and not e.editorial %}<div class="actions" data-pagefind-ignore><button class="save" data-anchor="{{e.anchor}}" data-label="#{{i.id}} · {{e.text[:80]}}">Save</button><a href="#{{e.anchor}}" class="copy">Copy link</a><a href="{{github}}/blob/main/{{i.path}}#L{{e.line}}" target="_blank" rel="noopener noreferrer">Source ↗</a>
 {% for k in e.resources %}{% set r=resources[k] %}<a href="{{root}}resources/{{k}}/">{{r.domain}} · {{r.mentions|length}} mention{{'s' if r.mentions|length!=1}}{% if r.status!='not checked' %} · {{r.status}}{% endif %}</a>{% endfor %}</div>{% endif %}</div>{% endfor %}
 </article></div>
 {% endblock %}

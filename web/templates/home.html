@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% from "cards.html" import calendar,card %}
+{% extends "base.html" %}{% from "cards.html" import days,card %}
 {% block content %}
 <section class="hero">
 <div><small class="eyebrow">Weekly OSINT library &nbsp; / &nbsp; Since 2023</small>
@@ -13,10 +13,33 @@
 </a>
 </section>
 <div class="split"><section><div class="row"><h2>Recent issues</h2><a href="{{root}}archive/?view=gallery">Gallery ↗</a></div>
-<div class="gallery">{% for i in issues[1:7] %}{{card(i)}}{% endfor %}</div></section>
-<aside>{{calendar(month,dates)}}<h3>This week in history</h3>
+<div class="gallery">{% for i in issues[1:9] %}{{card(i)}}{% endfor %}</div></section>
+<aside>
+<section class="month" id="home-calendar" aria-label="Issue calendar">
+<div class="calendar-controls" hidden>
+<button id="prev-month" aria-label="Previous month" title="Previous month">‹</button>
+<select id="pick-month" aria-label="Month">
+{% for m in months[:12] %}<option value="{{m.month}}">{{m.label}}</option>{% endfor %}
+</select>
+<select id="pick-year" aria-label="Year">
+{% for year in years %}<option>{{year}}</option>{% endfor %}
+</select>
+<button id="next-month" aria-label="Next month" title="Next month">›</button>
+</div>
+<div class="calendar-grid" aria-live="polite">
+{% for m in active_months %}
+<div data-period="{{'%04d-%02d'|format(m.year,m.month)}}" {% if not loop.last %}hidden{% endif %}>
+<h3>{{m.label}} <span>{{m.year}}</span></h3>
+{{days(m,dates)}}
+</div>
+{% endfor %}
+</div>
+<div class="row"><button id="latest-month" hidden>Latest month</button>
+<a id="calendar-link" href="{{root}}archive/?view=calendar">Full calendar ↗</a></div>
+</section>
+<h3>This week in history</h3>
 {% for i in history %}<a class="line" href="{{root}}issues/{{i.id}}/"><small>{{i.date|pretty}}</small> #{{i.id}} ↗</a>{% endfor %}
-<a class="line" href="https://osintech.substack.com/subscribe">Subscribe via Substack ↗</a></aside></div>
+<a class="line" href="https://osintech.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe via Substack ↗</a></aside></div>
 <h2>Explore by topic</h2><div class="bar">{% for c in groups %}<a class="pill" href="{{root}}collections/{{c.key}}/">{{c.label}}</a>{% endfor %}</div>
 <div class="row"><h2>New in #{{latest.id}}</h2><a href="{{root}}updates/">All updates →</a></div><div class="grid">{% for r in new[:6] %}<a class="box" href="{{root}}resources/{{r.id}}/"><small>{{r.type}}</small><h3>{{r.name}} ↗</h3></a>{% endfor %}</div>
 {% endblock %}
