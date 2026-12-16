@@ -122,6 +122,10 @@ DeepHunter v2.7 is a release centered on AI-assisted threat hunting. The MCP ser
 
 https://github.com/sebastiendamaye/deephunter
 
+BookOrbit is an open-source, self-hosted ecosystem for everything you read and listen to: ebooks, PDFs, audiobooks, and comics in one library, on iPhone, iPad, Apple Watch, Android, the web, Kobo, and KOReader. Start a chapter on one device and finish it on another; progress, highlights, and status follow you:
+
+https://github.com/bookorbit/bookorbit
+
 ----
 
 ## Universal Search & AI
@@ -181,6 +185,10 @@ https://github.com/papapitufo/atlas
 Dory is a data analysis workspace where people and AI agents work together:
 
 https://github.com/dorylab/dory
+
+Baguette. Headless control for iOS simulators, real iPhones and Android emulators - 3D models, taps, swipes, multi-finger gestures, 60 fps streaming, and a multi-device farm:
+
+https://github.com/tddworks/baguette
 
 **Fluree**. A graph database with versioned data, Git-like branching and merging, fine-grained access controls, and built-in full-text, vector, and geospatial search.
 
