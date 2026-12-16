@@ -1,0 +1,57 @@
+{
+  "telegram": {
+    "label": "Telegram",
+    "file": "TELEGRAM_RESOURCES.md",
+    "pattern": "telegram|t\\.me"
+  },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "file": "WHATSAPP_RESOURCES.md",
+    "pattern": "whatsapp"
+  },
+  "discord": {
+    "label": "Discord",
+    "file": "DISCORD_RESOURCES.md",
+    "pattern": "discord"
+  },
+  "signal": {
+    "label": "Signal",
+    "file": "SIGNAL_RESOURCES.md",
+    "pattern": "signal messenger|signal\\.org"
+  },
+  "domains": {
+    "label": "Domains, IP & DNS",
+    "file": "DOMAIN_RESEARCH_RESOURCES.md",
+    "pattern": "dns|whois|domain|ip address"
+  },
+  "facebook": {
+    "label": "Facebook",
+    "file": "FACEBOOK_RESOURCES.md",
+    "pattern": "facebook|fb\\.com"
+  },
+  "linkedin": {
+    "label": "LinkedIn",
+    "file": "LINKEDIN_RESOURCES.md",
+    "pattern": "linkedin"
+  },
+  "substack": {
+    "label": "Substack",
+    "file": "SUBSTACK_RESOURCES.md",
+    "pattern": "substack"
+  },
+  "jobs": {
+    "label": "Job Search & Application Automation",
+    "file": "JOB_SEARCH_RESOURCES.md",
+    "pattern": "job search|job boards?|vacancies|recruitment"
+  },
+  "automation": {
+    "label": "Browsers, Scraping & Multi-Account Work",
+    "file": "BROWSER_SCRAPING_RESOURCES.md",
+    "pattern": "browser|scraping|playwright|puppeteer|selenium|web automation"
+  },
+  "ai": {
+    "label": "AI, Prompts & Agents",
+    "file": "AI_PROMPTS_AGENTS_RESOURCES.md",
+    "pattern": "ai|llms?|gpt|chatgpt|claude|transformers|machine learning|prompts?|agents?"
+  }
+}
