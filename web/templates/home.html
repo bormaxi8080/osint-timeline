@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "cards.html" import calendar,card %}
+{% block content %}
+<section class="hero">
+<div><small class="eyebrow">Weekly OSINT library &nbsp; / &nbsp; Since 2023</small>
+<h1>OSINTech’s<br><em>Timeline</em></h1>
+<p class="lead">Tools, services and investigations for open-source research. Curated weekly by Maxim Marshak.</p>
+<a class="primary" href="{{root}}archive/">Browse {{issues|length}} issues →</a>
+</div>
+<a class="latest" href="{{root}}issues/{{latest.id}}/">
+<div class="stack">{% for i in issues[2::-1] %}<img src="{{root}}covers/{{i.id}}{% if not loop.last %}-sm{% endif %}.webp" alt="{% if loop.last %}Issue {{i.id}} cover{% endif %}">{% endfor %}</div>
+<strong>Latest · #{{latest.id}} ↗</strong> <small>{{latest.date|pretty}}</small>
+</a>
+</section>
+<div class="split"><section><div class="row"><h2>Recent issues</h2><a href="{{root}}archive/?view=gallery">Gallery ↗</a></div>
+<div class="gallery">{% for i in issues[1:7] %}{{card(i)}}{% endfor %}</div></section>
+<aside>{{calendar(month,dates)}}<h3>This week in history</h3>
+{% for i in history %}<a class="line" href="{{root}}issues/{{i.id}}/"><small>{{i.date|pretty}}</small> #{{i.id}} ↗</a>{% endfor %}
+<a class="line" href="https://osintech.substack.com/subscribe">Subscribe via Substack ↗</a></aside></div>
+{% endblock %}

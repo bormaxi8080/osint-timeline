@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="OSINTech">
+  <g stroke="#236543" stroke-width="1.8" fill="none">
+    <circle cx="16" cy="16" r="13"/>
+    <path d="M22 17a6.5 6.5 0 1 1-7-7M16 16 27 5M1 16h5m20 0h5M16 1v5m0 20v5"/>
+    <circle cx="16" cy="16" fill="#236543" stroke="none" r="2.6"/>
+  </g>
+</svg>

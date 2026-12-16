@@ -1,0 +1,149 @@
+"""Build an isolated, reproducible Pages tree. No directory-wide content copies."""
+
+import calendar
+import json
+import shutil
+from datetime import date
+from pathlib import Path
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from PIL import Image, ImageOps
+from .inventory import REPO
+from .parse_issues import parse, catalog, TOPICS
+
+OUT = Path("_site")
+ROOT = "/osint-timeline/"
+BASE = "https://bormaxi8080.github.io" + ROOT
+GH = "https://github.com/" + REPO
+BRAND = (
+    "mark-on-dark.svg",
+    "mark-on-light.svg",
+    "favicon.png",
+    "support.png",
+    "preview.png",
+)
+ASSETS = ("app.js", "style.css")
+
+
+def emit(path, content):
+    dest = OUT / path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(content, encoding="utf8")
+
+
+def data(path, value):
+    emit(path, json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+
+
+def covers(issues):
+    (OUT / "covers").mkdir()
+    for i in issues:
+        with Image.open(i["cover"]) as im:
+            im = ImageOps.exif_transpose(im)
+            im.thumbnail((760, 1000))
+            im.save(OUT / f"covers/{i['id']}.webp", quality=88)
+            im.thumbnail((270, 355))
+            im.save(OUT / f"covers/{i['id']}-sm.webp", quality=82)
+
+
+def build():
+    issues = list(parse())
+    resources = catalog(issues)
+    if OUT.is_symlink():
+        raise ValueError(OUT)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "assets").mkdir(parents=True)
+    for directory, names in [("data/brand", BRAND), ("web/assets", ASSETS)]:
+        for name in names:
+            src = Path(directory) / name
+            if src.absolute() != src.resolve():
+                raise ValueError(src)
+            shutil.copyfile(src, OUT / "assets" / name)
+    covers(issues)
+    env = Environment(
+        loader=FileSystemLoader("web/templates"),
+        autoescape=True,
+        undefined=StrictUndefined,
+    )
+    env.filters["pretty"] = lambda x: date.fromisoformat(x).strftime("%d %b %Y")
+    env.globals.update(
+        root=ROOT,
+        base=BASE,
+        github=GH,
+        version=Path("VERSION").read_text().strip(),
+        issues=issues,
+        topics=TOPICS,
+        resources=resources,
+    )
+
+    def page(path, template, title, **kw):
+        emit(
+            path + "index.html",
+            env.get_template(template + ".html").render(path=path, title=title, **kw),
+        )
+
+    latest = issues[0]
+    today = date.fromisoformat(latest["date"])
+    history = [
+        i
+        for i in issues
+        if (d := date.fromisoformat(i["date"])).isocalendar().week
+        == today.isocalendar().week
+        and d.year < today.year
+    ]
+    dates = {i["date"]: i for i in issues}
+
+    def month(y, m):
+        return dict(
+            label=calendar.month_name[m],
+            weeks=calendar.Calendar().monthdayscalendar(y, m),
+            month=m,
+            year=y,
+        )
+
+    page(
+        "",
+        "home",
+        "Weekly research library",
+        latest=latest,
+        history=history,
+        dates=dates,
+        month=month(today.year, today.month),
+    )
+    years = sorted({int(i["date"][:4]) for i in issues}, reverse=True)
+    page(
+        "archive/",
+        "archive",
+        "Archive",
+        years=years,
+        dates=dates,
+        months=[month(y, m) for y in years for m in range(1, 13)],
+    )
+    page("about/", "about", "About")
+    for idx, i in enumerate(issues):
+        page(
+            f"issues/{i['id']}/",
+            "issue",
+            f"Issue #{i['id']} · {i['date']}",
+            i=i,
+            older=issues[idx + 1] if idx + 1 < len(issues) else None,
+            newer=issues[idx - 1] if idx else None,
+        )
+    data(
+        "issues.json",
+        [{k: i[k] for k in ("id", "date", "intro", "topics")} for i in issues],
+    )
+    emit(
+        "sitemap.xml",
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(
+            f"<url><loc>{BASE}{p.parent.relative_to(OUT).as_posix().strip('.').rstrip('/')}{'/' if p.parent != OUT else ''}</loc></url>"
+            for p in sorted(OUT.rglob("index.html"))
+        )
+        + "</urlset>",
+    )
+    print(len(issues), "issues,", len(resources), "distinct resources")
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,54 @@
+"""Offline release gate including every internal page, asset and fragment link."""
+
+import json
+import re
+from urllib.parse import urljoin, urlsplit, unquote
+from .inventory import inventory
+from .build_site import BASE, OUT, ROOT, BRAND, ASSETS
+
+BAD = re.compile(
+    r"(?i)(?:^|[/\s(\"'])((?:draft|template|promo)\.md\b|draft/|composed/|reports/LINK_|data/timelines/img/)"
+)
+
+
+def verify():
+    ids = {i["id"] for i in inventory()}
+    assert ids == {x["id"] for x in json.loads((OUT / "issues.json").read_text())}
+    assert {p.name for p in (OUT / "issues").iterdir()} == set(map(str, ids))
+    assert {p.name for p in (OUT / "covers").iterdir()} == {
+        f"{n}{size}.webp" for n in ids for size in ("", "-sm")
+    }
+    assert {p.name for p in (OUT / "assets").iterdir()} == set(BRAND + ASSETS)
+    pages = {}
+    fragments = []
+    for file in OUT.rglob("*"):
+        assert not file.is_symlink() and not BAD.search(str(file)), file
+        if (
+            not file.is_file()
+            or file.suffix in {".png", ".webp"}
+            or "pagefind" in file.parts
+        ):
+            continue
+        content = file.read_text()
+        assert not BAD.search(unquote(content)), file
+        if file.suffix != ".html":
+            continue
+        pages[file] = set(re.findall(r' id="([^"]+)"', content))
+        for link in re.findall(r' (?:src|href)="([^"]+)"', content):
+            if link.startswith(("https://", "http://", "mailto:")):
+                continue
+            u = urlsplit(urljoin(BASE + str(file.relative_to(OUT)), link))
+            assert u.path.startswith(ROOT), (file, link)
+            dest = OUT / unquote(u.path[len(ROOT) :])
+            if dest.is_dir():
+                dest = dest / "index.html"
+            assert dest.is_file(), (file, link, dest)
+            if u.fragment:
+                fragments.append((dest, unquote(u.fragment)))
+    for dest, key in fragments:
+        assert key in pages[dest], (dest, key)
+    print(len(pages), "pages and", len(fragments), "fragments verified")
+
+
+if __name__ == "__main__":
+    verify()

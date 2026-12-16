@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 0.6.0 · 2026-12-16
+
+- Build the branded static reader with previous and next issues, original artwork, archive views, calendar and gated GitHub Pages deployments.
+
 ## 0.3.0 · 2026-12-16
 
 - Parse legacy and sectioned Markdown, preserve entry anchors and line references, and derive a URL catalog with configurable aliases, types and topics.

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="bar"><a href="{{root}}archive/?year={{i.date[:4]}}">Archive / {{i.date[:4]}}</a>
+{% if older %}<a href="../{{older.id}}/">← #{{older.id}}</a>{% endif %}
+{% if newer %}<a href="../{{newer.id}}/">#{{newer.id}} →</a>{% endif %}</div>
+<div class="reader"><aside><img class="cover" src="{{root}}covers/{{i.id}}.webp" alt="Issue {{i.id}} cover">
+<details open><summary>Contents</summary>
+{% for e in i.entries if e.heading and not e.editorial %}<a href="#{{e.anchor}}">{{e.text}}</a>{% else %}<a href="#article">Full issue</a>{% endfor %}</details></aside>
+<article id="article" data-pagefind-body>
+<small class="eyebrow">{{i.date|pretty}}</small><h1 data-pagefind-meta="title">Issue #{{i.id}}</h1>
+<div class="bar" data-pagefind-ignore><a href="{{github}}/blob/main/{{i.path}}">Markdown ↗</a>
+<button id="focus">Read mode</button><button id="print">Print</button></div>
+{% for e in i.entries %}<div id="{{e.anchor}}" class="entry" {% if e.editorial %}data-pagefind-ignore{% endif %}>{{e.html|safe}}
+{% if e.links %}<div class="actions" data-pagefind-ignore><a href="#{{e.anchor}}" class="copy">Copy link</a><a href="{{github}}/blob/main/{{i.path}}#L{{e.line}}">Source ↗</a></div>{% endif %}</div>{% endfor %}
+</article></div>
+{% endblock %}
