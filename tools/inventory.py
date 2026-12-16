@@ -2,9 +2,10 @@
 
 import re
 import subprocess
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
-from collections import Counter
+
 from scripts.validate_repository import parse_markdown, resolve
 
 REPO = "bormaxi8080/osint-timeline"

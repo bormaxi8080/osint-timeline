@@ -1,11 +1,16 @@
 """Scheduled, limited HEAD checks of published references only."""
 
+import ipaddress
+import json
+import socket
+import subprocess
+import time
 from datetime import date
-import ipaddress, json, socket, subprocess, time
-from urllib.parse import urlsplit
 from pathlib import Path
+from urllib.parse import urlsplit
+
 from .parse_issues import catalog, parse, uid
-from .sources import health, classify
+from .sources import classify, health
 
 
 def check(url):

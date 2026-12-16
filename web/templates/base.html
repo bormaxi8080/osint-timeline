@@ -5,6 +5,7 @@
 <meta name="description" content="Weekly OSINT research, tools, investigations and services curated by Maxim Marshak since 2023.">
 <link rel="canonical" href="{{base}}{{path}}">
 <meta property="og:image" content="{{base}}{% if i is defined %}covers/{{i.id}}.webp{% else %}assets/preview.png{% endif %}">
+<link rel="alternate" type="application/rss+xml" title="OSINTech Timeline" href="{{root}}rss.xml">
 <link rel="icon" href="{{root}}assets/favicon.png">
 <link rel="stylesheet" href="{{root}}assets/style.css">
 <script src="{{root}}assets/app.js" defer></script>
@@ -12,10 +13,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="{{root}}"><i></i>OSINTech <span>/ Timeline</span></a>
-<nav>{% for url,name in [('', 'Latest'),('archive/','Archive'),('search/','Search'),('resources/','Resources'),('collections/','Collections'),('archive/?view=calendar','Calendar'),('about/','About')] %}
+<nav>{% for url,name in [('', 'Latest'),('archive/','Archive'),('search/','Search'),('resources/','Resources'),('collections/','Collections'),('archive/?view=calendar','Calendar'),('analytics/','Analytics'),('saved/','Saved'),('about/','About')] %}
 <a href="{{root}}{{url}}" {% if path==url %}aria-current="page"{% endif %}>{{name}}</a>{% endfor %}</nav>
 <button id="theme" title="Switch theme" aria-label="Switch theme">◐</button></div></header>
 <main id="main" class="wrap">{% block content %}{% endblock %}</main>
 <footer class="wrap"><a href="https://buymeacoffee.com/osintech" class="support"><img width="1200" height="164" loading="lazy" src="{{root}}assets/support.png" alt="Buy me a coffee"></a>
-<div class="bar"><a href="https://bormaxi8080.github.io/bormaxi8080/">Maxim Marshak ↗</a><a href="https://osintech.substack.com/">Substack ↗</a><a href="{{root}}health/">Source health</a><a href="{{github}}">GitHub ↗</a><a href="{{github}}/blob/main/CHANGELOG.md">v{{version}}</a></div></footer>
+<div class="bar"><a href="https://bormaxi8080.github.io/bormaxi8080/">Maxim Marshak ↗</a><a href="https://osintech.substack.com/">Substack ↗</a><a href="{{root}}health/">Source health</a><a href="{{root}}updates/">What’s new</a><a href="{{root}}about/#downloads">Downloads</a><a href="{{root}}rss.xml">RSS</a><a href="{{github}}">GitHub ↗</a><a href="{{github}}/blob/main/CHANGELOG.md">v{{version}}</a></div></footer>
 </body></html>

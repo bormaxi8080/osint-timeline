@@ -1,4 +1,6 @@
 {% extends "base.html" %}{% block content %}<article><small class="eyebrow">About the archive</small><h1>OSINTech’s Timeline</h1>
 <p>Every week since April 2023, I’ve collected tools, services and investigations for open-source research. Each edition reflects what was known at publication. Links and descriptions can change over time.</p>
 <p>Use these materials for education and responsible research. Respect privacy, consent and applicable law.</p>
-<p><a href="{{github}}">Browse the original Markdown ↗</a> · <a href="https://www.linkedin.com/in/osintech/">LinkedIn ↗</a> · <a href="https://osintech.substack.com/subscribe">Subscribe ↗</a></p></article>{% endblock %}
+<p><a href="{{github}}">Browse the original Markdown ↗</a> · <a href="https://www.linkedin.com/in/osintech/">LinkedIn ↗</a> · <a href="https://osintech.substack.com/subscribe">Subscribe ↗</a></p><h2 id="downloads">Downloads</h2>
+<div class="bar">{% for file,label in [('issues.json','Issues JSON'),('resources.json','Resources JSON'),('mentions.csv','Mentions CSV'),('resources.md','Markdown'),('bookmarks.html','HTML bookmarks'),('issues.bib','BibTeX'),('rss.xml','RSS'),('atom.xml','Atom'),('feed.json','JSON Feed')] %}<a class="pill" href="{{root}}{{file}}" download>{{label}}</a>{% endfor %}</div>
+<p>Resource names, types and topics are partly inferred. Use the linked Markdown for the original wording and line references. Check <a href="{{root}}health/">source health</a> for dated evidence.</p></article>{% endblock %}

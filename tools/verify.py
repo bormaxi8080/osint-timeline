@@ -1,12 +1,15 @@
 """Offline release gate including every internal page, asset and fragment link."""
 
+import csv
 import gzip
 import json
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, unquote
+from urllib.parse import unquote, urljoin, urlsplit
+
+from .build_site import ASSETS, BASE, BRAND, OUT, ROOT
 from .inventory import inventory
-from .build_site import BASE, OUT, ROOT, BRAND, ASSETS
 
 BAD = re.compile(
     r"(?i)(?:^|[/\s(\"'])((?:draft|template|promo)\.md\b|draft/|composed/|reports/LINK_|data/timelines/img/)"
@@ -31,6 +34,20 @@ def verify():
         assert not BAD.search(unquote(payload)), fragment
         indexed.add(json.loads(payload[payload.index("{") :])["url"])
     assert indexed == expected, indexed ^ expected
+    for file, tag in [
+        ("rss.xml", "item"),
+        ("atom.xml", "{http://www.w3.org/2005/Atom}entry"),
+    ]:
+        assert len(list(ET.parse(OUT / file).iter(tag))) == len(ids)
+    assert len(json.loads((OUT / "feed.json").read_text())["items"]) == len(ids)
+    resources = json.loads((OUT / "resources.json").read_text())
+    with (OUT / "mentions.csv").open() as csvfile:
+        assert sum(1 for _ in csv.DictReader(csvfile)) == sum(
+            len(r["mentions"]) for r in resources
+        )
+    assert {r["id"] for r in resources} == {
+        p.name for p in (OUT / "resources").iterdir() if p.is_dir()
+    }
     pages = {}
     fragments = []
     for file in OUT.rglob("*"):

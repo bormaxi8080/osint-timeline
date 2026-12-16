@@ -5,12 +5,15 @@ import json
 import shutil
 from datetime import date
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image, ImageOps
-from .sources import health, substack
+
+from .exports import analysis, changes, editorial, exports
 from .indexes import collections, search_rows
 from .inventory import REPO
-from .parse_issues import parse, catalog, TOPICS
+from .parse_issues import TOPICS, catalog, parse
+from .sources import health, substack
 
 OUT = Path("_site")
 ROOT = "/osint-timeline/"
@@ -66,6 +69,17 @@ def build():
     data("health.json", health(resources))
     feed = Path("reports/substack.xml")
     substack(issues, feed.read_bytes() if feed.exists() else None)
+    data(
+        "substack.json",
+        {
+            str(i["id"]): {"date": i["date"], "links": i["substack"]}
+            for i in issues
+            if i["substack"]
+        },
+    )
+    exports(issues, resources, BASE, emit, data)
+    editorial(issues, resources)
+    activity = changes(issues, groups, resources, data)
     env = Environment(
         loader=FileSystemLoader("web/templates"),
         autoescape=True,
@@ -114,6 +128,7 @@ def build():
         "home",
         "Weekly research library",
         latest=latest,
+        new=activity["new"],
         history=history,
         dates=dates,
         month=month(today.year, today.month),
@@ -147,6 +162,15 @@ def build():
     for rid, r in resources.items():
         page("resources/" + rid + "/", "resource", r["name"], r=r)
     page("health/", "health", "Source health")
+    page(
+        "analytics/",
+        "analytics",
+        "Analytics",
+        lastday=lambda m: calendar.monthrange(*map(int, m.split("-")))[1],
+        **analysis(issues, resources),
+    )
+    page("saved/", "saved", "Saved")
+    page("updates/", "updates", "What’s new", **activity)
     page("about/", "about", "About")
     for idx, i in enumerate(issues):
         page(

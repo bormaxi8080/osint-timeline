@@ -1,12 +1,14 @@
 """Render only public Markdown. Keep source spans even for pre-template issues."""
 
-from pathlib import Path
 import hashlib
 import json
 import re
-from urllib.parse import urlsplit, urlunsplit, unquote
+from pathlib import Path
+from urllib.parse import unquote, urlsplit, urlunsplit
+
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
+
 from .inventory import inventory
 
 MD = MarkdownIt("commonmark", {"html": False, "linkify": True}).enable(
@@ -87,9 +89,14 @@ def spans(raw):
     lines = raw.splitlines()
     start = None
     for token in MD.parse(raw):
-        if not token.map or token.level != 0:
+        if not token.map or (
+            token.level != 0
+            and not (token.level == 1 and token.type == "list_item_open")
+        ):
             continue
         a, b = token.map
+        if a == start:
+            continue
         md = "\n".join(lines[a:b]).strip()
         if (
             start is not None

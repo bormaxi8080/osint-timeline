@@ -38,12 +38,19 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           curl -fsS --max-time 15 https://bormaxi8080.github.io/osint-timeline/health.json -o reports/health.json || true
+          curl -fsS --max-time 15 https://bormaxi8080.github.io/osint-timeline/changes.json -o reports/previous.json || true
+          curl -fsS --max-time 15 https://bormaxi8080.github.io/osint-timeline/substack.json -o reports/prior-posts.json || true
           curl -fsS --max-time 15 https://osintech.substack.com/feed -o reports/substack.xml || true
       - name: Refresh scheduled sample
         if: inputs.monitor
         run: python -m tools.monitor
       - run: npm run build
       - run: python -m tools.verify
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: editorial-review
+          path: reports/editorial.json
+          retention-days: 14
       - run: npx playwright install --with-deps chromium webkit
       - run: npm test
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa

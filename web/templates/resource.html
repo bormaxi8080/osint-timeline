@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block content %}
 <article><a href="{{root}}resources/">← Resource index</a>
 <h1 class="resource-name">{{r.name}}</h1>
-<div class="bar"><small>{{r.type}} · {{r.status}}</small><a href="{{r.url}}">Visit {{r.domain}} ↗</a></div>
+<div class="bar"><button class="save" data-label="{{r.name}}">Save resource</button><small>{{r.type}} · {{r.status}}</small><a href="{{r.url}}">Visit {{r.domain}} ↗</a></div>
 <p>First seen {{r.mentions[-1].date|pretty}} · Last seen {{r.mentions[0].date|pretty}}</p>
 <div class="bar">{% for t in r.topics %}<a class="pill" href="{{root}}resources/?topic={{t}}">{{topics[t].label}}</a>{% endfor %}</div>
 {% if r.checks %}<details><summary>Source health · {{r.checks[-1].date}}</summary>

@@ -2,9 +2,11 @@
 
 import re
 from pathlib import Path
+
 from bs4 import BeautifulSoup
-from .parse_issues import MD, TOPICS, canonical, uid
+
 from .inventory import tracked
+from .parse_issues import MD, TOPICS, canonical, uid
 
 
 def collections(issues, resources, root):
@@ -46,7 +48,7 @@ def collections(issues, resources, root):
                     a["href"] += "#" + hits[-1]["anchor"]
         rows = doc.select("tbody tr")
         for row in rows:
-            first, desc, last = row.find_all("td")
+            first, _, last = row.find_all("td")
             if not last.find("a") and re.fullmatch(r"[\d,\s]+", last.text):
                 nums = re.findall(r"\d+", last.text)
                 last.clear()
@@ -94,5 +96,6 @@ def search_rows(issues, resources):
                 urls=[l["url"] for l in e["links"]],
                 path=f"issues/{n}/#{e['anchor']}",
                 resources=e["resources"],
+                domains=[r["domain"] for r in links],
                 statuses=[r["status"] for r in links],
             )

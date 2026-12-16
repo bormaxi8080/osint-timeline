@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<small class="eyebrow">Archive statistics</small><h1>Analytics</h1>
+<p>These figures describe the editorial selection. They do not measure market popularity. Resources are grouped by first recorded mention. Topics can overlap.</p>
+<h2>New resources per month</h2>
+<div class="chart">{% for m,n in monthly %}<a href="{{root}}resources/?first={{m}}" title="{{m}} · {{n}}" aria-label="{{m}} · {{n}} new resources" style="height:{{[1,100*n/peak]|max}}%"></a>{% endfor %}</div>
+<div class="row"><small>{{monthly[0][0]}}</small><small>Peak · {{peak}}</small><small>{{monthly[-1][0]}}</small></div>
+<p id="reading" role="status">Select a bar for resources first mentioned that month.</p>
+<div class="collection"><table><thead><tr><th>Year</th>{% for year in annual %}<th>{{year}}</th>{% endfor %}</tr></thead><tbody>
+{% for key,label in [('issues','Issues'),('total','New resources'),('down','Now unavailable')] %}<tr><td>{{label}}</td>{% for y,row in annual.items() %}<td>{{row[key]}}</td>{% endfor %}</tr>{% endfor %}
+{% for k,t in topics.items() %}<tr><td>{{t.label}}</td>{% for y,row in annual.items() %}<td><a href="{{root}}resources/?topic={{k}}&first={{y}}">{{row.topics[k]}}</a></td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+<div class="grid two"><div><h2>Repeated mentions</h2>{% for r in repeated %}<a class="line" href="{{root}}resources/{{r.id}}/">{{r.name}} <small>{{r.mentions|length}}</small></a>{% endfor %}</div>
+<div><h2>Domains</h2>{% for domain,n in domains %}<a class="line" href="{{root}}resources/?q=domain:{{domain}}">{{domain}} <small>{{n}}</small></a>{% endfor %}</div></div>
+{% endblock %}

@@ -1,11 +1,11 @@
 """Join only evidence for public resource IDs. No source paths in the output."""
 
-from pathlib import Path
-from datetime import date, datetime
-from urllib.parse import urlsplit
 import json
 import re
 import xml.etree.ElementTree as ET
+from datetime import date, datetime
+from pathlib import Path
+
 from .parse_issues import canonical, uid
 
 STATES = (
@@ -89,6 +89,14 @@ def health(resources):
 def substack(issues, feed=None):
     links = json.loads(Path("library/substack.json").read_text())
     dates = {str(i["id"]): i["date"] for i in issues}
+    previous = Path("reports/prior-posts.json")
+    if previous.exists():
+        try:
+            for key, info in json.loads(previous.read_text()).items():
+                if dates.get(key) == info["date"] and isinstance(info["links"], list):
+                    links.setdefault(key, info["links"])
+        except (ValueError, KeyError, TypeError, AttributeError):
+            print("Ignoring unreadable prior post list")
     if feed:
         try:
             for item in ET.fromstring(feed).iter("item"):
