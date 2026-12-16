@@ -8,6 +8,7 @@ Only software milestones belong here. Weekly publishing is independent.
 - [x] 1.0 · Full-text search, filters, resource histories and curated collections
 - [x] 1.2 · Substack mapping and scheduled source health checks
 - [x] 1.5 · Saved items, exports, feeds, analytics and editorial reports
+- [x] 1.6 · On-demand search indexes and automated checks against bulk source exports
 
 ## Longer term · proposal section 18
 

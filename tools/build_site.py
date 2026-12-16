@@ -2,6 +2,7 @@
 
 import calendar
 import json
+import os
 import shutil
 from datetime import date
 from pathlib import Path
@@ -9,6 +10,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image, ImageOps
 
+from .discovery import build_index
 from .exports import analysis, changes, editorial, exports
 from .indexes import collections, search_rows
 from .inventory import REPO
@@ -78,8 +80,9 @@ def build():
             if i["substack"]
         },
     )
-    exports(issues, resources, BASE, emit, data)
-    editorial(issues, resources)
+    exports(issues, BASE, emit, data)
+    if not os.environ.get("GITHUB_ACTIONS"):
+        editorial(issues, resources)
     activity = changes(issues, groups, resources, data)
     env = Environment(
         loader=FileSystemLoader("web/templates"),
@@ -155,12 +158,13 @@ def build():
         ("search", "Search", rows),
         ("resources", "Resources", list(resources.values())),
     ]:
-        data(key + ".json", records)
+        index_version = build_index(key, records, data)
         page(
             key + "/",
             "search",
             title,
             catalog=key == "resources",
+            index_version=index_version,
             types=sorted({x["type"] for x in records}),
             statuses=sorted({r["status"] for r in resources.values()}),
         )
@@ -191,7 +195,7 @@ def build():
         )
     data(
         "issues.json",
-        [{k: i[k] for k in ("id", "date", "intro", "topics")} for i in issues],
+        [{k: i[k] for k in ("id", "date", "topics")} for i in issues],
     )
     emit(
         "sitemap.xml",

@@ -47,6 +47,8 @@ try {
       });
       p.setDefaultTimeout(12000);
       const failures = [];
+      const requests = new Set();
+      p.on("request", (r) => requests.add(new URL(r.url()).pathname));
       p.on("pageerror", (err) => failures.push(String(err)));
       p.on("response", (r) => {
         if (r.status() >= 400) failures.push(r.url());
@@ -54,14 +56,20 @@ try {
       async function checkTabs() {
         const wrong = await p.evaluate(() => {
           const root = document.body.dataset.root;
-          return [...document.links].filter((a) => {
-            if (!["http:", "https:"].includes(a.protocol)) return false;
-            const internal = a.origin === location.origin &&
-              (a.pathname === root.slice(0, -1) || a.pathname.startsWith(root));
-            return internal ? Boolean(a.target) :
-              a.target !== "_blank" || !a.relList.contains("noopener") ||
-              !a.relList.contains("noreferrer");
-          }).map(a => a.href);
+          return [...document.links]
+            .filter((a) => {
+              if (!["http:", "https:"].includes(a.protocol)) return false;
+              const internal =
+                a.origin === location.origin &&
+                (a.pathname === root.slice(0, -1) ||
+                  a.pathname.startsWith(root));
+              return internal
+                ? Boolean(a.target)
+                : a.target !== "_blank" ||
+                    !a.relList.contains("noopener") ||
+                    !a.relList.contains("noreferrer");
+            })
+            .map((a) => a.href);
         });
         assert.deepEqual(wrong, [], "Unexpected link target on " + p.url());
       }
@@ -133,14 +141,12 @@ try {
       async function expectNewTab(link, expected) {
         const original = p.url();
         assert.equal(await link.getAttribute("href"), expected);
-        await p
-          .context()
-          .route(expected.split("#")[0], (route) =>
-            route.fulfill({
-              contentType: "text/html",
-              body: "External destination",
-            }),
-          );
+        await p.context().route(expected.split("#")[0], (route) =>
+          route.fulfill({
+            contentType: "text/html",
+            body: "External destination",
+          }),
+        );
         const opened = p.context().waitForEvent("page", { timeout: 10000 });
         await link.click();
         const popup = await opened;
@@ -196,6 +202,11 @@ try {
       assert.equal(p.context().pages().length, 1);
       await go("search/?q=Magika");
       await p.waitForSelector("#results a");
+      await p
+        .locator("#results p")
+        .filter({ hasText: /magika/i })
+        .first()
+        .waitFor();
       await p.waitForSelector("#fulltext summary");
       assert((await p.locator("#results").innerText()).includes("#105"));
       await p.click("#fulltext summary");
@@ -205,7 +216,39 @@ try {
           await p.locator("#fulltext a").first().getAttribute("href")
         ).startsWith("/osint-timeline/"),
       );
+      await go("search/?q=%22Detect+file+content+types%22+%2347");
+      await p
+        .locator("#results p")
+        .filter({ hasText: /Detect file content types/i })
+        .first()
+        .waitFor();
+      assert.match(
+        await p.locator("#results h3 a").first().getAttribute("href"),
+        /issues\/47\/#e-/,
+      );
       await go("resources/?q=github.com/google/magika");
+      await p
+        .locator("#results h3 a")
+        .filter({ hasText: /magika/i })
+        .first()
+        .waitFor();
+      const blocks = [...requests].filter((path) =>
+        path.includes("/lookup/resources/"),
+      );
+      assert(blocks.length > 1 && blocks.length <= 8);
+      assert.equal(await p.locator("#results h3").count(), 1);
+      await go(
+        "resources/?q=magi+domain:github.com+%2347&first=2024-02&after=2024-02-29&before=2024-02-29",
+      );
+      await p
+        .locator("#results p")
+        .filter({ hasText: /Detect file content types/i })
+        .first()
+        .waitFor();
+      assert.match(
+        await p.locator("#results small").first().innerText(),
+        /#47/,
+      );
       await p.click("#results h3 a");
       await p.waitForSelector("article h2");
       assert((await p.locator("article").innerText()).includes("#47"));
@@ -235,6 +278,8 @@ try {
           "2025",
         ),
       );
+      await p.click("#more");
+      assert.equal(await p.locator("#results .box").count(), 30);
       await p.click("#save-query");
       await go("saved/");
       assert.equal(await p.locator("#saved a").count(), 3);
@@ -256,7 +301,21 @@ try {
       await go("analytics/");
       assert((await p.locator(".chart a").count()) > 40);
       await go("about/");
+      assert.deepEqual(
+        await p
+          .locator("a[download]")
+          .evaluateAll((links) =>
+            links.map((a) => a.pathname.split("/").pop()).sort(),
+          ),
+        ["atom.xml", "feed.json", "issues.bib", "rss.xml"],
+      );
       await go("updates/");
+      for (const path of requests) {
+        assert.doesNotMatch(
+          path,
+          /\/(resources\.json|search\.json|mentions\.csv|resources\.md|bookmarks\.html)$/,
+        );
+      }
       assert.deepEqual(failures, []);
       console.log(engine.name(), "passed");
     } finally {

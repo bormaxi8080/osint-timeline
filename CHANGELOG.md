@@ -2,6 +2,12 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.6.0 · 2026-12-17
+
+- Retire complete catalog and entry JSON, mentions CSV, Markdown and browser bookmark dumps from Pages. Preserve feeds, BibTeX and personal Saved backups.
+- Load search postings and references on demand, reading result text directly from public pages. Keep Pagefind for issue and collection search.
+- Keep the editorial review report local and check the Pages publication boundary before deployment.
+
 ## 1.5.4 · 2026-12-16
 
 - Apply one link policy across the library, including issue text and collection tables. External websites open in new tabs. Links within Timeline stay in the current tab.

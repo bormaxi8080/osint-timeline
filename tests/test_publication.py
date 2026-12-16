@@ -4,12 +4,14 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
+
 import pytest
 from PIL import Image
+
 from tools.build_site import build
 from tools.inventory import inventory
-from tools.parse_issues import TOPICS
-from tools.exports import cell
+from tools.parse_issues import TOPICS, uid
+from tools.publication import check_publication
 
 
 def test_rebuild_boundary(tmp_path, monkeypatch):
@@ -43,9 +45,23 @@ def test_rebuild_boundary(tmp_path, monkeypatch):
             ["git", "add", "README.md", "data", "DRAFT.md", "draft"], check=True
         )
 
+    out = Path("_site")
+
+    def indexed(word):
+        key = uid("word:" + word)
+        folder = out / "lookup/search"
+        files = json.loads((folder / "index.json").read_text())["files"]
+        return key[:2] in files and key in json.loads(
+            (folder / (files[key[:2]] + ".json")).read_text()
+        )
+
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     stage()
     build()
-    assert "older" in Path("_site/search.json").read_text()
+    assert indexed("older")
+    assert Path("reports/editorial.json").is_file()
+    Path("reports/editorial.json").unlink()
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
     b = issue(2, "second")
     stage()
     with pytest.raises(ValueError):
@@ -54,11 +70,15 @@ def test_rebuild_boundary(tmp_path, monkeypatch):
     Path("README.md").write_text(f"[Two]({b})\n\n[One]({a})")
     stage()
     build()
+    assert not Path("reports/editorial.json").exists()
+    check_publication(out)
+    assert not indexed("older") and indexed("corrected") and indexed("second")
+    for file in (out / "lookup").rglob("*.json"):
+        assert all(
+            x not in file.read_text() for x in ["example.org", "corrected", "second"]
+        )
     for file in [
-        "search.json",
-        "resources.json",
         "feed.json",
-        "mentions.csv",
         "rss.xml",
         "atom.xml",
     ]:
@@ -73,6 +93,34 @@ def test_rebuild_boundary(tmp_path, monkeypatch):
     )
     assert Path("VERSION").read_text() == "1.0.0"
 
+    for file in (
+        "resources.json",
+        "search.json",
+        "mentions.csv",
+        "bookmarks.html",
+        "resources.md",
+        "assets/renamed.json",
+        "lookup/resources/all.zip",
+    ):
+        dump = out / file
+        assert not dump.exists()
+        dump.write_text("https://example.org/second")
+        with pytest.raises(AssertionError):
+            check_publication(out)
+        dump.unlink()
 
-def test_csv_formula():
-    assert cell("  =4+4").startswith("'")
+    feed_file = out / "feed.json"
+    original = feed_file.read_text()
+    feed = json.loads(original)
+    feed["items"][0]["resources"] = ["https://example.org/second"]
+    feed_file.write_text(json.dumps(feed))
+    with pytest.raises(AssertionError):
+        check_publication(out)
+    feed_file.write_text(original)
+
+    folder = out / "lookup/resources"
+    index = json.loads((folder / "index.json").read_text())
+    shard = folder / (index["files"]["r0"] + ".json")
+    shard.write_text('["https://example.org/second"]')
+    with pytest.raises(AssertionError):
+        check_publication(out)

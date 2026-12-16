@@ -7,7 +7,7 @@
 1. Work in `DRAFT.md` and `draft/`. Keep unpublished files outside `data/timelines/`. GitHub itself is public. These files are excluded from the Pages artifact but can be read in Git history.
 2. Save the final text as `data/timelines/osintech-timeline_NN_DD.MM.YYYY.md`. Use the next number and the actual publication date. Include a single Markdown cover such as `![](img/NN.jpg)` pointing into `data/timelines/img/`. Preloaded covers stay offline until a matching issue exists. The root template uses a repository-relative preview path. Change it to the issue-relative path when publishing.
 3. Add the issue link to the Timelines list in [README](README.md) using `./data/timelines/`. Stage the Markdown, cover and README. Commit and push to main. To correct an older issue, change its original file and push.
-4. [Repository Integrity](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml) checks tracked files. [Timeline Library](https://github.com/bormaxi8080/osint-timeline/actions/workflows/pages.yml) rebuilds the archive, search and downloads from scratch, runs the validator, release gate and browser tests, then publishes only `_site/`. Draft-only pushes run integrity checks and skip Pages. Pull requests run tests without publishing. Download `editorial-review` for suggested duplicates, repeats, first mentions, collection candidates and missing or alternate Substack links.
+4. [Repository Integrity](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml) checks tracked files. [Timeline Library](https://github.com/bormaxi8080/osint-timeline/actions/workflows/pages.yml) rebuilds the archive, search and feeds from scratch, runs the validator, release gate and browser tests, then publishes only `_site/`. Draft-only pushes run integrity checks and skip Pages. Pull requests run tests without publishing. Editorial reports stay local.
 5. Verify the issue at `/osint-timeline/issues/NN/` using an unpadded number. Search for a distinctive term. The [calendar](https://bormaxi8080.github.io/osint-timeline/archive/?view=calendar) uses the date in the filename.
 
 ## Ownership and paths
@@ -18,6 +18,14 @@
 - `library/topics.json` maps topic keys to labels, regular expressions and collection filenames. Add the Markdown file and its README reference together. Inferred topics never edit curated rows. `library/aliases.json` maps a normalized URL to its reviewed canonical URL. `library/overrides.json` accepts objects keyed by canonical URL with `name` and `type` fields. Each unmerged URL has a stable hash. Each mention records an issue, date, original link, description, source line and anchor.
 - Substack links in `library/substack.json` take precedence. Number and date must both match the public RSS title for automatic additions. Previously matched links are carried forward by number and date from the last deployment. For issues 14 and 47 the original title dates differ by one day. The links were checked against their contents. Issues 121–123 have both original and archived editions. Put the preferred address first.
 - The daily [source monitor](https://github.com/bormaxi8080/osint-timeline/actions/workflows/monitor-links.yml) uses the same release gate. It checks recent and unresolved addresses at most weekly and rotates older entries in 30 groups, with a ten-minute sampling budget. HEAD responses are advisory. It skips URL queries, IP literals and nonstandard ports. No redirects are followed. Only the last 12 dated status records and redirect fingerprints are retained per resource. The 10 December audit seeds matching public URLs. Live history and change comparisons use the previous Pages snapshot when available. A clean offline build uses the historical baseline.
+
+## Public data
+
+A local build writes `reports/editorial.json` for duplicate review, first mentions, collection candidates and Substack checks. Keep it out of Git, Pages and workflow artifacts. Actions skips this report. Only issue feeds and citations are offered for download. Saved exports contain the visitor's own selections.
+
+Search and Resources use numeric filters, word positions and small reference blocks in `lookup/`. The browser fetches the relevant blocks and reads excerpts from visible results' public pages. Pagefind handles whole issues and collections. The gate checks the file list, reference blocks and index structure before publishing. Do not restore the bulk exports even under other names.
+
+This reduces one-click copying. Public Markdown, build code, indexes and reader pages remain accessible. Hashes route lookups and do not provide secrecy. Earlier copies can still exist. Keep confidential information outside this public project.
 
 ## Local checks and recovery
 
@@ -35,7 +43,7 @@ python -m tools.verify
 npm test
 ```
 
-The browser tests serve the generated tree under its actual project prefix on loopback. The release gate validates local links, fragments, covers, compressed Pagefind fragments, CSV and feeds. Generated output, downloaded metadata and editorial reports are ignored by Git.
+The browser tests serve the generated tree under its actual project prefix on loopback. The release gate validates local links, fragments, covers, compressed Pagefind fragments, search indexes and feeds. Generated output, downloaded metadata and editorial reports are ignored by Git.
 
 If a build fails, the last successful deployment remains available. Fix the reported inputs and push or run Timeline Library manually. For a software regression, restore the affected tooling from the last working tag in a new commit, preserving newer issues and drafts. Keep GitHub Pages configured for GitHub Actions.
 

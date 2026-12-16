@@ -32,7 +32,7 @@ def test_policy_preserves_link_details_and_downloads():
     html = """
     <a href="https://example.org/?a=1&amp;b=2#L47" rel="nofollow">Source</a>
     <a href="#section" target="_blank">Contents</a>
-    <a href="../resources.json" download>Resources JSON</a>
+    <a href="../issues.bib" download>BibTeX</a>
     """
     result = BeautifulSoup(apply_navigation(html, "about/", BASE), "html.parser")
     source, contents, download = result.find_all("a")
@@ -41,4 +41,4 @@ def test_policy_preserves_link_details_and_downloads():
     assert set(source["rel"]) == {"noopener", "noreferrer", "nofollow"}
     assert "target" not in contents.attrs
     assert "target" not in download.attrs
-    assert download.has_attr("download") and download["href"] == "../resources.json"
+    assert download.has_attr("download") and download["href"] == "../issues.bib"

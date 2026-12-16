@@ -1,67 +1,210 @@
-const form = document.querySelector("#query"),
-  mode = form.dataset.index;
-const root = document.body.dataset.root,
-  results = document.querySelector("#results"),
-  more = document.querySelector("#more"),
-  status = document.querySelector("#results-count"),
-  full = document.querySelector("#fulltext");
-const q = new URLSearchParams(location.search);
-for (const [key, value] of q)
-  if (form.elements.namedItem(key)?.tagName)
-    form.elements.namedItem(key).value = value;
-let excerpt = (s) => s.slice(0, 410);
-let items = [],
-  limit,
-  found = [],
-  revision = 0;
-function el(parent, tag, text, url) {
+// No catalog download. Match row numbers, then read just the visible results
+// from the same HTML pages that a reader opens.
+const form = document.querySelector("#query");
+const mode = form.dataset.index;
+const catalog = mode === "resources";
+const root = document.body.dataset.root;
+const folder = root + "lookup/" + mode + "/";
+const results = document.querySelector("#results");
+const more = document.querySelector("#more");
+const status = document.querySelector("#results-count");
+const full = document.querySelector("#fulltext");
+const version = form.dataset.version;
+const pageSize = 15;
+let revision = 0;
+
+function el(parent, tag, text, path) {
   const node = document.createElement(tag);
   node.textContent = text;
-  if (url) node.href = url;
+  if (path) node.href = root + path;
   parent.append(node);
   return node;
 }
-function display() {
-  for (const { r, m } of found.slice(limit, limit + 30)) {
-    const a = el(results, "section", "");
-    a.className = "box";
-    el(
-      a,
-      "small",
-      m
-        ? "#" + m.issue + " · " + m.date + " / " + r.type + " · " + r.status
-        : "#" + r.issue + " · " + r.date + " / " + r.type,
-    );
-    const path = m ? "resources/" + r.id + "/" : r.path;
-    el(el(a, "h3", ""), "a", m ? r.name : r.title, root + path);
-    el(a, "p", excerpt((m || r).text));
-    if (m)
-      el(
-        a,
-        "a",
-        r.mentions.length + " mention(s) · View history →",
-        root + path,
-      );
-    else
-      for (const [idx, id] of (r.resources || []).entries())
-        el(
-          a,
-          "a",
-          r.domains[idx] + " · History ↗ ",
-          root + "resources/" + id + "/",
-        );
+
+const cache = new Map();
+function load(path, html = false) {
+  if (!cache.has(path)) {
+    const job = fetch(path).then(async (response) => {
+      if (!response.ok) throw Error("Missing search data");
+      if (!html) return response.json();
+      const template = document.createElement("template");
+      template.innerHTML = await response.text();
+      return template.content;
+    });
+    cache.set(path, job);
+    job.catch(() => cache.delete(path));
+    if (cache.size > 64) cache.delete(cache.keys().next().value);
   }
-  limit += 30;
-  more.hidden = limit >= found.length;
+  return cache.get(path);
 }
+
+async function digest(key) {
+  const bytes = new TextEncoder().encode(key);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(hash, 0, 8)]
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function fragment(index, key) {
+  const file = index.files[key];
+  return file ? load(folder + file + ".json") : null;
+}
+
+async function positions(index, key) {
+  const hash = await digest(key);
+  const block = await fragment(index, hash.slice(0, 2));
+  return block?.[hash] || [];
+}
+
+function rows(index, locations) {
+  return new Set(locations.map((pos) => Math.floor(pos / index.stride)));
+}
+
+async function matchText(index, term) {
+  const exact = term.startsWith('"');
+  const words = term.match(/[\p{L}\p{N}]+/gu) || [];
+  if (!words.length) return new Set();
+  const lists = await Promise.all(
+    words.map((word) => positions(index, "word:" + word)),
+  );
+  let starts = lists[0];
+  if (
+    !exact &&
+    words.length === 1 &&
+    words[0].length >= 3 &&
+    words[0].length < 10
+  ) {
+    starts = starts.concat(await positions(index, "prefix:" + words[0]));
+  }
+  // Quoted phrases and punctuation-separated URLs must match consecutive words.
+  for (let i = 1; i < lists.length; i++) {
+    const offsets = new Set(lists[i]);
+    starts = starts.filter((pos) => offsets.has(pos + i));
+  }
+  return rows(index, starts);
+}
+
+function filters(params) {
+  const f = Object.fromEntries(params);
+  f.terms = [];
+  for (const x of (f.q || "").toLowerCase().match(/"[^"]+"|\S+/g) || []) {
+    const op = x.match(/^(year|topic|type|domain|after|before|status):(.+)$/);
+    if (op) f[op[1]] = op[2];
+    else if (/^#\d+$/.test(x)) f.issue = Number(x.slice(1));
+    else if (/^20\d\d$/.test(x)) f.year = x;
+    else f.terms.push(x);
+  }
+  return f;
+}
+
+async function find(index, dates, f) {
+  const masks = await Promise.all(f.terms.map((t) => matchText(index, t)));
+  if (f.domain)
+    masks.push(rows(index, await positions(index, "domain:" + f.domain)));
+  for (const key of ["topic", "type", "status"]) {
+    if (f[key]) masks.push(new Set(index.facets[key + ":" + f[key]] || []));
+  }
+  const groups = new Map();
+  for (const ids of index.repeats) for (const id of ids) groups.set(id, ids);
+  const found = [],
+    seen = new Set();
+  for (const [id, issue] of index.issues.entries()) {
+    const date = dates.get(issue);
+    if (
+      (f.issue && issue !== f.issue) ||
+      (f.year && !date.startsWith(f.year)) ||
+      (f.after && date < f.after) ||
+      (f.before && date > f.before) ||
+      !masks.every((mask) => mask.has(id))
+    )
+      continue;
+    const group = groups.get(id) || [id];
+    if (seen.has(group[0])) continue;
+    if (f.first && !dates.get(index.issues[group.at(-1)]).startsWith(f.first))
+      continue;
+    seen.add(group[0]);
+    found.push({
+      id,
+      issue,
+      date,
+      count: group.length,
+      mention: group.indexOf(id),
+    });
+  }
+  return found;
+}
+
+function labels(index, key) {
+  const labels = [];
+  for (const [name, ids] of Object.entries(index.facets)) {
+    if (name.startsWith(key + ":"))
+      for (const id of ids) labels[id] = name.slice(key.length + 1);
+  }
+  return labels;
+}
+
+async function preview(parent, row, index, term) {
+  const refs = await fragment(index, "r" + Math.floor(row.id / index.block));
+  const ref = refs[row.id % index.block];
+  const path = catalog ? "resources/" + ref + "/" : "issues/" + row.issue + "/";
+  const link = path + (!catalog && ref ? "#" + ref : "");
+  const heading = el(parent, "h3", "");
+  const title = el(
+    heading,
+    "a",
+    catalog ? "Open resource →" : "Issue #" + row.issue,
+    link,
+  );
+  const body = el(parent, "p", "");
+  if (catalog)
+    el(parent, "a", row.count + " mention(s) · View history →", path);
+  const doc = await load(root + path + "?preview=" + version, true);
+  if (catalog) {
+    title.textContent = doc.querySelector(".resource-name").textContent;
+    body.textContent = doc.querySelectorAll("article section.box > p")[
+      row.mention
+    ].textContent;
+  } else if (!ref) {
+    body.textContent = doc.querySelector(".entry p")?.textContent || "";
+  } else {
+    const entry = doc.getElementById(ref);
+    const copy = entry.cloneNode(true);
+    copy.querySelector(".actions")?.remove();
+    body.textContent = copy.textContent.trim();
+    const section = [...doc.querySelectorAll("article h2, article h3")]
+      .filter(
+        (h) =>
+          h.compareDocumentPosition(entry) & Node.DOCUMENT_POSITION_FOLLOWING,
+      )
+      .at(-1);
+    if (section) title.textContent = section.textContent;
+    for (const a of entry.querySelectorAll(".actions a")) {
+      const target = a.getAttribute("href");
+      if (target.startsWith(root + "resources/"))
+        el(
+          parent,
+          "a",
+          a.textContent.split(" · ")[0] + " · History ↗ ",
+          target.slice(root.length),
+        );
+    }
+  }
+  const text = body.textContent;
+  const start = Math.max(0, text.toLowerCase().indexOf(term) - 100);
+  body.textContent =
+    (start ? "…" : "") +
+    text.slice(start, start + 410) +
+    (text.length > start + 410 ? "…" : "");
+}
+
 async function pagefind(text, seq) {
-  if (mode !== "search" || !text) return;
   try {
     const pf = await import(root + "pagefind/pagefind.js");
     await pf.options({ baseUrl: root });
     const hits = await pf.search(text);
     const docs = await Promise.all(
-      hits.results.slice(0, 12).map((x) => x.data()),
+      hits.results.slice(0, 12).map((hit) => hit.data()),
     );
     if (seq !== revision || !docs.length) return;
     const d = el(full, "details", "");
@@ -70,13 +213,24 @@ async function pagefind(text, seq) {
       "summary",
       hits.results.length + " matching issues & collections · Pagefind",
     );
-    for (let doc of docs) el(d, "a", doc.meta.title || doc.url, doc.url);
+    for (const doc of docs) {
+      const url = new URL(doc.url, location.origin);
+      if (url.origin === location.origin && url.pathname.startsWith(root))
+        el(
+          d,
+          "a",
+          doc.meta.title || doc.url,
+          url.pathname.slice(root.length) + url.hash,
+        );
+    }
   } catch {
     if (seq === revision)
       full.textContent = "Full-page search unavailable. Entry index active.";
   }
 }
-function run() {
+
+async function run() {
+  const seq = ++revision;
   const params = new URLSearchParams(new FormData(form));
   for (const k of [...params.keys()]) if (!params.get(k)) params.delete(k);
   history.replaceState(
@@ -85,100 +239,80 @@ function run() {
     location.pathname + (params.size ? "?" + params : ""),
   );
   document.dispatchEvent(new Event("query-updated"));
-  const f = Object.fromEntries(params),
-    terms = [];
+  const f = filters(params);
   document.querySelector("#first-date").textContent = f.first
     ? "First seen in " + f.first
     : "";
-  for (let x of (f.q || "").toLowerCase().match(/"[^"]+"|\S+/g) || []) {
-    const op = x.match(/^(year|topic|type|domain|after|before|status):(.+)$/);
-    if (op) f[op[1]] = op[2];
-    else if (/^#\d+$/.test(x)) f.issue = Number(x.slice(1));
-    else if (/^20\d\d$/.test(x)) f.year = x;
-    else terms.push(x.replaceAll('"', ""));
-  }
-  excerpt = (s) => {
-    const idx = terms.length ? s.toLowerCase().indexOf(terms[0]) : 0;
-    const start = Math.max(0, idx - 100);
-    return (
-      (start ? "…" : "") +
-      s.slice(start, start + 410) +
-      (s.length > start + 410 ? "…" : "")
-    );
-  };
-  revision++;
-  full.replaceChildren();
-  if (Object.keys(f).every((k) => k === "q") && terms.length)
-    pagefind(f.q, revision);
-  function match(r, m) {
-    const e = m || r;
-    if (
-      (f.issue && f.issue !== e.issue) ||
-      (f.year && !e.date.startsWith(f.year)) ||
-      (f.after && e.date < f.after) ||
-      (f.before && e.date > f.before)
-    )
-      return false;
-    if (
-      f.domain &&
-      !(m ? [m.url] : r.urls || []).some((x) => {
-        try {
-          let h = new URL(x).hostname;
-          return h === f.domain || h.endsWith("." + f.domain);
-        } catch {
-          return false;
-        }
-      })
-    )
-      return false;
-    if (!terms.length) return true;
-    const hay = [
-      r.title,
-      r.name,
-      e.date,
-      e.text,
-      m?.url,
-      ...(r.urls || []),
-      ...r.topics,
-    ]
-      .join(" ")
-      .toLowerCase();
-    return terms.every((t) => hay.includes(t));
-  }
-  found = [];
-  for (const r of items) {
-    if (
-      (f.topic && !r.topics.includes(f.topic)) ||
-      (f.type && r.type !== f.type) ||
-      (f.status && !(r.status === f.status || r.statuses?.includes(f.status)))
-    )
-      continue;
-    if (r.mentions) {
-      if (f.first && !r.mentions.at(-1).date.startsWith(f.first)) continue;
-      const m = r.mentions.find((m) => match(r, m));
-      if (m) found.push({ r, m });
-    } else if (match(r)) found.push({ r });
-  }
-  limit = 0;
   results.replaceChildren();
-  status.textContent = found.length
-    ? found.length.toLocaleString("en") +
-      " " +
-      (mode === "resources" ? "resources" : "matches")
-    : "No matches. Try fewer words or reset the filters.";
-  display();
+  full.replaceChildren();
+  more.hidden = true;
+  status.textContent = "Searching…";
+  if (
+    !catalog &&
+    f.terms.length &&
+    Object.keys(f).every((k) => ["q", "terms"].includes(k))
+  )
+    pagefind(f.q, seq);
+  try {
+    const [index, issues] = await Promise.all([
+      load(folder + "index.json?v=" + version),
+      load(root + "issues.json?v=" + version),
+    ]);
+    const found = await find(
+      index,
+      new Map(issues.map((i) => [i.id, i.date])),
+      f,
+    );
+    if (seq !== revision) return;
+    const types = labels(index, "type"),
+      states = labels(index, "status");
+    status.textContent = found.length
+      ? found.length.toLocaleString("en") +
+        (catalog ? " resources" : " matches")
+      : "No matches. Try fewer words or reset the filters.";
+    let cursor = 0;
+    function display() {
+      for (const row of found.slice(cursor, cursor + pageSize)) {
+        const card = el(results, "section", "");
+        card.className = "box";
+        el(
+          card,
+          "small",
+          "#" +
+            row.issue +
+            " · " +
+            row.date +
+            " / " +
+            types[row.id] +
+            (catalog ? " · " + states[row.id] : ""),
+        );
+        preview(card, row, index, (f.terms[0] || "").replaceAll('"', "")).catch(
+          () => {
+            el(card, "p", "Preview unavailable. Reload to retry.");
+          },
+        );
+      }
+      cursor += pageSize;
+      more.hidden = cursor >= found.length;
+    }
+    more.onclick = display;
+    display();
+  } catch {
+    if (seq === revision)
+      status.textContent =
+        "Unable to load this index. Reload the page to retry.";
+  }
 }
-more.onclick = display;
-try {
-  const response = await fetch(root + mode + ".json");
-  if (!response.ok) throw Error();
-  items = await response.json();
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    run();
-  };
-  form.onchange = run;
+
+for (const [key, value] of new URLSearchParams(location.search)) {
+  const field = form.elements.namedItem(key);
+  if (field?.tagName) field.value = value;
+}
+form.onsubmit = (e) => {
+  e.preventDefault();
   run();
-} catch {
-  status.textContent = "Unable to load this index. Reload the page to retry.";
-}
+};
+form.onchange = (e) => {
+  if (e.target.name !== "q") run();
+};
+run();

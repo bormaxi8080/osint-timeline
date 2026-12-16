@@ -46,11 +46,6 @@ jobs:
         run: python -m tools.monitor
       - run: npm run build
       - run: python -m tools.verify
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: editorial-review
-          path: reports/editorial.json
-          retention-days: 14
       - run: npx playwright install --with-deps chromium webkit
       - run: npm test
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa

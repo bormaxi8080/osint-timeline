@@ -1,64 +1,16 @@
 """Downloads and aggregate views derived only from the public model."""
 
-import csv
-import io
 import json
-import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from email.utils import format_datetime
-from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from .parse_issues import uid
 
 
-def cell(v):
-    return "'" + v if v.lstrip().startswith(("=", "+", "-", "@")) else v
-
-
-def exports(issues, resources, base, emit, data):
-    out = io.StringIO()
-    csvout = csv.writer(out)
-    csvout.writerow(
-        ["name", "url", "type", "status", "issue", "date", "source", "line"]
-    )
-    markdown = ["# OSINTech Timeline resources", ""]
-    bookmarks = [
-        "<!DOCTYPE NETSCAPE-Bookmark-file-1>",
-        '<html lang="en"><meta charset="utf-8"><title>OSINTech Timeline</title><h1>OSINTech</h1><dl>',
-    ]
-    for r in resources.values():
-        name, url = r["name"], r["url"]
-        bookmarks.append(f'<dt><a href="{escape(url)}">{escape(name)}</a></dt>')
-        markdown.append(
-            "- ["
-            + re.sub(r"([\\[\]])", r"\\\1", name)
-            + "](<"
-            + url
-            + ">) · "
-            + ", ".join(
-                f"[#{m['issue']}]({base}issues/{m['issue']}/#{m['anchor']})"
-                for m in r["mentions"]
-            )
-        )
-        for m in r["mentions"]:
-            csvout.writerow(
-                [
-                    cell(name),
-                    m["url"],
-                    r["type"],
-                    r["status"],
-                    m["issue"],
-                    m["date"],
-                    f"{base}issues/{m['issue']}/#{m['anchor']}",
-                    m["line"],
-                ]
-            )
-    emit("mentions.csv", out.getvalue())
-    emit("resources.md", "\n".join(markdown))
-    emit("bookmarks.html", "\n".join(bookmarks + ["</dl></html>"]))
+def exports(issues, base, emit, data):
     emit(
         "issues.bib",
         "\n".join(

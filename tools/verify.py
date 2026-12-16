@@ -1,6 +1,5 @@
 """Offline release gate including every internal page, asset and fragment link."""
 
-import csv
 import gzip
 import json
 import re
@@ -9,9 +8,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
-from .build_site import ASSETS, BASE, BRAND, OUT, ROOT
+from .build_site import ASSETS, BASE, OUT, ROOT
 from .inventory import inventory
 from .navigation import is_external
+from .publication import check_publication
 
 BAD = re.compile(
     r"(?i)(?:^|[/\s(\"'])((?:draft|template|promo)\.md\b|draft/|composed/|reports/LINK_|data/timelines/img/)"
@@ -46,12 +46,7 @@ class TabAudit(HTMLParser):
 
 def verify():
     ids = {i["id"] for i in inventory()}
-    assert ids == {x["id"] for x in json.loads((OUT / "issues.json").read_text())}
-    assert {p.name for p in (OUT / "issues").iterdir()} == set(map(str, ids))
-    assert {p.name for p in (OUT / "covers").iterdir()} == {
-        f"{n}{size}.webp" for n in ids for size in ("", "-sm")
-    }
-    assert {p.name for p in (OUT / "assets").iterdir()} == set(BRAND + ASSETS)
+    check_publication(OUT)
     expected = {f"/issues/{n}/" for n in ids} | {
         f"/collections/{k}/"
         for k in json.loads(Path("library/topics.json").read_text())
@@ -67,15 +62,6 @@ def verify():
         ("atom.xml", "{http://www.w3.org/2005/Atom}entry"),
     ]:
         assert len(list(ET.parse(OUT / file).iter(tag))) == len(ids)
-    assert len(json.loads((OUT / "feed.json").read_text())["items"]) == len(ids)
-    resources = json.loads((OUT / "resources.json").read_text())
-    with (OUT / "mentions.csv").open() as csvfile:
-        assert sum(1 for _ in csv.DictReader(csvfile)) == sum(
-            len(r["mentions"]) for r in resources
-        )
-    assert {r["id"] for r in resources} == {
-        p.name for p in (OUT / "resources").iterdir() if p.is_dir()
-    }
     version = Path("VERSION").read_text().strip()
     pages = {}
     fragments = []
@@ -92,13 +78,11 @@ def verify():
         assert not BAD.search(unquote(content)), file
         if file.suffix != ".html":
             continue
-        # Only reader pages. The downloadable bookmarks file is an export.
-        if file.name == "index.html":
-            audit = TabAudit(file)
-            audit.feed(content)
-            audit.close()
-            internal += audit.internal
-            external += audit.external
+        audit = TabAudit(file)
+        audit.feed(content)
+        audit.close()
+        internal += audit.internal
+        external += audit.external
         pages[file] = set(re.findall(r' id="([^"]+)"', content))
         for link in re.findall(r' (?:src|href)="([^"]+)"', content):
             if link.startswith(("https://", "http://", "mailto:")):

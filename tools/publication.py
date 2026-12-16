@@ -1,0 +1,164 @@
+"""Limit the Pages artifact to reader pages, assets and approved projections."""
+
+import json
+import re
+from collections import defaultdict
+
+from .build_site import ASSETS, BASE, BRAND
+from .discovery import BLOCK, STRIDE, fingerprint
+from .indexes import search_rows
+from .parse_issues import TOPICS, catalog, parse
+from .sources import STATES, health
+
+DIGEST = re.compile(r"[0-9a-f]{16}")
+PAGEFIND = re.compile(
+    r"pagefind/(?:pagefind-entry\.json|pagefind(?:-worker|-highlight)?\.js|"
+    r"pagefind(?:-component|-modular)?-ui\.(?:js|css)|wasm\.\w+\.pagefind|"
+    r"pagefind\.\w+\.pf_meta|fragment/\w+\.pf_fragment|index/\w+\.pf_index)"
+)
+
+
+def check_lookup(out, mode, expected):
+    folder = out / "lookup" / mode
+    index = json.loads((folder / "index.json").read_text())
+    assert set(index) == {"issues", "files", "block", "stride", "facets", "repeats"}
+    assert index["stride"] == STRIDE and index["block"] == BLOCK
+    assert index["issues"] == [issue for issue, _, _ in expected]
+    size = len(expected)
+    refs = [ref for _, ref, _ in expected]
+    groups = defaultdict(list)
+    types = defaultdict(list)
+    for row, (_, ref, kind) in enumerate(expected):
+        types["type:" + kind].append(row)
+        if mode == "resources":
+            groups[ref].append(row)
+    assert index["repeats"] == [ids for ids in groups.values() if len(ids) > 1]
+    facets = index["facets"]
+    assert {k: v for k, v in facets.items() if k.startswith("type:")} == types
+    allowed = (
+        set(types) | {"topic:" + k for k in TOPICS} | {"status:" + k for k in STATES}
+    )
+    assert facets.keys() <= allowed
+    for rows in facets.values():
+        assert isinstance(rows, list) and all(
+            type(i) is int and 0 <= i < size for i in rows
+        )
+
+    files = index["files"]
+    assert {k for k in files if k.startswith("r")} == {
+        f"r{i // BLOCK}" for i in range(0, size, BLOCK)
+    }
+    assert not size or any(not k.startswith("r") for k in files)
+    for key, name in files.items():
+        assert DIGEST.fullmatch(name)
+        payload = json.loads((folder / (name + ".json")).read_text())
+        assert fingerprint(payload) == name
+        if key.startswith("r"):
+            start = int(key[1:]) * BLOCK
+            assert payload == refs[start : start + BLOCK]
+        else:
+            assert re.fullmatch("[0-9a-f]{2}", key)
+            for term, positions in payload.items():
+                assert DIGEST.fullmatch(term) and term.startswith(key)
+                assert isinstance(positions, list) and all(
+                    type(pos) is int and 0 <= pos < size * STRIDE for pos in positions
+                )
+    return {folder / "index.json"} | {
+        folder / (name + ".json") for name in files.values()
+    }
+
+
+def check_metadata(out, issues, resources):
+    """Reject source catalogs hidden in otherwise allowed JSON files."""
+    assert json.loads((out / "issues.json").read_text()) == [
+        {key: i[key] for key in ("id", "date", "topics")} for i in issues
+    ]
+    assert json.loads((out / "health.json").read_text()) == health(resources)
+    dates = {str(i["id"]): i["date"] for i in issues}
+    posts = json.loads((out / "substack.json").read_text())
+    for number, post in posts.items():
+        assert set(post) == {"date", "links"} and post["date"] == dates[number]
+        assert isinstance(post["links"], list) and all(
+            re.fullmatch(r"https://osintech\.substack\.com/p/[a-zA-Z0-9_-]+", link)
+            for link in post["links"]
+        )
+    changes = json.loads((out / "changes.json").read_text())
+    assert set(changes) == {"hashes", "updates"}
+    paths = {f"issues/{n}/" for n in dates} | {f"collections/{k}/" for k in TOPICS}
+    assert set(changes["hashes"]) == paths
+    assert all(DIGEST.fullmatch(h) for h in changes["hashes"].values())
+    assert all(
+        path in paths and action in ("Updated", "Added")
+        for path, action in changes["updates"]
+    )
+    feed = json.loads((out / "feed.json").read_text())
+    assert set(feed) == {"version", "title", "home_page_url", "feed_url", "items"}
+    for item, issue in zip(feed["items"], issues, strict=True):
+        assert set(item) == {"id", "url", "date_published", "title", "content_text"}
+        assert item["id"] == item["url"] == f"{BASE}issues/{issue['id']}/"
+        assert item["content_text"] == issue["intro"]
+
+
+def check_publication(out):
+    issues = list(parse())
+    resources = catalog(issues)
+    check_metadata(out, issues, resources)
+    allowed = {
+        out / file
+        for file in (
+            "index.html",
+            "atom.xml",
+            "rss.xml",
+            "feed.json",
+            "issues.bib",
+            "sitemap.xml",
+            "issues.json",
+            "substack.json",
+            "changes.json",
+            "health.json",
+        )
+    }
+    allowed.update(out / "assets" / file for file in BRAND + ASSETS)
+    allowed.update(
+        out / "covers" / f"{i['id']}{suffix}.webp"
+        for i in issues
+        for suffix in ("", "-sm")
+    )
+    sections = [
+        "archive",
+        "search",
+        "resources",
+        "analytics",
+        "collections",
+        "health",
+        "about",
+        "saved",
+        "updates",
+    ]
+    allowed.update(out / section / "index.html" for section in sections)
+    allowed.update(out / "collections" / topic / "index.html" for topic in TOPICS)
+    allowed.update(out / "issues" / str(i["id"]) / "index.html" for i in issues)
+    allowed.update(out / "resources" / key / "index.html" for key in resources)
+    allowed |= check_lookup(
+        out,
+        "search",
+        [
+            (row["issue"], row["path"].partition("#")[2], row["type"])
+            for row in search_rows(issues, resources)
+        ],
+    )
+    allowed |= check_lookup(
+        out,
+        "resources",
+        [
+            (m["issue"], rid, r["type"])
+            for rid, r in resources.items()
+            for m in r["mentions"]
+        ],
+    )
+    actual = {
+        p
+        for p in out.rglob("*")
+        if p.is_file() and not PAGEFIND.fullmatch(p.relative_to(out).as_posix())
+    }
+    assert actual == allowed, sorted(actual ^ allowed)[:10]
