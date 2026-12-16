@@ -1,6 +1,7 @@
 # Timeline Draft
 
 <!--
+
 Papers
 
 Ozzy
@@ -39,13 +40,33 @@ The World's End
 
 ----
 
-**GIJN’s Top Investigative Tools of 2026** — How reporters used online tools and databases to investigate corruption, environmental abuses, and human rights violations.
+**GIJN’s Top Investigative Tools of 2026** - How reporters used online tools and databases to investigate corruption, environmental abuses, and human rights violations.
 
 https://gijn.org/stories/top-investigative-tools-2026/
 
+**Browsers & Antidetect.** An English field interactive guide to browser fingerprinting, antidetect claims, automation and reliable web extraction. Includes research notes, product comparisons and reproducible examples:
+
+https://bormaxi8080.github.io/browsers-antidetect/#catalog
+
+GitHub: https://github.com/bormaxi8080/browsers-antidetect
+
+**ʻOumuamua.** The first interstellar visitor spotted in our Solar System. What can we learn from a single moving point of light?
+
+https://bormaxi8080.github.io/ouamuamua/#home
+
+GitHub: https://github.com/bormaxi8080/ouamuamua
+
+**DOW UFO Archive.** Explore US government UFO and UAP records collected with Oriol v.1. Search the archive, download JSON and CSV, and compare dated snapshots:
+
+https://bormaxi8080.github.io/dow-ufo-archive/
+
+GitHub: https://github.com/bormaxi8080/dow-ufo-archive
+
 **Awesome ATS**. A global directory of applicant tracking systems, employer career pages, job boards, and job search engines.
 
-https://github.com/bormaxi8080/awesome-ats
+https://bormaxi8080.github.io/awesome-ats/
+
+GitHub: https://github.com/bormaxi8080/awesome-ats
 
 **Cybersecurity Tech Map**. Explore more than 3,000 cybersecurity companies on an interactive map and see who invests in them and who acquires them.
 
@@ -56,12 +77,34 @@ https://securitytechmap.com/
 https://well-kept-secrets.vercel.app/
 
 ----
+## Imagery and Company Data
 
+**Historic Aerials Viewer**. Compare aerial photographs and satellite imagery of the same location over time. Coverage varies by location, with aerial photographs dating back to 1924 in some cities.
+
+https://historicaerialview.com/
+
+**Baltic Firms**. On December 16, 2026, the site listed 828,713 active companies across Lithuania, Latvia, and Estonia. Company profiles include registration status, financial data, tax information, employee counts, and risk indicators where available.
+
+https://www.balticfirms.eu/
+
+World Legal Information Institute. 1834 databases, 123 jurisdictions, 14 Legal Information Institutes, Court decisions, ordinances, acts, primary materials, journals and more:
+
+https://www.worldlii.org/
+
+----
 ## OSINT Tools, Services and Investigations
 
 **Maruvan**. Archive websites, public Telegram channels, and shared cloud folders for offline use. Maruvan packages captures in BagIt and supports formats such as WARC, WACZ, and JSON Lines.
 
 https://github.com/maruvan/maruvan
+
+Browse Facebook Without an Account - Anonymous Facebook Viewer. Browse public Facebook profiles, posts, photos and reels, and download Facebook videos without signing in. Free to use, no registration required:
+
+https://peekvoya.com/
+
+Browser Harness. Self-healing browser harness that enables LLMs to complete any task:
+
+https://github.com/browser-use/browser-harness-js
 
 **Mobile Agent Testers**. Claude Code agents test mobile apps on GitHub Actions and flag broken workflows, missing translations, layout problems, and accessibility issues. In a LocalSend test, 20 agents ran in parallel on 10 Android emulators and 10 iOS simulators.
 
@@ -75,9 +118,17 @@ https://github.com/Fariborz-devs/FluxMRC
 
 https://github.com/vorssaint/vorssaint-utils
 
+DeepHunter v2.7 is a release centered on AI-assisted threat hunting. The MCP server and the REST API have been significantly extended: an AI assistant can now modify analytics (not only create them), read their match statistics, completion status and remote rule sync status, and assess the coverage of a candidate analytic against existing analytics before it is created:
+
+https://github.com/sebastiendamaye/deephunter
+
 ----
 
 ## Universal Search & AI
+
+Freefall is a voice and screen agent for macOS that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans:
+
+https://github.com/walidboulanouar/freefall
 
 **Synapse**. A local-first knowledge base that builds a searchable graph from JSONL records. It combines BM25 and vector search in SurrealDB with embeddings from Ollama and graph traversal in Neo4j. A read-only MCP server gives coding agents access to the data.
 
@@ -127,6 +178,10 @@ https://github.com/thekester/chatgpt-export
 
 https://github.com/papapitufo/atlas
 
+Dory is a data analysis workspace where people and AI agents work together:
+
+https://github.com/dorylab/dory
+
 **Fluree**. A graph database with versioned data, Git-like branching and merging, fine-grained access controls, and built-in full-text, vector, and geospatial search.
 
 https://github.com/fluree/db
@@ -138,6 +193,10 @@ https://github.com/asimawdah/material-expressive-skill
 ----
 
 ## Linux & DevOps
+
+TailRemote. The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ultra-low-latency, butter smooth, over Tailscale & LAN:
+
+https://github.com/LewisOrton/tailremote
 
 **DeadWeight**. A command-line tool that shows how much disk space virtual environments, `node_modules`, build directories, and caches use. You can select which items to delete.
 
@@ -160,13 +219,3 @@ https://github.com/jbohack/nyanBOX
 https://github.com/espressif/esp-drone
 
 ----
-
-## Imagery and Company Data
-
-**Historic Aerials Viewer**. Compare aerial photographs and satellite imagery of the same location over time. Coverage varies by location, with aerial photographs dating back to 1924 in some cities.
-
-https://historicaerialview.com/
-
-**Baltic Firms**. On December 16, 2026, the site listed 828,713 active companies across Lithuania, Latvia, and Estonia. Company profiles include registration status, financial data, tax information, employee counts, and risk indicators where available.
-
-https://www.balticfirms.eu/
