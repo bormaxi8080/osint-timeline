@@ -43,9 +43,9 @@ def test_broken_links_and_case(tmp_path):
 
 
 def test_timeline_integrity(tmp_path):
-    (tmp_path / "timelines").mkdir()
-    a = "timelines/osintech-timeline_01_01.01.2026.md"
-    b = "timelines/osintech-timeline_01_02.01.026.md"
+    (tmp_path / "data/timelines").mkdir(parents=True)
+    a = "data/timelines/osintech-timeline_01_01.01.2026.md"
+    b = "data/timelines/osintech-timeline_01_02.01.026.md"
     (tmp_path / a).write_text("# One")
     (tmp_path / b).write_text("# One again")
     (tmp_path / "README.md").write_text(f"[Timeline (2)]({a})")
@@ -79,34 +79,34 @@ def test_cli(tmp_path, capsys):
 
 def test_unused_image_policy(tmp_path):
     (tmp_path / "README.md").write_text("# Archive")
-    config = dict(CONFIG, validation={"unused_image_exclude_prefixes": ["composed/"]})
-    _, findings = audit(tmp_path, {"README.md", "composed/a.jpg", "img/a.jpg"}, config)
+    config = dict(CONFIG, validation={"unused_image_exclude_prefixes": ["data/composed/"]})
+    _, findings = audit(tmp_path, {"README.md", "data/composed/a.jpg", "img/a.jpg"}, config)
     assert [(f.code, f.target) for f in findings] == [("W001", "img/a.jpg")]
 
 
 def test_future_timeline_covers(tmp_path):
     from PIL import Image
 
-    timeline = "timelines/osintech-timeline_01_01.01.2026.md"
-    (tmp_path / "timelines/img").mkdir(parents=True)
+    timeline = "data/timelines/osintech-timeline_01_01.01.2026.md"
+    (tmp_path / "data/timelines/img").mkdir(parents=True)
     (tmp_path / "img").mkdir()
     (tmp_path / "README.md").write_text(f"[Timeline (1)]({timeline})")
     (tmp_path / timeline).write_text("# One")
 
     images = {
-        "timelines/img/01.jpg", "timelines/img/02.jpg",
-        "timelines/img/cover.jpg", "img/02.jpg",
+        "data/timelines/img/01.jpg", "data/timelines/img/02.jpg",
+        "data/timelines/img/cover.jpg", "img/02.jpg",
     }
     for path in images:
         Image.new("RGB", (2, 2)).save(tmp_path / path)
-    corrupt_cover = "timelines/img/03.jpg"
+    corrupt_cover = "data/timelines/img/03.jpg"
     (tmp_path / corrupt_cover).write_bytes(b"not a JPEG")
 
     files = images | {"README.md", timeline, corrupt_cover}
     _, findings = audit(tmp_path, files, CONFIG, check_images=True)
     assert {(f.code, f.target) for f in findings} == {
-        ("W001", "timelines/img/01.jpg"),
-        ("W001", "timelines/img/cover.jpg"),
+        ("W001", "data/timelines/img/01.jpg"),
+        ("W001", "data/timelines/img/cover.jpg"),
         ("W001", "img/02.jpg"),
         ("E002", corrupt_cover),
     }

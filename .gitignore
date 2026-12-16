@@ -11,3 +11,10 @@
 # Local CodeBase MCP index
 .codebase-memory/
 .obsidian/
+
+__pycache__/
+.pytest_cache/
+.venv/
+_site/
+node_modules/
+reports/validation.json

@@ -179,7 +179,7 @@ def audit(root, files, config, scope="all", check_images=False):
         documents[path] = parse_markdown(local.read_text(encoding="utf-8"))
     referenced, indexed = set(), set()
     for source, (refs, _) in documents.items():
-        active = scope == "all" or (scope == "readme" and source == "README.md") or source.startswith(scope + "/")
+        active = scope == "all" or (scope == "readme" and source == "README.md") or source.startswith(("data/" if scope in {"timelines", "resources"} else "") + scope + "/")
         for ref in refs:
             target, fragment, kind = resolve(source, ref.url, repo, branch)
             if kind == "escape":
@@ -191,7 +191,7 @@ def audit(root, files, config, scope="all", check_images=False):
                     counts[kind] += 1
                 continue
             referenced.add(target)
-            if source == "README.md" and target.startswith("timelines/") and target.endswith(".md"):
+            if source == "README.md" and target.startswith("data/timelines/") and target.endswith(".md"):
                 indexed.add(target)
             if not active:
                 continue
@@ -202,7 +202,7 @@ def audit(root, files, config, scope="all", check_images=False):
                 if folded.get(target.casefold()):
                     add("E003", source, ref.line, target, "Case mismatch: " + ", ".join(sorted(folded[target.casefold()])))
                 else:
-                    code = "E002" if ref.image else "E010" if source.startswith("resources/") and "osintech-timeline_" in target else "E001"
+                    code = "E002" if ref.image else "E010" if source.startswith("data/resources/") and "osintech-timeline_" in target else "E001"
                     add(code, source, ref.line, target, "Target not tracked by Git")
                 continue
             if target in files and (not (root / target).is_file() or not (root / target).resolve().is_relative_to(root.resolve())):
@@ -213,7 +213,7 @@ def audit(root, files, config, scope="all", check_images=False):
             if fragment and target in documents and settings.get("check_anchors", True):
                 if fragment not in documents[target][1]:
                     add("E005", source, ref.line, target + "#" + fragment, "Heading or HTML anchor not found")
-            if source == "README.md" and target.startswith("timelines/"):
+            if source == "README.md" and target.startswith("data/timelines/"):
                 m = ISSUE.fullmatch(PurePosixPath(target).name)
                 label = re.search(r"Timeline\s*\((\d+)\)", ref.label, re.I)
                 if m and label and int(m[1]) != int(label[1]):
@@ -221,7 +221,7 @@ def audit(root, files, config, scope="all", check_images=False):
     timelines = {
         path: ISSUE.fullmatch(PurePosixPath(path).name)
         for path in sorted(documents)
-        if PurePosixPath(path).parent == PurePosixPath("timelines")
+        if PurePosixPath(path).parent == PurePosixPath("data/timelines")
     }
     if scope in {"all", "timelines", "readme"} and settings.get("check_timeline_integrity", True):
         numbers = defaultdict(list)
@@ -243,7 +243,7 @@ def audit(root, files, config, scope="all", check_images=False):
                 for ref in documents[path][0]:
                     if ref.image:
                         target, _, kind = resolve(path, ref.url, repo, branch)
-                        if kind == "local" and target.startswith("timelines/img/"):
+                        if kind == "local" and target.startswith("data/timelines/img/"):
                             stem = PurePosixPath(target).stem
                             if stem.isdigit() and int(stem) != int(m[1]):
                                 add("E009", path, ref.line, target, "Cover number differs from timeline")
@@ -261,7 +261,7 @@ def audit(root, files, config, scope="all", check_images=False):
             if image.suffix.lower() not in IMAGE_EXT or any(path.startswith(prefix) for prefix in excluded_prefixes):
                 continue
             # Covers are often committed before their issues are published.
-            if (latest_issue and image.parent == PurePosixPath("timelines/img")
+            if (latest_issue and image.parent == PurePosixPath("data/timelines/img")
                     and re.fullmatch(r"[0-9]+", image.stem) and int(image.stem) > latest_issue):
                 continue
             add("W001", path, 1, path, "Image not referenced by parsed Markdown", "warning")

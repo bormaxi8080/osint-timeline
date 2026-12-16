@@ -1,4 +1,4 @@
-![OSINTech Timeline](timelines/img/147.jpg)
+![OSINTech Timeline](data/timelines/img/147.jpg)
 
 drowning in generated content
 the world stands in line for 
