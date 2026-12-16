@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      monitor:
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -14,7 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -29,6 +34,14 @@ jobs:
       - run: python -m pytest -q
       - run: python scripts/validate_repository.py --check-images
       - run: npm ci --ignore-scripts
+      - name: Load optional public metadata
+        if: github.event_name != 'pull_request'
+        run: |
+          curl -fsS --max-time 15 https://bormaxi8080.github.io/osint-timeline/health.json -o reports/health.json || true
+          curl -fsS --max-time 15 https://osintech.substack.com/feed -o reports/substack.xml || true
+      - name: Refresh scheduled sample
+        if: inputs.monitor
+        run: python -m tools.monitor
       - run: npm run build
       - run: python -m tools.verify
       - run: npx playwright install --with-deps chromium webkit

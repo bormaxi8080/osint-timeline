@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image, ImageOps
+from .sources import health, substack
 from .indexes import collections, search_rows
 from .inventory import REPO
 from .parse_issues import parse, catalog, TOPICS
@@ -62,6 +63,9 @@ def build():
                 raise ValueError(src)
             shutil.copyfile(src, OUT / "assets" / name)
     covers(issues)
+    data("health.json", health(resources))
+    feed = Path("reports/substack.xml")
+    substack(issues, feed.read_bytes() if feed.exists() else None)
     env = Environment(
         loader=FileSystemLoader("web/templates"),
         autoescape=True,
@@ -142,6 +146,7 @@ def build():
         page("collections/" + c["key"] + "/", "collection", c["label"], c=c)
     for rid, r in resources.items():
         page("resources/" + rid + "/", "resource", r["name"], r=r)
+    page("health/", "health", "Source health")
     page("about/", "about", "About")
     for idx, i in enumerate(issues):
         page(

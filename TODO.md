@@ -6,7 +6,7 @@ Only software milestones belong here. Weekly publishing is independent.
 - [x] 0.3 · Parse historic and structured issues into entries and mentions
 - [x] 0.6 · Brand, reader, archive modes, calendar and automated Pages build
 - [x] 1.0 · Full-text search, filters, resource histories and curated collections
-- [ ] 1.2 · Substack mapping and scheduled source health checks
+- [x] 1.2 · Substack mapping and scheduled source health checks
 - [ ] 1.5 · Saved items, exports, feeds, analytics and editorial reports
 
 ## Longer term · proposal section 18

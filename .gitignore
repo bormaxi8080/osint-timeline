@@ -18,3 +18,5 @@ __pycache__/
 _site/
 node_modules/
 reports/validation.json
+reports/substack.xml
+reports/health.json

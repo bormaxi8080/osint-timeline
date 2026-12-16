@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<small class="eyebrow">Reference checks</small><h1>Source health</h1>
+<p>Historical checks begin with the 10 December 2026 audit. A restriction or a timeout does not establish that a source disappeared. Scheduled checks use HTTP HEAD. Two successive 404 or 410 responses on different checks mark a source unavailable. A changed redirect target is flagged for review. Editorial descriptions remain intact.</p>
+<div class="grid">{% for state,group in resources.values()|groupby('status') %}<a class="box" href="{{root}}resources/?status={{state|urlencode}}"><small>{{state}}</small><h2>{{group|length}} ↗</h2></a>{% endfor %}</div>
+<p>Coverage rotates across the archive. Links containing query strings, explicit ports or IP literals are skipped by the scheduled checker. Status refers to the primary address of each resource.</p>{% endblock %}

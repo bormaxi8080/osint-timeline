@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.2.0 · 2026-12-16
+
+- Match public Substack posts by issue and date, preserve alternate editions, and add historical and rotating URL checks with distinct health states.
+
 ## 1.0.0 · 2026-12-16
 
 - Add Pagefind, structured entry search, filters, permanent resource histories and linked collection tables. Verify the compressed search fragments against the publication manifest.
