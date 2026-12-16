@@ -4,7 +4,8 @@
 <div><small class="eyebrow">Weekly OSINT library &nbsp; / &nbsp; Since 2023</small>
 <h1>OSINTech’s<br><em>Timeline</em></h1>
 <p class="lead">Tools, services and investigations for open-source research. Curated weekly by Maxim Marshak.</p>
-<a class="primary" href="{{root}}archive/">Browse {{issues|length}} issues →</a>
+<form class="bar search" action="{{root}}search/"><input type="search" name="q" aria-label="Search library" placeholder="Search issues, tools or domains"><button class="primary">Search →</button></form>
+<div class="bar stats"><a href="{{root}}archive/">{{issues|length}} issues</a><a href="{{root}}resources/">{{'{:,}'.format(resources|length)}} resources</a><a href="{{root}}collections/">{{groups|length}} collections</a></div>
 </div>
 <a class="latest" href="{{root}}issues/{{latest.id}}/">
 <div class="stack">{% for i in issues[2::-1] %}<img src="{{root}}covers/{{i.id}}{% if not loop.last %}-sm{% endif %}.webp" alt="{% if loop.last %}Issue {{i.id}} cover{% endif %}">{% endfor %}</div>
@@ -16,4 +17,5 @@
 <aside>{{calendar(month,dates)}}<h3>This week in history</h3>
 {% for i in history %}<a class="line" href="{{root}}issues/{{i.id}}/"><small>{{i.date|pretty}}</small> #{{i.id}} ↗</a>{% endfor %}
 <a class="line" href="https://osintech.substack.com/subscribe">Subscribe via Substack ↗</a></aside></div>
+<h2>Explore by topic</h2><div class="bar">{% for c in groups %}<a class="pill" href="{{root}}collections/{{c.key}}/">{{c.label}}</a>{% endfor %}</div>
 {% endblock %}

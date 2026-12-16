@@ -2,7 +2,7 @@
   "name": "osintech-timeline-library",
   "private": true,
   "scripts": {
-    "build": "python -m tools.build_site",
+    "build": "python -m tools.build_site && pagefind --site _site",
     "test": "node tests/browser.mjs"
   },
   "devDependencies": {"pagefind":"1.6.0","playwright":"1.66.0"}

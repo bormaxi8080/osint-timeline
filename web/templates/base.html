@@ -12,7 +12,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="{{root}}"><i></i>OSINTech <span>/ Timeline</span></a>
-<nav>{% for url,name in [('', 'Latest'),('archive/','Archive'),('archive/?view=calendar','Calendar'),('about/','About')] %}
+<nav>{% for url,name in [('', 'Latest'),('archive/','Archive'),('search/','Search'),('resources/','Resources'),('collections/','Collections'),('archive/?view=calendar','Calendar'),('about/','About')] %}
 <a href="{{root}}{{url}}" {% if path==url %}aria-current="page"{% endif %}>{{name}}</a>{% endfor %}</nav>
 <button id="theme" title="Switch theme" aria-label="Switch theme">◐</button></div></header>
 <main id="main" class="wrap">{% block content %}{% endblock %}</main>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="bar"><a href="{{root}}collections/">← Collections</a><a href="{{github}}/blob/main/data/resources/{{c.file}}">Original table ↗</a></div>
+<div data-pagefind-body class="collection">
+<input type="search" id="table-filter" placeholder="Filter {{c.count}} entries" aria-label="Filter collection">
+<span id="matches" role="status"></span>
+{{c.html|safe}}</div>
+<h2>More from the archive</h2>
+<a href="{{root}}resources/?topic={{c.key}}">Explore automatically matched resources →</a>
+{% endblock %}

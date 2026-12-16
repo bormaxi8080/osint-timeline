@@ -5,7 +5,7 @@ Only software milestones belong here. Weekly publishing is independent.
 - [x] 0.1 · Preserve and inventory the archive under data/
 - [x] 0.3 · Parse historic and structured issues into entries and mentions
 - [x] 0.6 · Brand, reader, archive modes, calendar and automated Pages build
-- [ ] 1.0 · Full-text search, filters, resource histories and curated collections
+- [x] 1.0 · Full-text search, filters, resource histories and curated collections
 - [ ] 1.2 · Substack mapping and scheduled source health checks
 - [ ] 1.5 · Saved items, exports, feeds, analytics and editorial reports
 

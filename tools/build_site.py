@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image, ImageOps
+from .indexes import collections, search_rows
 from .inventory import REPO
 from .parse_issues import parse, catalog, TOPICS
 
@@ -21,7 +22,7 @@ BRAND = (
     "support.png",
     "preview.png",
 )
-ASSETS = ("app.js", "style.css")
+ASSETS = ("app.js", "style.css", "search.js")
 
 
 def emit(path, content):
@@ -48,6 +49,7 @@ def covers(issues):
 def build():
     issues = list(parse())
     resources = catalog(issues)
+    groups = list(collections(issues, resources, ROOT))
     if OUT.is_symlink():
         raise ValueError(OUT)
     if OUT.exists():
@@ -74,6 +76,8 @@ def build():
         issues=issues,
         topics=TOPICS,
         resources=resources,
+        groups=groups,
+        by_id={i["id"]: i for i in issues},
     )
 
     def page(path, template, title, **kw):
@@ -119,6 +123,25 @@ def build():
         dates=dates,
         months=[month(y, m) for y in years for m in range(1, 13)],
     )
+    rows = list(search_rows(issues, resources))
+    for key, title, records in [
+        ("search", "Search", rows),
+        ("resources", "Resources", list(resources.values())),
+    ]:
+        data(key + ".json", records)
+        page(
+            key + "/",
+            "search",
+            title,
+            catalog=key == "resources",
+            types=sorted({x["type"] for x in records}),
+            statuses=sorted({r["status"] for r in resources.values()}),
+        )
+    page("collections/", "collections", "Collections")
+    for c in groups:
+        page("collections/" + c["key"] + "/", "collection", c["label"], c=c)
+    for rid, r in resources.items():
+        page("resources/" + rid + "/", "resource", r["name"], r=r)
     page("about/", "about", "About")
     for idx, i in enumerate(issues):
         page(

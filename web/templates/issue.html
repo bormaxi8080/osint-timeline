@@ -10,6 +10,7 @@
 <div class="bar" data-pagefind-ignore><a href="{{github}}/blob/main/{{i.path}}">Markdown ↗</a>
 <button id="focus">Read mode</button><button id="print">Print</button></div>
 {% for e in i.entries %}<div id="{{e.anchor}}" class="entry" {% if e.editorial %}data-pagefind-ignore{% endif %}>{{e.html|safe}}
-{% if e.links %}<div class="actions" data-pagefind-ignore><a href="#{{e.anchor}}" class="copy">Copy link</a><a href="{{github}}/blob/main/{{i.path}}#L{{e.line}}">Source ↗</a></div>{% endif %}</div>{% endfor %}
+{% if e.links %}<div class="actions" data-pagefind-ignore><a href="#{{e.anchor}}" class="copy">Copy link</a><a href="{{github}}/blob/main/{{i.path}}#L{{e.line}}">Source ↗</a>
+{% for k in e.resources %}{% set r=resources[k] %}<a href="{{root}}resources/{{k}}/">{{r.domain}} · {{r.mentions|length}} mention{{'s' if r.mentions|length!=1}}{% if r.status!='not checked' %} · {{r.status}}{% endif %}</a>{% endfor %}</div>{% endif %}</div>{% endfor %}
 </article></div>
 {% endblock %}

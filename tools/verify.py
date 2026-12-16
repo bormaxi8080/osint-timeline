@@ -1,7 +1,9 @@
 """Offline release gate including every internal page, asset and fragment link."""
 
+import gzip
 import json
 import re
+from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 from .inventory import inventory
 from .build_site import BASE, OUT, ROOT, BRAND, ASSETS
@@ -19,6 +21,16 @@ def verify():
         f"{n}{size}.webp" for n in ids for size in ("", "-sm")
     }
     assert {p.name for p in (OUT / "assets").iterdir()} == set(BRAND + ASSETS)
+    expected = {f"/issues/{n}/" for n in ids} | {
+        f"/collections/{k}/"
+        for k in json.loads(Path("library/topics.json").read_text())
+    }
+    indexed = set()
+    for fragment in (OUT / "pagefind/fragment").glob("*.pf_fragment"):
+        payload = gzip.decompress(fragment.read_bytes()).decode()
+        assert not BAD.search(unquote(payload)), fragment
+        indexed.add(json.loads(payload[payload.index("{") :])["url"])
+    assert indexed == expected, indexed ^ expected
     pages = {}
     fragments = []
     for file in OUT.rglob("*"):

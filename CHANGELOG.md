@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.0.0 · 2026-12-16
+
+- Add Pagefind, structured entry search, filters, permanent resource histories and linked collection tables. Verify the compressed search fragments against the publication manifest.
+
 ## 0.6.0 · 2026-12-16
 
 - Build the branded static reader with previous and next issues, original artwork, archive views, calendar and gated GitHub Pages deployments.

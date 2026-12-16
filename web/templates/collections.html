@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<small class="eyebrow">Editorial selections</small><h1>Collections</h1>
+<p>Each table preserves the editor’s original selection. Follow a source number to read its context.</p>
+<div class="grid">{% for c in groups %}<a class="box" href="{{root}}collections/{{c.key}}/"><small>{{'%02d'|format(loop.index)}} / {{c.count}} entries</small><h3>{{c.label}} ↗</h3></a>{% endfor %}</div>
+{% endblock %}

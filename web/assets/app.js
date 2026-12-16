@@ -28,3 +28,10 @@ if($('#editions')){
  for(let b of modes)b.onclick=()=>{view=b.dataset.view;refresh()}
  year.onchange=month.onchange=refresh;refresh()
 }
+
+$('#table-filter')?.addEventListener('input',e=>{
+ const term=e.target.value.trim().toLowerCase()
+ let n=0
+ for(const row of all('tbody tr')){row.hidden=!row.textContent.toLowerCase().includes(term);if(!row.hidden)n++}
+ $('#matches').textContent=n+' matching entries'
+})
