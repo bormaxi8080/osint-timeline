@@ -48,6 +48,7 @@ def verify():
     assert {r["id"] for r in resources} == {
         p.name for p in (OUT / "resources").iterdir() if p.is_dir()
     }
+    version = Path("VERSION").read_text().strip()
     pages = {}
     fragments = []
     for file in OUT.rglob("*"):
@@ -69,6 +70,8 @@ def verify():
             u = urlsplit(urljoin(BASE + str(file.relative_to(OUT)), link))
             assert u.path.startswith(ROOT), (file, link)
             dest = OUT / unquote(u.path[len(ROOT) :])
+            if dest.parent == OUT / "assets" and dest.name in ASSETS:
+                assert u.query == f"v={version}", (file, link)
             if dest.is_dir():
                 dest = dest / "index.html"
             assert dest.is_file(), (file, link, dest)

@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.5.2 · 2026-12-16
+
+- Version stylesheet and script URLs to prevent stale cached files from disabling calendar navigation after an upgrade.
+
 ## 1.5.1 · 2026-12-16
 
 - Navigate the homepage calendar by month, year or swipe, with links to the corresponding archive month and a shortcut back to the latest edition.
