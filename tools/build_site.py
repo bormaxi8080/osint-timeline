@@ -12,6 +12,7 @@ from PIL import Image, ImageOps
 from .exports import analysis, changes, editorial, exports
 from .indexes import collections, search_rows
 from .inventory import REPO
+from .navigation import apply_navigation
 from .parse_issues import TOPICS, catalog, parse
 from .sources import health, substack
 
@@ -99,10 +100,8 @@ def build():
     )
 
     def page(path, template, title, **kw):
-        emit(
-            path + "index.html",
-            env.get_template(template + ".html").render(path=path, title=title, **kw),
-        )
+        html = env.get_template(template + ".html").render(path=path, title=title, **kw)
+        emit(path + "index.html", apply_navigation(html, path, BASE))
 
     latest = issues[0]
     today = date.fromisoformat(latest["date"])

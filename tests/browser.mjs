@@ -51,8 +51,23 @@ try {
       p.on("response", (r) => {
         if (r.status() >= 400) failures.push(r.url());
       });
+      async function checkTabs() {
+        const wrong = await p.evaluate(() => {
+          const root = document.body.dataset.root;
+          return [...document.links].filter((a) => {
+            if (!["http:", "https:"].includes(a.protocol)) return false;
+            const internal = a.origin === location.origin &&
+              (a.pathname === root.slice(0, -1) || a.pathname.startsWith(root));
+            return internal ? Boolean(a.target) :
+              a.target !== "_blank" || !a.relList.contains("noopener") ||
+              !a.relList.contains("noreferrer");
+          }).map(a => a.href);
+        });
+        assert.deepEqual(wrong, [], "Unexpected link target on " + p.url());
+      }
       async function go(path) {
         await p.goto(base + path);
+        await checkTabs();
         assert(
           await p.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -166,11 +181,25 @@ try {
       assert(await p.locator("body.focus").count());
       await go("issues/" + latest.id + "/");
       assert(await p.locator(".cover").evaluate((el) => el.naturalWidth > 0));
+      await go("issues/192/");
+      for (const selector of [
+        "article .bar a",
+        'article .bar a[href*="substack.com/p/"]',
+        '.entry a[href^="https://"]:not(.actions a)',
+        "footer .support",
+      ]) {
+        const link = p.locator(selector).first();
+        await expectNewTab(link, await link.getAttribute("href"));
+      }
+      await p.locator('main a[href="../191/"]').click();
+      await p.waitForURL(base + "issues/191/");
+      assert.equal(p.context().pages().length, 1);
       await go("search/?q=Magika");
       await p.waitForSelector("#results a");
       await p.waitForSelector("#fulltext summary");
       assert((await p.locator("#results").innerText()).includes("#105"));
       await p.click("#fulltext summary");
+      await checkTabs();
       assert(
         (
           await p.locator("#fulltext a").first().getAttribute("href")

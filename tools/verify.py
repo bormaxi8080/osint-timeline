@@ -5,15 +5,43 @@ import gzip
 import json
 import re
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 from .build_site import ASSETS, BASE, BRAND, OUT, ROOT
 from .inventory import inventory
+from .navigation import is_external
 
 BAD = re.compile(
     r"(?i)(?:^|[/\s(\"'])((?:draft|template|promo)\.md\b|draft/|composed/|reports/LINK_|data/timelines/img/)"
 )
+
+
+class TabAudit(HTMLParser):
+    """Check the final site HTML, including anchors in Markdown fragments."""
+
+    def __init__(self, file):
+        super().__init__()
+        self.page = urljoin(BASE, file.relative_to(OUT).as_posix())
+        self.external = self.internal = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        link = dict(attrs)
+        href = link.get("href")
+        if href is None:
+            return
+        if is_external(href, self.page, BASE):
+            assert link.get("target") == "_blank", (self.page, href)
+            assert {"noopener", "noreferrer"} <= set(link.get("rel", "").split()), (
+                self.page, href
+            )
+            self.external += 1
+        else:
+            assert link.get("target", "_self") == "_self", (self.page, href)
+            self.internal += 1
 
 
 def verify():
@@ -51,6 +79,7 @@ def verify():
     version = Path("VERSION").read_text().strip()
     pages = {}
     fragments = []
+    internal = external = 0
     for file in OUT.rglob("*"):
         assert not file.is_symlink() and not BAD.search(str(file)), file
         if (
@@ -63,6 +92,13 @@ def verify():
         assert not BAD.search(unquote(content)), file
         if file.suffix != ".html":
             continue
+        # Only reader pages. The downloadable bookmarks file is an export.
+        if file.name == "index.html":
+            audit = TabAudit(file)
+            audit.feed(content)
+            audit.close()
+            internal += audit.internal
+            external += audit.external
         pages[file] = set(re.findall(r' id="([^"]+)"', content))
         for link in re.findall(r' (?:src|href)="([^"]+)"', content):
             if link.startswith(("https://", "http://", "mailto:")):
@@ -79,6 +115,7 @@ def verify():
                 fragments.append((dest, unquote(u.fragment)))
     for dest, key in fragments:
         assert key in pages[dest], (dest, key)
+    print(internal, "internal and", external, "external link targets verified")
     print(len(pages), "pages and", len(fragments), "fragments verified")
 
 

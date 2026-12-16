@@ -39,7 +39,7 @@
 </section>
 <h3>This week in history</h3>
 {% for i in history %}<a class="line" href="{{root}}issues/{{i.id}}/"><small>{{i.date|pretty}}</small> #{{i.id}} ↗</a>{% endfor %}
-<a class="line" href="https://osintech.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe via Substack ↗</a></aside></div>
+<a class="line" href="https://osintech.substack.com/subscribe">Subscribe via Substack ↗</a></aside></div>
 <h2>Explore by topic</h2><div class="bar">{% for c in groups %}<a class="pill" href="{{root}}collections/{{c.key}}/">{{c.label}}</a>{% endfor %}</div>
 <div class="row"><h2>New in #{{latest.id}}</h2><a href="{{root}}updates/">All updates →</a></div><div class="grid">{% for r in new[:6] %}<a class="box" href="{{root}}resources/{{r.id}}/"><small>{{r.type}}</small><h3>{{r.name}} ↗</h3></a>{% endfor %}</div>
 {% endblock %}

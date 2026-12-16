@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block content %}
-<div class="bar"><a href="{{root}}collections/">← Collections</a><button class="save" data-label="{{title}} collection">Save collection</button><a href="{{github}}/blob/main/data/resources/{{c.file}}" target="_blank" rel="noopener noreferrer">Original table ↗</a></div>
+<div class="bar"><a href="{{root}}collections/">← Collections</a><button class="save" data-label="{{title}} collection">Save collection</button><a href="{{github}}/blob/main/data/resources/{{c.file}}">Original table ↗</a></div>
 <div data-pagefind-body class="collection">
 <input type="search" id="table-filter" placeholder="Filter {{c.count}} entries" aria-label="Filter collection">
 <span id="matches" role="status"></span>
