@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.5.3 · 2026-12-16
+
+- Open each Original link in a new tab while keeping the resource and its mention history open.
+
 ## 1.5.2 · 2026-12-16
 
 - Version stylesheet and script URLs to prevent stale cached files from disabling calendar navigation after an upgrade.

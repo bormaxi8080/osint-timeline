@@ -8,6 +8,6 @@
 {% for check in r.checks|reverse %}<p>{{check.date}} · {{check.status}} {% if check.code %}· HTTP {{check.code}}{% endif %}</p>{% endfor %}</details>{% endif %}
 <h2>Mention history · {{r.mentions|length}}</h2>
 {% for m in r.mentions %}<section class="box"><a href="{{root}}issues/{{m.issue}}/#{{m.anchor}}">#{{m.issue}} · {{m.date|pretty}} ↗</a>
-<p>{{m.text}}</p><div class="bar"><a href="{{m.url}}">Original link ↗</a><a href="{{github}}/blob/main/{{by_id[m.issue].path}}#L{{m.line}}" target="_blank" rel="noopener noreferrer">Markdown · L{{m.line}} ↗</a></div></section>{% endfor %}
+<p>{{m.text}}</p><div class="bar"><a href="{{m.url}}" target="_blank" rel="noopener noreferrer">Original link ↗</a><a href="{{github}}/blob/main/{{by_id[m.issue].path}}#L{{m.line}}" target="_blank" rel="noopener noreferrer">Markdown · L{{m.line}} ↗</a></div></section>{% endfor %}
 {% for k in r.collections|default([])|unique %}<a class="line" href="{{root}}collections/{{k}}/">In {{topics[k].label}} ↗</a>{% endfor %}
 </article>{% endblock %}

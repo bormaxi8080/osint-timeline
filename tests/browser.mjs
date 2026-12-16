@@ -180,6 +180,8 @@ try {
       await p.click("#results h3 a");
       await p.waitForSelector("article h2");
       assert((await p.locator("article").innerText()).includes("#47"));
+      const original = p.getByRole("link", { name: /Original link/ }).first();
+      await expectNewTab(original, "https://github.com/google/magika");
       const markdown = p.getByRole("link", { name: /Markdown · L/ }).first();
       const destination = await markdown.getAttribute("href");
       assert.match(destination, /\.md#L\d+$/);
