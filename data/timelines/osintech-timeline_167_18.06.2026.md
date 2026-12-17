@@ -13,7 +13,7 @@ Only things you can **open, verify, and actually use**.
 
 ----
 
-## 🧭 Featured Project
+## 🧭 Community spotlight
 
 ### **Sayari**
 
@@ -21,7 +21,7 @@ Analyze global corporate & trade data to uncover hidden supply chain, financial,
 
 🔗 https://sayari.com
 
-📌 Your project could be included in this timeline as a key project. For collaboration inquiries, please contact me: @OSINTech
+For sponsorship inquiries, contact @OSINTech. I choose editorial recommendations independently.
 
 ----
 
@@ -223,25 +223,16 @@ Free to read. Manually curated. Minimal noise.
 
 ---
 
-## 📌 Donates
+## 📌 Support the Timeline
 
 [![Buy Me a Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/osintech)
 
 ---
 
-## 📌 Legal and ethical note
+## 📌 Editorial policy and corrections
 
-All tools and techniques documented in the dataset are presented for informational,  
-educational and information security purposes only.
+I select these resources by hand. When I test a tool, I describe what I tried. A listing carries no security guarantee. Use these materials responsibly and respect privacy.
 
-The dataset does not promote or endorse illegal activities.  
-Users are responsible for complying with applicable laws and ethical standards.
+[Editorial policy](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
 
----
-
-## 📌 About future updates
-
-The dataset is updated on a regular basis.  
-Future posts will document changes, notable additions and emerging trends observed within the dataset.
-
-This post serves as an introduction and reference point for those updates.
+Please include the issue number and the item in question. Keep sensitive details out of public comments.

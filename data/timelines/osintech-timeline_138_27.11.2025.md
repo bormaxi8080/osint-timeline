@@ -4,6 +4,8 @@ The End. 451
 
 ----
 
+**Unpaid collaboration · Tesari.** I worked on Tesari and agreed to feature it without payment for placement.
+
 ```Tesari``` is an OSINT Copilot built to help the community and become the first step in any investigation into organized crime, trafficking, corruption, and other global risks
 
 https://www.tesari.ai

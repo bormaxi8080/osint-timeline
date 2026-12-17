@@ -4,6 +4,8 @@ Christmas
 
 ----
 
+**Unpaid collaboration · Tesari.** I worked on Tesari and agreed to feature it without payment for placement.
+
 🎄 Happy New Year with the Tesari team! 🎄  
 
 We wish our global community of investigators, journalists, and partners a peaceful Christmas filled with reflection, strength, and hope. Your dedication to truth, accountability, and public safety makes a real difference in the world.  

@@ -133,7 +133,10 @@ def entries(raw):
         if title:
             section = text
             if title.name in ("h1", "h2"):
-                featured = "Featured Project" in section
+                featured = section.removeprefix("🧭 ").casefold() in {
+                    "featured project", "sponsored project", "unpaid collaboration",
+                    "community spotlight", "my project",
+                }
         if FOOTER.match(md):
             footer = True
         links = []
@@ -177,7 +180,9 @@ def entries(raw):
             links=links,
             topics=topics(text),
             type=classify(main, text),
-            editorial=footer or featured,
+            editorial=footer or featured or text.startswith(
+                ("Unpaid collaboration · Tesari.", "From this issue’s sponsor ·")
+            ),
         )
 
 

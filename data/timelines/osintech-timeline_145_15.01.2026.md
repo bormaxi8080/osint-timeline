@@ -4,6 +4,8 @@ pip install hapiness
 
 ----
 
+**Disclosure.** I worked on Tesari, whose advisor wrote this assessment.
+
 An unusually clear assessment of Iran from a former [Central Intelligence Agency](https://www.linkedin.com/company/central-intelligence-agency/) Senior Executive and [Tesari AI](https://www.tesari.ai) advisor: https://substack.com/inbox/post/184486249?r=2dsxev&triedRedirect=true
 
 ----

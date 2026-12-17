@@ -10,6 +10,10 @@
 4. [Repository Integrity](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml) checks tracked files. [Timeline Library](https://github.com/bormaxi8080/osint-timeline/actions/workflows/pages.yml) rebuilds the archive, search and feeds from scratch, runs the validator, release gate and browser tests, then publishes only `_site/`. Draft-only pushes run integrity checks and skip Pages. Pull requests run tests without publishing. Editorial reports stay local.
 5. Verify the issue at `/osint-timeline/issues/NN/` using an unpadded number. Search for a distinctive term. The [calendar](https://bormaxi8080.github.io/osint-timeline/archive/?view=calendar) uses the date in the filename.
 
+## Editorial checks
+
+Follow the [OSINTech editorial policy](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy). Check the week against the date in the issue title on GitHub, Substack and LinkedIn. Label each placement in every copy. Use **Sponsored project** for paid space, **Unpaid collaboration** for agreed coverage without a placement fee, **Community spotlight** for independent selections and **My project** for your own work. Name the sponsor, attribute product claims and identify relevant relationships. Omit unused sections. Keep material corrections dated and visible in each copy.
+
 ## Ownership and paths
 
 - `data/timelines/` holds original editions and their images. `data/resources/` holds manually curated Markdown tables. `data/img/` and `data/logo.png` illustrate the repository. `data/composed/` retains historical collages. `data/brand/` contains selected public OSINTech identity exports.

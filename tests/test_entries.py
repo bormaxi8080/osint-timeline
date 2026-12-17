@@ -41,3 +41,16 @@ def test_history_and_sections():
     assert not any(
         r["url"] == "https://osintech.substack.com" for r in resources.values()
     )
+
+
+@pytest.mark.parametrize("label", [
+    "Featured Project", "Sponsored project", "Unpaid collaboration",
+    "Community spotlight", "My project",
+])
+def test_placement_is_separate_from_resource_index(label):
+    items = list(entries(
+        f"## 🧭 {label}\n\n### Project\n\nhttps://example.org/sponsor\n\n"
+        "## Research\n\nhttps://example.org/article"
+    ))
+    assert all(item["editorial"] for item in items[:3])
+    assert not any(item["editorial"] for item in items[3:])

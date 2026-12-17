@@ -1,6 +1,6 @@
 # OSINTech's Timeline
 
-[Interactive library](https://bormaxi8080.github.io/osint-timeline/) · [Calendar](https://bormaxi8080.github.io/osint-timeline/archive/?view=calendar) · [Changelog](CHANGELOG.md) · [Roadmap](TODO.md) · [Publishing guide](LIBRARY.md) · [Search](https://bormaxi8080.github.io/osint-timeline/search/) · [Feeds & personal exports](https://bormaxi8080.github.io/osint-timeline/about/#downloads)
+[Editorial policy](https://github.com/bormaxi8080/bormaxi8080/blob/main/EDITORIAL_POLICY.md) · [Interactive library](https://bormaxi8080.github.io/osint-timeline/) · [Calendar](https://bormaxi8080.github.io/osint-timeline/archive/?view=calendar) · [Changelog](CHANGELOG.md) · [Roadmap](TODO.md) · [Publishing guide](LIBRARY.md) · [Search](https://bormaxi8080.github.io/osint-timeline/search/) · [Feeds & personal exports](https://bormaxi8080.github.io/osint-timeline/about/#downloads)
 
 [![Repository Integrity](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml/badge.svg)](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml)
 
@@ -10,6 +10,10 @@ Every week, I manually curate tools, research, and services that are genuinely u
 
 No hype. No SEO noise. No “AI startups that change everything”.  
 Only things you can **open, verify, and actually use**.
+
+**Sponsored project** marks a paid placement. **Unpaid collaboration** means I agreed to feature a project without payment for placement. **Community spotlight** is an independent editorial choice. **My project** identifies tools I helped build.
+
+[How I check my work and correct mistakes](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy)
 
 [Link audit for 10 December 2026](reports/LINK_AUDIT_2026-12-10.md) · [Unconfirmed URLs](reports/LINK_AUDIT_2026-12-10.md#unconfirmed-external-urls) · [Confirmed broken links](reports/LINK_AUDIT_2026-12-10.md#confirmed-broken-links)
 
@@ -45,7 +49,7 @@ Free to read. Manually curated. Minimal noise.
 
 ----
 
-## 📌 Donates
+## 📌 Support the Timeline
 
 [![Buy Me a Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/osintech)
 
@@ -487,19 +491,10 @@ Free to read. Manually curated. Minimal noise.
 
 ----
 
-### 📌 Legal and ethical note
+## 📌 Editorial policy and corrections
 
-All tools and techniques documented in the dataset are presented for informational,  
-educational and information security purposes only.
+I select these resources by hand. When I test a tool, I describe what I tried. A listing carries no security guarantee. Use these materials responsibly and respect privacy.
 
-The dataset does not promote or endorse illegal activities.  
-Users are responsible for complying with applicable laws and ethical standards.
+[Editorial policy](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
 
-----
-
-### 📌 About future updates
-
-The dataset is updated on a regular basis.  
-Future posts will document changes, notable additions and emerging trends observed within the dataset.
-
-This post serves as an introduction and reference point for those updates.
+Please include the issue number and the item in question. Keep sensitive details out of public comments.

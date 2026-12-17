@@ -4,6 +4,8 @@ Sarah Connor watches you thank the AI ​​for the conversation
 
 ----
 
+**Unpaid collaboration · Tesari.** I worked on Tesari and agreed to feature it without payment for placement.
+
 ```Tesari.AI``` Open call for applications to join the first 100 early adopters, access thousands of mapped global sources, including extensive research in regions like China and Russia.
 
 Tesari is an OSINT Copilot built to help the community and become the first step in any investigation into organized crime, trafficking, corruption, and other global risks.
