@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.6.2 · 2026-12-17
+
+- Direct correction requests to LinkedIn from the archive, issue template and project README.
+
 ## 1.6.1 · 2026-12-17
 
 - Check license notices, media and dependency files in CI. See the [rights review procedure](.github/RIGHTS_REVIEW.md).
