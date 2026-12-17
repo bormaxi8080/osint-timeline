@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.6.1 · 2026-12-17
+
+- Check license notices, media and dependency files in CI. See the [rights review procedure](.github/RIGHTS_REVIEW.md).
+
 ## 1.6.0 · 2026-12-17
 
 - Retire complete catalog and entry JSON, mentions CSV, Markdown and browser bookmark dumps from Pages. Preserve feeds, BibTeX and personal Saved backups.
