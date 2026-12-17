@@ -91,6 +91,10 @@ World Legal Information Institute. 1834 databases, 123 jurisdictions, 14 Legal I
 
 https://www.worldlii.org/
 
+SATELLITE IMAGERY COMPARISON TOOL. A free online tool for comparing satellite images from different dates and more than 20 different sources on a single page:
+
+https://earthmap.org/compare.html
+
 ----
 ## OSINT Tools, Services and Investigations
 
