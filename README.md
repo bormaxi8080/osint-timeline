@@ -498,3 +498,7 @@ I select these resources by hand. When I test a tool, I describe what I tried. A
 [Editorial policy](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
 
 Please include the issue number and the item in question. Keep sensitive details out of public comments.
+
+## Licensing and attribution
+
+Original software is available under [MIT](LICENSE). Original editorial work is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [rights and attribution](RIGHTS.md) for scope, exceptions and a credit example.
