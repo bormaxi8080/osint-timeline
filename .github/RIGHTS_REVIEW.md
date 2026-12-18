@@ -2,6 +2,8 @@
 
 Run `python3 -I .github/check_rights.py` at the repository root after staging file additions and deletions. CI repeats the check for pull requests and pushes to main. It reads tracked working files without sending them to an external service.
 
+The inventory skips images under `data/composed/` and its subdirectories. These historical collages remain public in Git but are excluded from the Pages artifact. Repository link and image integrity checks still apply. Review any image reused for publication at its new path.
+
 The initial SHA-256 inventory records existing files. It cannot prove ownership or permission. Review the following before accepting a change.
 
 1. Preserve the author, license text and all required notices. For a new third-party item, record the author, source URL or revision, license or scope of permission, and modifications in the relevant credits or rights document. Keep private correspondence out of Git.

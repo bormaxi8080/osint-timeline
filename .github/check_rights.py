@@ -10,9 +10,11 @@ REQUIRED = [
     "RIGHTS.md"
 ]
 INDEX = Path(".github/rights.json")
-MEDIA = set("""
-.ttf .otf .ttc .woff .woff2 .eot .png .jpeg .jpg .gif .svg .svgz .ico .webp
-.bmp .tif .tiff .avif .heic .mp3 .mp4 .wav .ogg .webm .mov .m4a .flac
+IMAGES = set("""
+.png .jpeg .jpg .gif .svg .svgz .ico .webp .bmp .tif .tiff .avif .heic
+""".split())
+MEDIA = IMAGES | set("""
+.ttf .otf .ttc .woff .woff2 .eot .mp3 .mp4 .wav .ogg .webm .mov .m4a .flac
 .zip .rar .7z .tar .gz .tgz .bz2 .xz .pdf .pptx .xlsx .docx .fig .psd
 """.split())
 PACKAGES = {"package.json", "package-lock.json", "pyproject.toml", "uv.lock",
@@ -29,8 +31,12 @@ def inventory():
             continue
         base = path.name.lower()
         stem = base.split(".")[0]
-        if not (path.suffix.lower() in MEDIA or base in PACKAGES
-                or (stem in NOTICES and path.suffix.lower() in {"", ".md", ".txt", ".rst"}) or stem.endswith(("-license", "-ofl"))
+        suffix = path.suffix.lower()
+        # Historical collages are outside the Pages artifact.
+        if suffix in IMAGES and path.is_relative_to("data/composed"):
+            continue
+        if not (suffix in MEDIA or base in PACKAGES
+                or (stem in NOTICES and suffix in {"", ".md", ".txt", ".rst"}) or stem.endswith(("-license", "-ofl"))
                 or base.startswith("requirements") and base.endswith((".txt", ".in"))):
             continue
         if path.is_symlink() or not path.is_file():
