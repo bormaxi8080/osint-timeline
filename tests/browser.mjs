@@ -56,11 +56,13 @@ try {
       async function checkTabs() {
         const wrong = await p.evaluate(() => {
           const root = document.body.dataset.root;
+          const canonical = document.querySelector('link[rel="canonical"]');
+          const siteOrigin = new URL(canonical.href).origin;
           return [...document.links]
             .filter((a) => {
               if (!["http:", "https:"].includes(a.protocol)) return false;
               const internal =
-                a.origin === location.origin &&
+                (a.origin === location.origin || a.origin === siteOrigin) &&
                 (a.pathname === root.slice(0, -1) ||
                   a.pathname.startsWith(root));
               return internal
