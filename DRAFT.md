@@ -44,7 +44,7 @@ The World's End
 
 https://gijn.org/stories/top-investigative-tools-2026/
 
-**Browsers & Antidetect.** An English field interactive guide to browser fingerprinting, antidetect claims, automation and reliable web extraction. Includes research notes, product comparisons and reproducible examples:
+**Browser Catalog. Browsers & Antidetect.** An English field interactive guide to browser fingerprinting, antidetect claims, automation and reliable web extraction. Includes research notes, product comparisons and reproducible examples:
 
 https://bormaxi8080.github.io/browsers-antidetect/#catalog
 
@@ -71,6 +71,10 @@ GitHub: https://github.com/bormaxi8080/awesome-ats
 **Cybersecurity Tech Map**. Explore more than 3,000 cybersecurity companies on an interactive map and see who invests in them and who acquires them.
 
 https://securitytechmap.com/
+
+Live camerasworldwide. 234,097 public cameras, flights, ships and war frontlines, in real time, on one map. Free:
+
+https://argosatlas.com/
 
 **Well-Kept Secrets**. An interactive cybersecurity course with 80 lessons on topics including cryptography, digital identity, critical infrastructure, and AI security.
 
@@ -110,6 +114,10 @@ Browser Harness. Self-healing browser harness that enables LLMs to complete any 
 
 https://github.com/browser-use/browser-harness-js
 
+Telegram User ID. This free online service converts a Telegram username (without the @ symbol) into its permanent numeric User ID, providing essential identifiers for bot development, analytics, and OSINT investigations:
+
+https://tg-user.id/
+
 **Mobile Agent Testers**. Claude Code agents test mobile apps on GitHub Actions and flag broken workflows, missing translations, layout problems, and accessibility issues. In a LocalSend test, 20 agents ran in parallel on 10 Android emulators and 10 iOS simulators.
 
 https://github.com/pierridotite/mobile-agent-testers
@@ -118,6 +126,14 @@ https://github.com/pierridotite/mobile-agent-testers
 
 https://github.com/Fariborz-devs/FluxMRC
 
+Stalker Search. A free, open source, zero telemetry, local personal privacy and OSINT scanner built in Rust with a companion extension for Firefox based browsers. Supports Linux (tested on **Arch Linux** and **Kali Linux**), Windows, and macOS:
+
+https://github.com/Venky7514/Stalker-Search
+
+EmailFlare. The source-available, edge-native email API and shared team inbox for Cloudflare. A modern transactional email engine and collaborative customer inbox - deployed to your Cloudflare account in one click:
+
+https://github.com/0xdps/emailflare
+
 **Vorssaint**. An open-source macOS menu bar app with per-app volume controls, system monitoring, app switching, window snapping, Dock previews, clipboard history, text snippets, a file shelf, and an uninstaller.
 
 https://github.com/vorssaint/vorssaint-utils
@@ -125,6 +141,10 @@ https://github.com/vorssaint/vorssaint-utils
 DeepHunter v2.7 is a release centered on AI-assisted threat hunting. The MCP server and the REST API have been significantly extended: an AI assistant can now modify analytics (not only create them), read their match statistics, completion status and remote rule sync status, and assess the coverage of a candidate analytic against existing analytics before it is created:
 
 https://github.com/sebastiendamaye/deephunter
+
+AI Agent Attack Signatures. Traffic signatures and detection methodology for AI-powered penetration-testing agents. Audited 65 frameworks; only 10 leave an attributable fingerprint on the target side:
+
+https://github.com/Raven-Gt/ai-agent-attack-signatures
 
 BookOrbit is an open-source, self-hosted ecosystem for everything you read and listen to: ebooks, PDFs, audiobooks, and comics in one library, on iPhone, iPad, Apple Watch, Android, the web, Kobo, and KOReader. Start a chapter on one device and finish it on another; progress, highlights, and status follow you:
 
@@ -145,6 +165,10 @@ https://github.com/Keutonim/Synapse
 **Graphify**. The `/graphify` skill builds a queryable knowledge graph from source code and project files in Claude Code, Cursor, Codex, and Gemini CLI. It parses code locally with Tree-sitter, without an LLM. Optional semantic analysis of documents, PDFs, and images uses a model and may send content to an external API, depending on the backend.
 
 https://github.com/Graphify-Labs/graphify
+
+OpenBot. AI Coworkers. Ready for the Enterprise:
+
+https://open.bot/
 
 **Carry** backs up ChatGPT conversations as Markdown files and saves attachments alongside them. While Chrome is open, Carry checks for updates roughly every two hours and updates existing notes when chats change.
 
