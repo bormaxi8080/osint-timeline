@@ -76,6 +76,14 @@ Live camerasworldwide. 234,097 public cameras, flights, ships and war frontline
 
 https://argosatlas.com/
 
+Artefacts.sh. Searchable DFIR catalogue with investigation playbooks, event references, cloud activity, tools, and an attack reconstruction board. 4621 records. Explore evidence by OS, application or infrastructure:
+
+https://artefacts.sh/
+
+smet.cz. Newly registered domains feed, updated several times a day. A free list of domain names we see across 1,477 effective TLDs:
+
+https://smet.cz/nrd/
+
 **Well-Kept Secrets**. An interactive cybersecurity course with 80 lessons on topics including cryptography, digital identity, critical infrastructure, and AI security.
 
 https://well-kept-secrets.vercel.app/
