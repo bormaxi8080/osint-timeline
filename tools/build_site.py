@@ -184,6 +184,7 @@ def build():
     page("saved/", "saved", "Saved")
     page("updates/", "updates", "What’s new", **activity)
     page("about/", "about", "About")
+    page("ru/", "ru", "Библиотека OSINT")
     for idx, i in enumerate(issues):
         page(
             f"issues/{i['id']}/",

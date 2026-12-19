@@ -132,6 +132,7 @@ def check_publication(out):
         "collections",
         "health",
         "about",
+        "ru",
         "saved",
         "updates",
     ]

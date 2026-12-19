@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" lang="ru">
+<div>
+<small class="eyebrow">OSINT / Еженедельно с 2023 года</small>
+<h1>OSINTech<br><em>Timeline</em></h1>
+<p class="lead">Инструменты, сервисы и расследования по открытым источникам. Автор подборок — Максим Маршак.</p>
+<form class="bar search" action="{{root}}search/">
+<input type="search" name="q" aria-label="Поиск по библиотеке" placeholder="Инструмент, выпуск или домен"><button>Найти</button></form>
+<div class="bar stats"><a href="{{root}}archive/">Выпуски · {{issues|length}}</a><a href="{{root}}resources/">Ресурсы · {{resources|length}}</a></div>
+<p>Поиск ведёт к оригинальным материалам. Попробуйте английское название инструмента, проекта или домен сайта.</p>
+</div>
+<div><h2>Навигация</h2>
+{% for url,name in [('', 'Последний выпуск'),('archive/?view=calendar','Календарь'),('collections/','Тематические подборки'),('analytics/','Аналитика'),('saved/','Сохранённое'),('about/#downloads','Ленты и экспорт')] %}
+<p><a href="{{root}}{{url}}">{{name}} ↗</a></p>
+{% endfor %}</div></section>
+<section lang="ru"><h2>Последние выпуски</h2>
+{% for item in issues[:8] %}<p><a href="{{root}}issues/{{item.id}}/">{{item.date}} · {{item.id}}</a></p>{% endfor %}
+</section>
+{% endblock %}

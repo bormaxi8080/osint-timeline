@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.8.0 · 2026-12-19
+
+- Add a Russian library entry point with live issue totals, calendar and search.
+
 ## 1.7.0 · 2026-12-19
 
 - Apply synchronized light and dark library themes with responsive source links.
