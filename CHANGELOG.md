@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.7.0 · 2026-12-19
+
+- Apply synchronized light and dark library themes with responsive source links.
+
 ## 1.6.2 · 2026-12-17
 
 - Direct correction requests to LinkedIn from the archive, issue template and project README.

@@ -775,3 +775,26 @@ nav a[data-active] {
     flex-shrink: 0;
   }
 }
+
+/* Keep source titles and date labels readable in narrow cards. */
+:where(main) :is(h2,h3,dd,a){overflow-wrap:anywhere}
+:where(main) time{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:where(main) input[type=search]{min-height:var(--os-touch)}
+/* OSINTech begin */
+:root {
+  --os-graphite: #101719;
+  --os-paper: #F0F5F3;
+  --os-lime: #C1F583;
+  --os-forest: #236543;
+  --os-ink: #142C2A;
+  --os-surface: #172124;
+  --os-caption: #B6C8C8;
+  --os-archive: #82CDFF;
+  --os-workspace: #FFBF82;
+  --os-radius: 8px;
+  --os-touch: 44px;
+}
+:root:not(.light){--bg:var(--os-graphite);--panel:var(--os-surface);--text:var(--os-paper);--ink:var(--os-lime)}:root.light{--ink:var(--os-forest);--bg:var(--os-paper);--text:var(--os-ink)}
+:where(a,button,input,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* OSINTech end */
