@@ -52,6 +52,10 @@ https://bormaxi8080.github.io/dow-ufo-archive/
 
 GitHub: https://github.com/bormaxi8080/dow-ufo-archive
 
+OSINT Insights: Free guides by OSINT Combine. Communicating What Matters: Translating Intelligence Insight into Decision Advantage. Decision Advantage with OSINT. Making Smart Selections in Training and Tooling. Managing AI Integration in OSINT. Secure & Resilient: Setting OSINT Teams Up for Success Governance, Compliance & Policy Considerations. Building an Enduring OSINT Capability. A Framework for Evaluation of AI Outputs. Citing AI used in OSINT Workflows. Strengthening Critical Infrastructure Risk Management Across Europe with Open-Source Information. Strengthening Critical Infrastructure Risk Management Across Australia with Open-Source Information:
+
+https://www.osintcombine.com/resources?_post_type=guide
+
 **Awesome ATS**. A global directory of applicant tracking systems, employer career pages, job boards, and job search engines.
 
 https://bormaxi8080.github.io/awesome-ats/
@@ -82,13 +86,17 @@ https://github.com/bookorbit/bookorbit
 
 ## 🤖 Universal Search & AI
 
+Cube Core is open-source semantic layer for AI, BI and embedded analytics:
 
+https://github.com/cube-js/cube
 
 ----
 
 ## 👨‍💻 Software Development & APIs
 
+Web Agent Testers. AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test:
 
+https://github.com/pierridotite/web-agent-testers
 
 ----
 
