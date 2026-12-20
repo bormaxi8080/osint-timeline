@@ -62,6 +62,14 @@ https://bormaxi8080.github.io/awesome-ats/
 
 GitHub: https://github.com/bormaxi8080/awesome-ats
 
+The OSINT Standards Gap: Why Open-Source Intelligence Must Professionalise Further. Electronic evidence is now routine in most investigations, and OSINT increasingly guides where investigators look before a formal evidence request is ever made. But the real problem is not speed - it is trust. Drawing on the Europol/Eurojust SIRIUS report, the EU e-Evidence package and NATO's doctrinal evolution, The Coalition of Cyber Investigators argues that OSINT must professionalise further, and sets out eight areas a globally recognised OSINT standard should cover:
+
+https://coalitioncyber.com/the-osint-standards-gap-professionalising-osint
+
+From Guidance to Proof: What an Evidence-Grade, Globally Credible OSINT Standard Must Deliver. Building on their work discussing The OSINT Standards Gap, The Coalition of Cyber Investigators explore what a globally agreed OSINT standard must deliver: evidential integrity, graded intelligence, AI and translation accountability, role-based competence and transparent governance. OSINT has already proved it can find information. The task now is to prove its most consequential findings deserve to be relied upon:
+
+https://coalitioncyber.com/from-guidance-to-proof-osint-standards
+
 ----
 ## 🌍 Imagery and Company Data
 
