@@ -73,7 +73,21 @@ https://coalitioncyber.com/from-guidance-to-proof-osint-standards
 ----
 ## 🌍 Imagery and Company Data
 
+OpenCheck. Customer due diligence checks powered by the Legal Entity Identifier, open corporate data and open standards including the Beneficial Ownership Data Standard:
 
+https://github.com/StephenAbbott/opencheck
+
+GODIN. Global Open Data Integration Network:
+
+https://godin.gleif.org/
+
+Spotting red flags in beneficial ownership datasets:
+
+https://www.openownership.org/en/blog/spotting-red-flags-in-beneficial-ownership-datasets/
+
+Beneficial Ownership Data Standard (v0.4):
+
+https://standard.openownership.org/en/0.4.0/
 
 ----
 ## 🛠 OSINT Tools, Services and Investigations
@@ -85,6 +99,12 @@ https://github.com/sebastiendamaye/deephunter
 AI Agent Attack Signatures. Traffic signatures and detection methodology for AI-powered penetration-testing agents. Audited 65 frameworks; only 10 leave an attributable fingerprint on the target side:
 
 https://github.com/Raven-Gt/ai-agent-attack-signatures
+
+Mole. Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps:
+
+https://mole.fit/
+
+GitHub: https://github.com/tw93/Mole
 
 BookOrbit is an open-source, self-hosted ecosystem for everything you read and listen to: ebooks, PDFs, audiobooks, and comics in one library, on iPhone, iPad, Apple Watch, Android, the web, Kobo, and KOReader. Start a chapter on one device and finish it on another; progress, highlights, and status follow you:
 
