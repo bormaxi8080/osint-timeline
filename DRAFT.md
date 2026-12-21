@@ -114,9 +114,41 @@ https://github.com/bookorbit/bookorbit
 
 ## 🤖 Universal Search & AI
 
+NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines:
+
+https://github.com/NVIDIA/NOCA
+
+Open Second Brain is a program that runs on your machine and connects to the AI coding agents you use: Claude Code, Codex, Grok and [others](https://github.com/itechmeat/open-second-brain/blob/main/install.md#supported-clients). It keeps the corrections, decisions and notes your agents save, turns corrections that repeat into rules, and lets later sessions, in the same agent or a different one, use those rules:
+
+https://github.com/itechmeat/open-second-brain
+
+Agent Second Brain. An always-on second brain you talk to. Voice note in Telegram → typed, linked knowledge in your Obsidian vault. Runs 24/7 on a $5 VPS and the Claude subscription you already pay for - zero per-token API bills:
+
+https://github.com/smixs/agent-second-brain
+
+AI Memory. Solution for long term memory for agent coding CLIs and to facilitate handoff between different agent vendors:
+
+https://github.com/akitaonrails/ai-memory
+
+Kepano Obsidian vault template. A bottom-up approach to note-taking and organizing things I am interested in. It is in no way dogmatic, just one example of how you can use Obsidian. Take the parts you like and tailor them to your needs:
+
+https://github.com/kepano/kepano-obsidian
+
+Obsidian Skills. Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas:
+
+https://github.com/obsidianmd/obsidian-skills
+
+**GBrain gives your AI agents shared, cited memory over plain Markdown.** Save a decision in Claude Code and retrieve it in Codex, Cursor, or ChatGPT over MCP or the CLI:
+
+https://github.com/garrytan/gbrain
+
 Cube Core is open-source semantic layer for AI, BI and embedded analytics:
 
 https://github.com/cube-js/cube
+
+OpenHack is a local AI security scanner. It reviews source code, and it pentests running web apps you are authorized to test. Pick a project or a target, connect your AI provider, and review findings in a browser dashboard or your terminal:
+
+https://github.com/openhackai/openhack
 
 ----
 
