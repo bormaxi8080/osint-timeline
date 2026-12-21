@@ -477,13 +477,9 @@ blockquote {
 .focus article {
   font-size: 20px;
 }
-.support img {
-  width: 100%;
-  max-width: 600px;
-  height: auto;
-  display: block;
-  margin: 35px auto;
-}
+a.os-coffee { display:inline-flex; align-items:center; justify-content:center; min-height:44px; max-width:100%; border-radius:8px }
+a.os-coffee img { display:block; width:170px; max-width:100%; height:auto; border-radius:8px }
+a.os-coffee:focus-visible { outline:3px solid currentColor; outline-offset:3px }
 footer .bar {
   padding-block: 25px;
   border-top: 1px solid var(--line);
@@ -780,6 +776,8 @@ nav a[data-active] {
 :where(main) :is(h2,h3,dd,a){overflow-wrap:anywhere}
 :where(main) time{font-family:var(--mono);font-variant-numeric:tabular-nums}
 :where(main) input[type=search]{min-height:var(--os-touch)}
+header nav { flex-basis:100%; order:1 }
+@media(max-width:560px){header .os-coffee{order:1} header nav{order:2}}
 /* OSINTech begin */
 :root {
   --os-graphite: #101719;

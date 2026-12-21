@@ -2,7 +2,7 @@ name: Timeline Library
 on:
   push:
     branches: [main]
-    paths: ['data/timelines/**', 'data/resources/**', 'data/brand/**', 'README.md', 'VERSION', 'library/**', 'web/**', 'scripts/**', 'tools/**', 'tests/**', 'package*.json', '.validator.toml', '.github/workflows/pages.yml']
+    paths: ['data/timelines/**', 'data/resources/**', 'data/brand/**', 'README*.md', '.github/check_coffee.py', 'VERSION', 'library/**', 'web/**', 'scripts/**', 'tools/**', 'tests/**', 'package*.json', '.validator.toml', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -45,6 +45,7 @@ jobs:
         if: inputs.monitor
         run: python -m tools.monitor
       - run: npm run build
+      - run: python3 -I .github/check_coffee.py --site _site/index.html --site _site/ru/index.html
       - run: python -m tools.verify
       - run: npx playwright install --with-deps chromium webkit
       - run: npm test
