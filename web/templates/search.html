@@ -1,16 +1,16 @@
 {% extends "base.html" %}{% block content %}
-<small class="eyebrow">{% if catalog %}{{resources|length}} indexed resources{% else %}{{issues|length}} weekly issues{% endif %}</small>
+<small class="eyebrow">{% if catalog %}{{tr("Resources")}} · {{resources|length}}{% else %}{{tr("Issues")}} · {{issues|length}}{% endif %}</small>
 <h1>{{title}}</h1>
 <form class="filters" id="query" data-version="{{index_version}}" data-index="{{'resources' if catalog else 'search'}}">
 <input type="hidden" name="first"><small id="first-date"></small>
-<div class="bar"><input type="search" name="q" aria-label="Search" placeholder='Try Magika, "Google Maps" or #105'><button class="primary">Search</button><a href="{{root}}{{path}}">Reset</a></div>
+<div class="bar"><input type="search" name="q" aria-label="{{tr('Search')}}" placeholder='{% if ru %}Например, Magika, "Google Maps" или #105{% else %}Try Magika, "Google Maps" or #105{% endif %}'><button class="primary">{{tr('Search')}}</button><a href="{{root}}{{path}}">{{tr('Reset')}}</a></div>
 <div class="bar">
 {% for name,label,options in [('type','Type',types),('topic','Topic',topics),('status','Status',statuses)] %}
-<label>{{label}}<select name="{{name}}"><option value="">All</option>{% for k in options %}<option value="{{k}}">{{topics[k].label if name=='topic' else k|title}}</option>{% endfor %}</select></label>{% endfor %}
-<label>From<input name="after" type="date"></label><label>To<input name="before" type="date"></label>
+<label>{{tr(label)}}<select name="{{name}}"><option value="">{{tr('All')}}</option>{% for k in options %}<option value="{{k}}">{{tr(topics[k].label) if name=='topic' else (tr(k) if ru else k|title)}}</option>{% endfor %}</select></label>{% endfor %}
+<label>{{tr('From')}}<input name="after" type="date"></label><label>{{tr('To')}}<input name="before" type="date"></label>
 </div></form>
-<details><summary>Search syntax & classification</summary><p>Combine words, quoted phrases and filters. Unquoted words of 3–9 letters also match the start of longer words. Try <code>year:2025 domain:github.com</code> or <code>topic:automation type:tool</code>. Date bounds are inclusive. Type and topic are inferred. The resource index also uses curated tags. Counts refer to this archive only.</p></details>
-<button class="save" id="save-query" data-label="{{title}}">Save search</button><div id="fulltext"></div>
-<p role="status" id="results-count">Loading index…</p><div id="results"></div>
-<button id="more" hidden>Show more</button>
-<script type="module" src="{{root}}assets/search.js?v={{version}}"></script>{% endblock %}
+<details><summary>{{tr('Search syntax & classification')}}</summary><p>{{tr('Combine words, quoted phrases and filters. Unquoted words of 3–9 letters also match the start of longer words. Try')}} <code>year:2025 domain:github.com</code> {{tr('or')}} <code>topic:automation type:tool</code>{{tr('. Date bounds are inclusive. Type and topic are inferred. The resource index also uses curated tags. Counts refer to this archive only.')}}</p></details>
+<button class="save" id="save-query" data-label="{{title}}">{{tr('Save search')}}</button><div id="fulltext"></div>
+<p role="status" id="results-count">{{tr('Loading index…')}}</p><div id="results"></div>
+<button id="more" hidden>{{tr('Show more')}}</button>
+<script type="module" src="{{site}}assets/search.js?v={{version}}"></script>{% endblock %}

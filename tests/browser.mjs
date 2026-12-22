@@ -345,6 +345,53 @@ try {
         ["atom.xml", "feed.json", "issues.bib", "rss.xml"],
       );
       await go("updates/");
+      const ruBase = base + "ru/";
+      await p.click("footer a[hreflang=ru]");
+      await p.waitForURL(ruBase + "updates/");
+      await p.goto(base);
+      await p.waitForURL(ruBase);
+      await p.click("nav a[href$='archive/']");
+      await p.click('[data-view="calendar"]');
+      await p.selectOption("#year", "2024");
+      await p.selectOption("#month", "02");
+      await p.reload();
+      assert.equal(await p.locator("#year").inputValue(), "2024");
+      assert.equal(await p.locator("footer [hreflang=en]").getAttribute("href"),
+        "/osint-timeline/archive/?view=calendar&year=2024&month=02");
+      await p.click('#months a[aria-label^="2024-02-29"]');
+      await p.waitForURL(ruBase + "issues/47/");
+      assert.equal(await p.locator("#focus").innerText(), "Режим чтения");
+      await go("ru/search/?q=Magika");
+      await p.waitForSelector("#fulltext summary");
+      await p.waitForSelector("#results .box p:not(:empty)");
+      assert.match(await p.locator("#results-count").innerText(), /Совпадений/);
+      assert((await p.locator("#fulltext a").first().getAttribute("href")).startsWith("/osint-timeline/ru/"));
+      await p.click("footer a[hreflang=en]");
+      await p.waitForURL(base + "search/?q=Magika");
+      await p.waitForSelector("#fulltext summary");
+      await go("ru/resources/?q=github.com/google/magika");
+      await p.click("#results h3 a");
+      assert(p.url().startsWith(ruBase + "resources/"));
+      await p.click("section.box a[href*='/issues/']");
+      await p.waitForURL(/\/ru\/issues\/\d+\/#e-/);
+      const issueURL = p.url();
+      await p.click("footer a[hreflang=en]");
+      await p.waitForURL(issueURL.replace(ruBase, base));
+      await go("ru/saved/");
+      assert.equal(await p.locator("#saved a").count(), 3);
+      assert(await p.locator("#saved a").evaluateAll((links) =>
+        links.every((a) => a.pathname.startsWith("/osint-timeline/ru/"))));
+      await go("ru/collections/telegram/");
+      assert.match(await p.locator(".collection h1").innerText(), /инструменты/);
+      await p.fill("#table-filter", "TGStat");
+      await p.click("footer a[hreflang=en]");
+      await p.waitForURL(base + "collections/telegram/?filter=TGStat");
+      assert.equal(await p.inputValue("#table-filter"), "TGStat");
+      for (const path of ["collections/", "collections/telegram/", "analytics/",
+                          "health/", "about/#downloads", "updates/"]) {
+        await go("ru/" + path);
+        assert.equal(await p.locator("html").getAttribute("lang"), "ru");
+      }
       for (const path of requests) {
         assert.doesNotMatch(
           path,

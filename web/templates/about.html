@@ -1,14 +1,14 @@
-{% extends "base.html" %}{% block content %}<article><small class="eyebrow">About the archive</small><h1>OSINTech’s Timeline</h1>
-<p>Every week since April 2023, I’ve collected tools, services and investigations for open-source research. Each edition reflects what was known at publication. Links and descriptions can change over time.</p>
-<h2>Editorial policy and corrections</h2>
-<p>I select links by hand. A listing alone does not mean I tested the tool. I describe what I tried when reporting a test.</p>
-<p><strong>Sponsored project</strong> identifies paid placements. <strong>Unpaid collaboration</strong> means an agreed feature without payment for placement. <strong>Community spotlight</strong> is my independent choice. <strong>My project</strong> marks my own work.</p>
-<p><a href="https://bormaxi8080.github.io/bormaxi8080/#editorial-policy">Read the editorial policy ↗</a> · <a href="https://github.com/bormaxi8080/bormaxi8080/blob/main/EDITORIAL_POLICY.md">GitHub version ↗</a></p>
-<p>For corrections, <a href="https://www.linkedin.com/in/osintech/">message me on LinkedIn</a> with the issue number, the item and a source if available. Please keep sensitive evidence out of public comments.</p>
-<p>Use these materials for education and responsible research. Respect privacy, consent and applicable law.</p>
-<p><a href="{{github}}">Browse the original Markdown ↗</a> · <a href="https://www.linkedin.com/in/osintech/">LinkedIn ↗</a> · <a href="https://osintech.substack.com/subscribe">Subscribe ↗</a></p><h2 id="downloads">Feeds &amp; personal exports</h2>
-<p>Follow new editions in a feed reader or cite issues with BibTeX. To download your own reading list in JSON or Markdown, visit <a href="{{root}}saved/">Saved</a>.</p>
-<div class="bar">{% for file,label in [('rss.xml','RSS'),('atom.xml','Atom'),('feed.json','JSON Feed'),('issues.bib','BibTeX')] %}<a class="pill" href="{{root}}{{file}}" download>{{label}}</a>{% endfor %}</div>
-<h2 id="reuse">Using and citing Timeline</h2>
-<p>When quoting or sharing an entry, credit Maxim Marshak / OSINTech, include the issue number and link to the original entry. Credit the original creators of linked works. For bulk reuse or republication of the collection, please <a href="https://www.linkedin.com/in/osintech/">contact me</a> first.</p>
-<p>Resource names, types and topics are partly inferred. Use the linked Markdown for the original wording and line references. Check <a href="{{root}}health/">source health</a> for dated evidence.</p></article>{% endblock %}
+{% extends "base.html" %}{% block content %}<article><small class="eyebrow">{{tr('About the archive')}}</small><h1>OSINTech’s Timeline</h1>
+<p>{{tr('Every week since April 2023, I’ve collected tools, services and investigations for open-source research. Each edition reflects what was known at publication. Links and descriptions can change over time.')}}</p>
+<h2>{{tr('Editorial policy and corrections')}}</h2>
+<p>{{tr('I select links by hand. A listing alone does not mean I tested the tool. I describe what I tried when reporting a test.')}}</p>
+<p><strong>{{tr('Sponsored project')}}</strong> {{tr('identifies paid placements.')}} <strong>{{tr('Unpaid collaboration')}}</strong> {{tr('means an agreed feature without payment for placement.')}} <strong>{{tr('Community spotlight')}}</strong> {{tr('is my independent choice.')}} <strong>{{tr('My project')}}</strong> {{tr('marks my own work.')}}</p>
+<p><a href="https://bormaxi8080.github.io/bormaxi8080/#editorial-policy">{{tr('Read the editorial policy ↗')}}</a> · <a href="https://github.com/bormaxi8080/bormaxi8080/blob/main/EDITORIAL_POLICY.md">{{tr('GitHub version ↗')}}</a></p>
+<p>{{tr('For corrections,')}} <a href="https://www.linkedin.com/in/osintech/">{{tr('message me on LinkedIn')}}</a> {{tr('with the issue number, the item and a source if available. Please keep sensitive evidence out of public comments.')}}</p>
+<p>{{tr('Use these materials for education and responsible research. Respect privacy, consent and applicable law.')}}</p>
+<p><a href="{{github}}">{{tr('Browse the original Markdown ↗')}}</a> · <a href="https://www.linkedin.com/in/osintech/">LinkedIn ↗</a> · <a href="https://osintech.substack.com/subscribe">{{tr('Subscribe ↗')}}</a></p><h2 id="downloads">{{tr('Feeds & personal exports')}}</h2>
+<p>{{tr('Follow new editions in a feed reader or cite issues with BibTeX. To download your own reading list in JSON or Markdown, visit')}} <a href="{{root}}saved/">{{tr('Saved')}}</a>.</p>
+<div class="bar">{% for file,label in [('rss.xml','RSS'),('atom.xml','Atom'),('feed.json','JSON Feed'),('issues.bib','BibTeX')] %}<a class="pill" href="{{site}}{{file}}" download>{{label}}</a>{% endfor %}</div>
+<h2 id="reuse">{{tr('Using and citing Timeline')}}</h2>
+<p>{{tr('When quoting or sharing an entry, credit Maxim Marshak / OSINTech, include the issue number and link to the original entry. Credit the original creators of linked works. For bulk reuse or republication of the collection, please')}} <a href="https://www.linkedin.com/in/osintech/">{{tr('contact me')}}</a> {{tr('first.')}}</p>
+<p>{{tr('Resource names, types and topics are partly inferred. Use the linked Markdown for the original wording and line references. Check')}} <a href="{{root}}health/">{{tr('source health')}}</a> {{tr('for dated evidence.')}}</p></article>{% endblock %}

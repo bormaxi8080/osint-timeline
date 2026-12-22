@@ -2,6 +2,32 @@ const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.body.dataset.root,
   params = new URLSearchParams(location.search);
+const pages = document.body.dataset.pages;
+const ru = document.documentElement.lang === "ru";
+const languageKey = "osintech-timeline-language";
+const switches = all("a[hreflang]");
+function syncLanguageLinks() {
+  for (const a of switches) {
+    a.setAttribute("href", a.pathname + location.search + location.hash);
+  }
+}
+syncLanguageLinks();
+window.addEventListener("hashchange", syncLanguageLinks);
+window.addEventListener("pageshow", syncLanguageLinks);
+document.addEventListener("query-updated", syncLanguageLinks);
+for (const a of switches) {
+  a.addEventListener("click", () => {
+    try {
+      localStorage.setItem(languageKey, a.hreflang);
+    } catch {}
+  });
+}
+// Honor explicit deep links. Restore the reader's preference on a fresh home visit.
+try {
+  if (ru) localStorage.setItem(languageKey, "ru");
+  else if (location.pathname === root && localStorage.getItem(languageKey) === "ru")
+    location.replace(root + "ru/" + location.search + location.hash);
+} catch {}
 const theme = () => document.documentElement.classList.toggle("light");
 try {
   if (localStorage.getItem("timeline-theme") === "light") theme();
@@ -14,16 +40,16 @@ $("#theme").onclick = () => {
 };
 $("#focus")?.addEventListener("click", (e) => {
   e.target.textContent = document.body.classList.toggle("focus")
-    ? "Exit read mode"
-    : "Read mode";
+    ? (ru ? "Выйти из режима чтения" : "Exit read mode")
+    : (ru ? "Режим чтения" : "Read mode");
 });
 $("#print")?.addEventListener("click", () => window.print());
 for (let a of all(".copy"))
   a.onclick = async (e) => {
     try {
       await navigator.clipboard.writeText(a.href);
-      a.textContent = "Copied";
-      setTimeout(() => (a.textContent = "Copy link"), 1800);
+      a.textContent = ru ? "Скопировано" : "Copied";
+      setTimeout(() => (a.textContent = ru ? "Копировать ссылку" : "Copy link"), 1800);
     } catch {
       location.hash = a.hash;
     }
@@ -54,7 +80,7 @@ if ($("#home-calendar")) {
     prev.disabled = current === 0;
     next.disabled = latest.disabled = current === last;
     $("#calendar-link").href =
-      root + "archive/?view=calendar&year=" + y + "&month=" + m;
+      pages + "archive/?view=calendar&year=" + y + "&month=" + m;
   }
   function selectPeriod() {
     const wanted = year.value + "-" + month.value.padStart(2, "0");
@@ -114,11 +140,12 @@ if ($("#editions")) {
     }
     for (let el of all(".month"))
       el.hidden = !matches(el.dataset.year, el.dataset.month);
-    $("#count").textContent = shown + " issue" + (shown === 1 ? "" : "s");
+    $("#count").textContent = ru ? "Выпусков: " + shown : shown + " issue" + (shown === 1 ? "" : "s");
     const query = new URLSearchParams({ view });
     if (year.value) query.set("year", year.value);
     if (month.value) query.set("month", month.value);
     history.replaceState(null, "", "?" + query);
+    syncLanguageLinks();
     all("nav a").forEach((a) => {
       if (a.pathname === location.pathname)
         a.search.includes("calendar") === (view === "calendar")
@@ -135,18 +162,29 @@ if ($("#editions")) {
   refresh();
 }
 
-$("#table-filter")?.addEventListener("input", (e) => {
+const tableFilter = $("#table-filter");
+tableFilter?.addEventListener("input", (e) => {
+  const url = new URL(location.href);
+  if (tableFilter.value) url.searchParams.set("filter", tableFilter.value);
+  else url.searchParams.delete("filter");
+  history.replaceState(null, "", url);
+  syncLanguageLinks();
   const term = e.target.value.trim().toLowerCase();
   let n = 0;
   for (const row of all("tbody tr")) {
     row.hidden = !row.textContent.toLowerCase().includes(term);
     if (!row.hidden) n++;
   }
-  $("#matches").textContent = n + " matching entries";
+  $("#matches").textContent = ru ? "Найдено записей: " + n : n + " matching entries";
 });
 
+if (tableFilter && params.has("filter")) {
+  tableFilter.value = params.get("filter");
+  tableFilter.dispatchEvent(new Event("input"));
+}
+
 for (const a of all(".chart a")) {
-  const show = () => ($("#reading").textContent = a.title + " new resources");
+  const show = () => ($("#reading").textContent = a.getAttribute("aria-label"));
   a.onfocus = show;
   a.onmouseenter = show;
 }
@@ -179,7 +217,7 @@ function persist() {
   try {
     localStorage.setItem(key, JSON.stringify([...saved.values()]));
   } catch {
-    alert("Storage unavailable. Changes will last only for this page.");
+    alert(ru ? "Хранилище недоступно. Изменения сохранятся только до закрытия страницы." : "Storage unavailable. Changes will last only for this page.");
   }
   refreshSaved();
 }
@@ -187,7 +225,7 @@ function refreshSaved() {
   for (let b of all(".save")) {
     const query = b.id === "save-query";
     const path =
-      location.pathname +
+      root + location.pathname.slice(pages.length) +
       (query
         ? location.search
         : b.dataset.anchor
@@ -199,10 +237,10 @@ function refreshSaved() {
         ? " · " +
           ([...new URLSearchParams(location.search)]
             .map(([k, v]) => (k === "q" ? v : k + " " + v))
-            .join(" · ") || "all")
+            .join(" · ") || (ru ? "все" : "all"))
         : "");
     b.dataset.normal ??= b.textContent;
-    b.textContent = saved.has(path) ? "Saved ✓" : b.dataset.normal;
+    b.textContent = saved.has(path) ? (ru ? "Сохранено ✓" : "Saved ✓") : b.dataset.normal;
     b.setAttribute("aria-pressed", saved.has(path));
     b.onclick = () => {
       if (saved.has(path)) saved.delete(path);
@@ -213,15 +251,15 @@ function refreshSaved() {
   const area = $("#saved");
   if (!area) return;
   area.replaceChildren();
-  if (!saved.size) area.textContent = "No saved items yet.";
+  if (!saved.size) area.textContent = ru ? "Пока нет сохранённых материалов." : "No saved items yet.";
   for (const x of saved.values()) {
     const row = document.createElement("div"),
       a = document.createElement("a"),
       remove = document.createElement("button");
     row.className = "line";
-    a.href = x.path;
+    a.href = pages + x.path.slice(root.length);
     a.textContent = x.label;
-    remove.textContent = "Remove";
+    remove.textContent = ru ? "Удалить" : "Remove";
     remove.onclick = () => {
       saved.delete(x.path);
       persist();
@@ -254,8 +292,8 @@ if ($("#saved")) {
               "- [" +
               x.label.replace(/[<>\[\]\r\n\\]/g, " ") +
               "](<" +
-              location.origin +
-              x.path +
+              location.origin + pages +
+              x.path.slice(root.length) +
               ">)",
           )
           .join("\n"),
@@ -268,10 +306,10 @@ if ($("#saved")) {
       if (!Array.isArray(items) || !items.every(valid)) throw Error();
       for (const { label, path } of items) saved.set(path, { label, path });
       persist();
-      $("#notice").textContent = "Backup merged.";
+      $("#notice").textContent = ru ? "Закладки импортированы." : "Backup merged.";
     } catch {
       $("#notice").textContent =
-        "Invalid backup. Choose an OSINTech saved JSON file.";
+        ru ? "Не удалось импортировать закладки. Выберите резервную копию OSINTech в формате JSON." : "Invalid backup. Choose an OSINTech saved JSON file.";
     }
   };
 }

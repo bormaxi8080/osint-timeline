@@ -41,6 +41,11 @@ class TabAudit(HTMLParser):
             self.external += 1
         else:
             assert link.get("target", "_self") == "_self", (self.page, href)
+            target = urlsplit(urljoin(self.page, href)).path
+            if target.endswith("/") and "hreflang" not in link:
+                assert target.startswith(ROOT + "ru/") == self.page.startswith(BASE + "ru/"), (
+                    "Language changed during navigation", self.page, href
+                )
             self.internal += 1
 
 

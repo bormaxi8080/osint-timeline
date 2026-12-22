@@ -31,6 +31,12 @@ Search and Resources use numeric filters, word positions and small reference blo
 
 This reduces one-click copying. Public Markdown, build code, indexes and reader pages remain accessible. Hashes route lookups and do not provide secrecy. Earlier copies can still exist. Keep confidential information outside this public project.
 
+## Language and navigation
+
+Each page has an English URL and a Russian counterpart under `/ru/`. Both versions use the same original issue text, resources, downloads, search indexes and saved items. The language switch keeps the page, query and fragment. The browser remembers the selected language for visits to the site root. Direct links to specific sections keep their explicit language.
+
+Use `root` for localized page links, `site` for shared assets and downloads, and `tr()` with `web/ru.json` for interface labels. The source of collection headings and introductions remains the curated Markdown. Update matching translations when that text changes. Only English source documents enter Pagefind to avoid duplicate results.
+
 ## Local checks and recovery
 
 Use Python 3.12 and Node 22 at the repository root. Run these commands in an activated virtual environment.

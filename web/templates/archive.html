@@ -1,10 +1,10 @@
-{% extends "base.html" %}{% from "cards.html" import calendar,card %}
+{% extends "base.html" %}{% from "cards.html" import calendar,card with context %}
 {% block content %}
-<small class="eyebrow">Weekly editions / {{years[-1]}} – {{years[0]}}</small><h1>Archive</h1>
-<div id="controls" class="bar">{% for mode in ['timeline','gallery','calendar','table'] %}<button data-view="{{mode}}">{{mode|title}}</button>{% endfor %}
-<select id="year" aria-label="Year"><option value="">All years</option>{% for y in years %}<option>{{y}}</option>{% endfor %}</select>
-<select id="month" aria-label="Month"><option value="">All months</option>{% for m in months[:12] %}<option value="{{'%02d'|format(m.month)}}">{{m.label}}</option>{% endfor %}</select></div>
-<p id="count" role="status">{{issues|length}} issues</p>
+<small class="eyebrow">{{tr('Weekly editions /')}} {{years[-1]}} – {{years[0]}}</small><h1>{{tr('Archive')}}</h1>
+<div id="controls" class="bar">{% for mode in ['timeline','gallery','calendar','table'] %}<button data-view="{{mode}}">{{tr(mode|title)}}</button>{% endfor %}
+<select id="year" aria-label="{{tr('Year')}}"><option value="">{{tr('All years')}}</option>{% for y in years %}<option>{{y}}</option>{% endfor %}</select>
+<select id="month" aria-label="{{tr('Month')}}"><option value="">{{tr('All months')}}</option>{% for m in months[:12] %}<option value="{{'%02d'|format(m.month)}}">{{tr(m.label)}}</option>{% endfor %}</select></div>
+<p id="count" role="status">{{tr("Issues")}} · {{issues|length}}</p>
 <div id="editions" class="timeline">{% for i in issues %}{{card(i)}}{% endfor %}</div>
 <div class="grid" id="months" hidden>{% for m in months %}{{calendar(m,dates)}}{% endfor %}</div>
 {% endblock %}

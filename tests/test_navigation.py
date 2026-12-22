@@ -5,6 +5,25 @@ from tools.build_site import BASE
 from tools.navigation import apply_navigation, is_external
 
 
+def test_russian_collection_preserves_links_and_language_switch():
+    html = """
+    <div class="collection"><p><a href="/osint-timeline/issues/180/#item">Issue 180</a> info</p>
+    <a href="/osint-timeline/resources/abc/">History</a></div>
+    <a hreflang="en" href="/osint-timeline/collections/telegram/">English</a>
+    <a href="/osint-timeline/rss.xml">RSS</a>
+    """
+    labels = {"Issue 180": "Выпуск №180", " info": " подробнее", "History": "История"}
+    page = apply_navigation(html, "ru/collections/telegram/", BASE, labels)
+    doc = BeautifulSoup(page, "html.parser")
+    issue, resource, switch, feed = doc.select("a")
+    assert doc.p.get_text() == "Выпуск №180 подробнее"
+    assert issue["href"] == "/osint-timeline/ru/issues/180/#item"
+    assert resource["href"] == "/osint-timeline/ru/resources/abc/"
+    assert resource.text == "История"
+    assert switch["href"] == "/osint-timeline/collections/telegram/"
+    assert feed["href"] == "/osint-timeline/rss.xml"
+
+
 @pytest.mark.parametrize("href", [
     "../191/", "#e-123", "?view=calendar", "/osint-timeline/",
     "/osint-timeline", BASE + "search/?q=Magika",

@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.10.0 · 2026-12-23
+
+- Add Russian versions of all library pages. Keep the current page, filters and entry anchor when switching languages. Share bookmarks, source material and search indexes across languages.
+
 ## 1.9.1 · 2026-12-23
 
 - Center the footer language switch and support badge with consistent spacing. Use the same layout, calendar and recent issues on both homepages, with Russian navigation and a working switch back to English.

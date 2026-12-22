@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block content %}
-<small class="eyebrow">Private to this browser</small><h1>Saved</h1>
-<p>Save issues, entries, resources, collections or searches on this device. Import merges a JSON backup with your saved items.</p>
+<small class="eyebrow">{{tr('Private to this browser')}}</small><h1>{{tr('Saved')}}</h1>
+<p>{{tr('Save issues, entries, resources, collections or searches on this device. Import merges a JSON backup with your saved items.')}}</p>
 <div id="saved"></div><p id="notice" role="status"></p>
-<div class="bar"><button id="export-json">Export JSON</button><button id="export-md">Obsidian Markdown</button><label class="pill">Import JSON <input id="import" type="file" accept=".json"></label></div>
+<div class="bar"><button id="export-json">{{tr('Export JSON')}}</button><button id="export-md">{{tr('Obsidian Markdown')}}</button><label class="pill">{{tr('Import JSON')}} <input id="import" type="file" accept=".json"></label></div>
 {% endblock %}

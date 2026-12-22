@@ -7,7 +7,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
 from PIL import Image, ImageOps
 
 from .discovery import build_index
@@ -89,11 +89,14 @@ def build():
         autoescape=True,
         undefined=StrictUndefined,
     )
-    env.filters["pretty"] = lambda x: date.fromisoformat(x).strftime("%d %b %Y")
+    @pass_context
+    def pretty(context, value):
+        fmt = "%d.%m.%Y" if context["ru"] else "%d %b %Y"
+        return date.fromisoformat(value).strftime(fmt)
+
+    env.filters["pretty"] = pretty
     env.globals.update(
-        ru=False,
-        tr=str,
-        root=ROOT,
+        site=ROOT,
         base=BASE,
         github=GH,
         version=Path("VERSION").read_text().strip(),
@@ -104,9 +107,27 @@ def build():
         by_id={i["id"]: i for i in issues},
     )
 
+    translations = json.loads(Path("web/ru.json").read_text(encoding="utf-8"))
+
+    def translate(label):
+        return translations.get(label, label)
+
     def page(path, template, title, **kw):
-        html = env.get_template(template + ".html").render(path=path, title=title, **kw)
-        emit(path + "index.html", apply_navigation(html, path, BASE))
+        layout = env.get_template(template + ".html")
+        for prefix in ("", "ru/"):
+            ru = bool(prefix)
+            localized = title
+            if ru and template == "issue":
+                localized = title.replace("Issue #", "Выпуск №")
+            elif ru and template != "resource":
+                localized = translate(title)
+            html = layout.render(
+                path=path, title=localized, ru=ru, root=ROOT + prefix,
+                tr=translate if ru else str, **kw
+            )
+            emit(prefix + path + "index.html", apply_navigation(
+                html, prefix + path, BASE, translations if ru else None
+            ))
 
     latest = issues[0]
     today = date.fromisoformat(latest["date"])
@@ -145,9 +166,6 @@ def build():
         active_months=active_months,
     )
     page("", "home", "Weekly research library", **home)
-    translations = json.loads(Path("web/ru.json").read_text(encoding="utf-8"))
-    page("ru/", "home", "Библиотека OSINT", ru=True,
-         tr=lambda label: translations.get(label, label), **home)
     page(
         "archive/",
         "archive",

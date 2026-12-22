@@ -1,13 +1,13 @@
 {% extends "base.html" %}{% block content %}
-<article><a href="{{root}}resources/">← Resource index</a>
+<article><a href="{{root}}resources/">{{tr('← Resource index')}}</a>
 <h1 class="resource-name">{{r.name}}</h1>
-<div class="bar"><button class="save" data-label="{{r.name}}">Save resource</button><small>{{r.type}} · {{r.status}}</small><a href="{{r.url}}">Visit {{r.domain}} ↗</a></div>
-<p>First seen {{r.mentions[-1].date|pretty}} · Last seen {{r.mentions[0].date|pretty}}</p>
-<div class="bar">{% for t in r.topics %}<a class="pill" href="{{root}}resources/?topic={{t}}">{{topics[t].label}}</a>{% endfor %}</div>
-{% if r.checks %}<details><summary>Source health · {{r.checks[-1].date}}</summary>
-{% for check in r.checks|reverse %}<p>{{check.date}} · {{check.status}} {% if check.code %}· HTTP {{check.code}}{% endif %}</p>{% endfor %}</details>{% endif %}
-<h2>Mention history · {{r.mentions|length}}</h2>
+<div class="bar"><button class="save" data-label="{{r.name}}">{{tr('Save resource')}}</button><small>{{tr(r.type)}} · {{tr(r.status)}}</small><a href="{{r.url}}">{{tr('Visit')}} {{r.domain}} ↗</a></div>
+<p>{{tr('First seen')}} {{r.mentions[-1].date|pretty}} {{tr('· Last seen')}} {{r.mentions[0].date|pretty}}</p>
+<div class="bar">{% for t in r.topics %}<a class="pill" href="{{root}}resources/?topic={{t}}">{{tr(topics[t].label)}}</a>{% endfor %}</div>
+{% if r.checks %}<details><summary>{{tr('Source health ·')}} {{r.checks[-1].date|pretty if ru else r.checks[-1].date}}</summary>
+{% for check in r.checks|reverse %}<p>{{check.date|pretty if ru else check.date}} · {{tr(check.status)}} {% if check.code %}· HTTP {{check.code}}{% endif %}</p>{% endfor %}</details>{% endif %}
+<h2>{{tr('Mention history ·')}} {{r.mentions|length}}</h2>
 {% for m in r.mentions %}<section class="box"><a href="{{root}}issues/{{m.issue}}/#{{m.anchor}}">#{{m.issue}} · {{m.date|pretty}} ↗</a>
-<p>{{m.text}}</p><div class="bar"><a href="{{m.url}}">Original link ↗</a><a href="{{github}}/blob/main/{{by_id[m.issue].path}}#L{{m.line}}">Markdown · L{{m.line}} ↗</a></div></section>{% endfor %}
-{% for k in r.collections|default([])|unique %}<a class="line" href="{{root}}collections/{{k}}/">In {{topics[k].label}} ↗</a>{% endfor %}
+<p>{{m.text}}</p><div class="bar"><a href="{{m.url}}">{{tr('Original link ↗')}}</a><a href="{{github}}/blob/main/{{by_id[m.issue].path}}#L{{m.line}}">Markdown · L{{m.line}} ↗</a></div></section>{% endfor %}
+{% for k in r.collections|default([])|unique %}<a class="line" href="{{root}}collections/{{k}}/">{% if ru %}Подборка · {% else %}In {% endif %}{{tr(topics[k].label)}} ↗</a>{% endfor %}
 </article>{% endblock %}

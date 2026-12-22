@@ -132,7 +132,6 @@ def check_publication(out):
         "collections",
         "health",
         "about",
-        "ru",
         "saved",
         "updates",
     ]
@@ -140,6 +139,8 @@ def check_publication(out):
     allowed.update(out / "collections" / topic / "index.html" for topic in TOPICS)
     allowed.update(out / "issues" / str(i["id"]) / "index.html" for i in issues)
     allowed.update(out / "resources" / key / "index.html" for key in resources)
+    pages = [p.relative_to(out) for p in allowed if p.name == "index.html"]
+    allowed.update(out / "ru" / p for p in pages)
     allowed |= check_lookup(
         out,
         "search",

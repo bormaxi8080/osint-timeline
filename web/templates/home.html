@@ -8,8 +8,8 @@
 <div class="bar stats"><a href="{{root}}archive/">{% if ru %}Выпуски · {{issues|length}}{% else %}{{issues|length}} issues{% endif %}</a><a href="{{root}}resources/">{% if ru %}Ресурсы · {{resources|length}}{% else %}{{'{:,}'.format(resources|length)}} resources{% endif %}</a><a href="{{root}}collections/">{% if ru %}Подборки · {{groups|length}}{% else %}{{groups|length}} collections{% endif %}</a></div>
 </div>
 <a class="latest" href="{{root}}issues/{{latest.id}}/">
-<div class="stack">{% for i in issues[2::-1] %}<img src="{{root}}covers/{{i.id}}{% if not loop.last %}-sm{% endif %}.webp" alt="{% if loop.last %}{% if ru %}Обложка выпуска №{{i.id}}{% else %}Issue {{i.id}} cover{% endif %}{% endif %}">{% endfor %}</div>
-<strong>{{tr('Latest · #')}}{{latest.id}} ↗</strong> <small>{{latest.date.split('-')|reverse|join('.') if ru else latest.date|pretty}}</small>
+<div class="stack">{% for i in issues[2::-1] %}<img src="{{site}}covers/{{i.id}}{% if not loop.last %}-sm{% endif %}.webp" alt="{% if loop.last %}{% if ru %}Обложка выпуска №{{i.id}}{% else %}Issue {{i.id}} cover{% endif %}{% endif %}">{% endfor %}</div>
+<strong>{{tr('Latest · #')}}{{latest.id}} ↗</strong> <small>{{latest.date|pretty}}</small>
 </a>
 </section>
 <div class="split"><section><div class="row"><h2>{{tr('Recent issues')}}</h2><a href="{{root}}archive/?view=gallery">{{tr('Gallery ↗')}}</a></div>
@@ -38,7 +38,7 @@
 <a id="calendar-link" href="{{root}}archive/?view=calendar">{{tr('Full calendar ↗')}}</a></div>
 </section>
 <h3>{{tr('This week in history')}}</h3>
-{% for i in history %}<a class="line" href="{{root}}issues/{{i.id}}/"><small>{{i.date.split('-')|reverse|join('.') if ru else i.date|pretty}}</small> #{{i.id}} ↗</a>{% endfor %}
+{% for i in history %}<a class="line" href="{{root}}issues/{{i.id}}/"><small>{{i.date|pretty}}</small> #{{i.id}} ↗</a>{% endfor %}
 <a class="line" href="https://osintech.substack.com/subscribe">{{tr('Subscribe via Substack ↗')}}</a></aside></div>
 <h2>{{tr('Explore by topic')}}</h2><div class="bar">{% for c in groups %}<a class="pill" href="{{root}}collections/{{c.key}}/">{{tr(c.label)}}</a>{% endfor %}</div>
 <div class="row"><h2>{{tr('New in #')}}{{latest.id}}</h2><a href="{{root}}updates/">{{tr('All updates →')}}</a></div><div class="grid">{% for r in new[:6] %}<a class="box" href="{{root}}resources/{{r.id}}/"><small>{{tr(r.type)}}</small><h3>{{r.name}} ↗</h3></a>{% endfor %}</div>

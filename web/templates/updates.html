@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block content %}
-<small class="eyebrow">Library activity</small><h1>What’s new</h1>
-<a href="{{root}}issues/{{issues[0].id}}/">Latest issue #{{issues[0].id}} · {{issues[0].date|pretty}} →</a>
-{% if updates %}<h2>Recent archive changes</h2>{% for dest,label in updates %}<a class="line" href="{{root}}{{dest}}">{{label}} · {{dest.strip('/').replace('/',' / ')}} ↗</a>{% endfor %}{% endif %}
-{% if changed %}<h2>Changed redirects and restored links</h2>{% for r in changed %}<a class="line" href="{{root}}resources/{{r.id}}/">{{r.name}} · {{r.status}}</a>{% endfor %}{% endif %}
-<h2>First mentioned in #{{issues[0].id}}</h2><div class="grid">{% for r in new %}<a class="box" href="{{root}}resources/{{r.id}}/"><small>{{r.type}}</small><h3>{{r.name}} ↗</h3></a>{% endfor %}</div>
+<small class="eyebrow">{{tr('Library activity')}}</small><h1>{{tr('What’s new')}}</h1>
+<a href="{{root}}issues/{{issues[0].id}}/">{{tr('Latest issue #')}}{{issues[0].id}} · {{issues[0].date|pretty}} →</a>
+{% if updates %}<h2>{{tr('Recent archive changes')}}</h2>{% for dest,label in updates %}<a class="line" href="{{root}}{{dest}}">{{tr(label)}} · {{tr(dest.split('/')[0]|title)}} / {{dest.split('/')[1]}} ↗</a>{% endfor %}{% endif %}
+{% if changed %}<h2>{{tr('Changed redirects and restored links')}}</h2>{% for r in changed %}<a class="line" href="{{root}}resources/{{r.id}}/">{{r.name}} · {{tr(r.status)}}</a>{% endfor %}{% endif %}
+<h2>{{tr('First mentioned in #')}}{{issues[0].id}}</h2><div class="grid">{% for r in new %}<a class="box" href="{{root}}resources/{{r.id}}/"><small>{{tr(r.type)}}</small><h3>{{r.name}} ↗</h3></a>{% endfor %}</div>
 {% endblock %}

@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% block content %}
-<div class="bar"><a href="{{root}}collections/">← Collections</a><button class="save" data-label="{{title}} collection">Save collection</button><a href="{{github}}/blob/main/data/resources/{{c.file}}">Original table ↗</a></div>
-<div data-pagefind-body class="collection">
-<input type="search" id="table-filter" placeholder="Filter {{c.count}} entries" aria-label="Filter collection">
+<div class="bar"><a href="{{root}}collections/">{{tr('← Collections')}}</a><button class="save" data-label="{% if ru %}Подборка · {{title}}{% else %}{{title}} collection{% endif %}">{{tr('Save collection')}}</button><a href="{{github}}/blob/main/data/resources/{{c.file}}">{{tr('Original table ↗')}}</a></div>
+<div {% if not ru %}data-pagefind-body{% endif %} class="collection">
+<input type="search" id="table-filter" placeholder="{% if ru %}Фильтр по записям ({{c.count}}){% else %}Filter {{c.count}} entries{% endif %}" aria-label="{{tr('Filter collection')}}">
 <span id="matches" role="status"></span>
 {{c.html|safe}}</div>
-<h2>More from the archive</h2>
-<a href="{{root}}resources/?topic={{c.key}}">Explore automatically matched resources →</a>
+<h2>{{tr('More from the archive')}}</h2>
+<a href="{{root}}resources/?topic={{c.key}}">{{tr('Explore automatically matched resources →')}}</a>
 {% endblock %}

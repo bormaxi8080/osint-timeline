@@ -4,6 +4,13 @@ const form = document.querySelector("#query");
 const mode = form.dataset.index;
 const catalog = mode === "resources";
 const root = document.body.dataset.root;
+const pages = document.body.dataset.pages;
+const ru = document.documentElement.lang === "ru";
+function facetLabel(name, value) {
+  if (!ru) return value;
+  const options = form.elements.namedItem(name).options;
+  return [...options].find((o) => o.value === value)?.textContent || value;
+}
 const folder = root + "lookup/" + mode + "/";
 const results = document.querySelector("#results");
 const more = document.querySelector("#more");
@@ -16,7 +23,7 @@ let revision = 0;
 function el(parent, tag, text, path) {
   const node = document.createElement(tag);
   node.textContent = text;
-  if (path) node.href = root + path;
+  if (path) node.href = pages + path;
   parent.append(node);
   return node;
 }
@@ -153,13 +160,13 @@ async function preview(parent, row, index, term) {
   const title = el(
     heading,
     "a",
-    catalog ? "Open resource →" : "Issue #" + row.issue,
+    catalog ? (ru ? "Открыть ресурс →" : "Open resource →") : (ru ? "Выпуск №" : "Issue #") + row.issue,
     link,
   );
   const body = el(parent, "p", "");
   if (catalog)
-    el(parent, "a", row.count + " mention(s) · View history →", path);
-  const doc = await load(root + path + "?preview=" + version, true);
+    el(parent, "a", ru ? "Упоминаний: " + row.count + " · История →" : row.count + " mention(s) · View history →", path);
+  const doc = await load(pages + path + "?preview=" + version, true);
   if (catalog) {
     title.textContent = doc.querySelector(".resource-name").textContent;
     body.textContent = doc.querySelectorAll("article section.box > p")[
@@ -181,12 +188,12 @@ async function preview(parent, row, index, term) {
     if (section) title.textContent = section.textContent;
     for (const a of entry.querySelectorAll(".actions a")) {
       const target = a.getAttribute("href");
-      if (target.startsWith(root + "resources/"))
+      if (target.startsWith(pages + "resources/"))
         el(
           parent,
           "a",
-          a.textContent.split(" · ")[0] + " · History ↗ ",
-          target.slice(root.length),
+          a.textContent.split(" · ")[0] + (ru ? " · История ↗ " : " · History ↗ "),
+          target.slice(pages.length),
         );
     }
   }
@@ -211,7 +218,7 @@ async function pagefind(text, seq) {
     el(
       d,
       "summary",
-      hits.results.length + " matching issues & collections · Pagefind",
+      ru ? "Выпуски и подборки: " + hits.results.length + " · Pagefind" : hits.results.length + " matching issues & collections · Pagefind",
     );
     for (const doc of docs) {
       const url = new URL(doc.url, location.origin);
@@ -219,13 +226,13 @@ async function pagefind(text, seq) {
         el(
           d,
           "a",
-          doc.meta.title || doc.url,
+          ru && doc.meta.title ? doc.meta.title.replace(/^Issue #/, "Выпуск №") : doc.meta.title || doc.url,
           url.pathname.slice(root.length) + url.hash,
         );
     }
   } catch {
     if (seq === revision)
-      full.textContent = "Full-page search unavailable. Entry index active.";
+      full.textContent = ru ? "Полнотекстовый поиск недоступен. Поиск по записям работает." : "Full-page search unavailable. Entry index active.";
   }
 }
 
@@ -241,12 +248,12 @@ async function run() {
   document.dispatchEvent(new Event("query-updated"));
   const f = filters(params);
   document.querySelector("#first-date").textContent = f.first
-    ? "First seen in " + f.first
+    ? (ru ? "Первое упоминание: " : "First seen in ") + f.first
     : "";
   results.replaceChildren();
   full.replaceChildren();
   more.hidden = true;
-  status.textContent = "Searching…";
+  status.textContent = ru ? "Идёт поиск…" : "Searching…";
   if (
     !catalog &&
     f.terms.length &&
@@ -267,9 +274,10 @@ async function run() {
     const types = labels(index, "type"),
       states = labels(index, "status");
     status.textContent = found.length
-      ? found.length.toLocaleString("en") +
-        (catalog ? " resources" : " matches")
-      : "No matches. Try fewer words or reset the filters.";
+      ? ru
+        ? (catalog ? "Ресурсов: " : "Совпадений: ") + found.length.toLocaleString("ru")
+        : found.length.toLocaleString("en") + (catalog ? " resources" : " matches")
+      : ru ? "Ничего не найдено. Сократите запрос или сбросьте фильтры." : "No matches. Try fewer words or reset the filters.";
     let cursor = 0;
     function display() {
       for (const row of found.slice(cursor, cursor + pageSize)) {
@@ -283,12 +291,12 @@ async function run() {
             " · " +
             row.date +
             " / " +
-            types[row.id] +
-            (catalog ? " · " + states[row.id] : ""),
+            facetLabel("type", types[row.id]) +
+            (catalog ? " · " + facetLabel("status", states[row.id]) : ""),
         );
         preview(card, row, index, (f.terms[0] || "").replaceAll('"', "")).catch(
           () => {
-            el(card, "p", "Preview unavailable. Reload to retry.");
+            el(card, "p", ru ? "Не удалось показать описание. Обновите страницу." : "Preview unavailable. Reload to retry.");
           },
         );
       }
@@ -300,7 +308,7 @@ async function run() {
   } catch {
     if (seq === revision)
       status.textContent =
-        "Unable to load this index. Reload the page to retry.";
+        ru ? "Не удалось загрузить индекс. Обновите страницу." : "Unable to load this index. Reload the page to retry.";
   }
 }
 

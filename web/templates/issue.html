@@ -1,17 +1,17 @@
 {% extends "base.html" %}{% block content %}
-<div class="bar"><a href="{{root}}archive/?year={{i.date[:4]}}">Archive / {{i.date[:4]}}</a>
+<div class="bar"><a href="{{root}}archive/?year={{i.date[:4]}}">{{tr('Archive /')}} {{i.date[:4]}}</a>
 {% if older %}<a href="../{{older.id}}/">← #{{older.id}}</a>{% endif %}
 {% if newer %}<a href="../{{newer.id}}/">#{{newer.id}} →</a>{% endif %}</div>
-<div class="reader"><aside><img class="cover" src="{{root}}covers/{{i.id}}.webp" alt="Issue {{i.id}} cover">
-<details open><summary>Contents</summary>
-{% for e in i.entries if e.heading and not e.editorial %}<a href="#{{e.anchor}}">{{e.text}}</a>{% else %}<a href="#article">Full issue</a>{% endfor %}</details></aside>
-<article id="article" data-pagefind-body>
-<small class="eyebrow">{{i.date|pretty}}</small><h1 data-pagefind-meta="title">Issue #{{i.id}}</h1>
+<div class="reader"><aside><img class="cover" src="{{site}}covers/{{i.id}}.webp" alt="{% if ru %}Обложка выпуска №{{i.id}}{% else %}Issue {{i.id}} cover{% endif %}">
+<details open><summary>{{tr('Contents')}}</summary>
+{% for e in i.entries if e.heading and not e.editorial %}<a href="#{{e.anchor}}">{{e.text}}</a>{% else %}<a href="#article">{{tr('Full issue')}}</a>{% endfor %}</details></aside>
+<article id="article" {% if not ru %}data-pagefind-body{% endif %}>
+<small class="eyebrow">{{i.date|pretty}}</small><h1 data-pagefind-meta="title">{{tr('Issue')}} #{{i.id}}</h1>
 <div class="bar" data-pagefind-ignore><a href="{{github}}/blob/main/{{i.path}}">Markdown ↗</a>
-{% for url in i.substack %}<a href="{{url}}">{{'Substack' if loop.first else 'Archived edition'}} ↗</a>{% endfor %}
-<button class="save" data-label="Issue #{{i.id}}">Save issue</button><button id="focus">Read mode</button><button id="print">Print</button></div>
+{% for url in i.substack %}<a href="{{url}}">{{'Substack' if loop.first else tr('Archived edition')}} ↗</a>{% endfor %}
+<button class="save" data-label="{{tr('Issue')}} #{{i.id}}">{{tr('Save issue')}}</button><button id="focus">{{tr('Read mode')}}</button><button id="print">{{tr('Print')}}</button></div>
 {% for e in i.entries %}<div id="{{e.anchor}}" class="entry" {% if e.editorial %}data-pagefind-ignore{% endif %}>{{e.html|safe}}
-{% if e.text and not e.heading and not e.editorial %}<div class="actions" data-pagefind-ignore><button class="save" data-anchor="{{e.anchor}}" data-label="#{{i.id}} · {{e.text[:80]}}">Save</button><a href="#{{e.anchor}}" class="copy">Copy link</a><a href="{{github}}/blob/main/{{i.path}}#L{{e.line}}">Source ↗</a>
-{% for k in e.resources %}{% set r=resources[k] %}<a href="{{root}}resources/{{k}}/">{{r.domain}} · {{r.mentions|length}} mention{{'s' if r.mentions|length!=1}}{% if r.status!='not checked' %} · {{r.status}}{% endif %}</a>{% endfor %}</div>{% endif %}</div>{% endfor %}
+{% if e.text and not e.heading and not e.editorial %}<div class="actions" data-pagefind-ignore><button class="save" data-anchor="{{e.anchor}}" data-label="#{{i.id}} · {{e.text[:80]}}">{{tr('Save')}}</button><a href="#{{e.anchor}}" class="copy">{{tr('Copy link')}}</a><a href="{{github}}/blob/main/{{i.path}}#L{{e.line}}">{{tr('Source ↗')}}</a>
+{% for k in e.resources %}{% set r=resources[k] %}<a href="{{root}}resources/{{k}}/">{{r.domain}} · {% if ru %}Упоминания: {{r.mentions|length}}{% else %}{{r.mentions|length}} mention{{'s' if r.mentions|length!=1}}{% endif %}{% if r.status!='not checked' %} · {{tr(r.status)}}{% endif %}</a>{% endfor %}</div>{% endif %}</div>{% endfor %}
 </article></div>
 {% endblock %}
