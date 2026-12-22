@@ -1,5 +1,7 @@
 """Run from the repository root after staging new files. No network required."""
 from collections import defaultdict
+from datetime import date
+from urllib.parse import urlsplit
 import hashlib
 import json
 import re
@@ -13,6 +15,9 @@ REQUIRED = [
 ]
 INDEX = Path(".github/rights.json")
 PENDING = Path(".github/pending-covers.json")
+PROVENANCE = Path(".github/cover-provenance.json")
+# Freeze the set of legacy digests imported from v1.8.2.
+LEGACY_SET = "c1e7a40be548949c4c637c503d083afe2ecd624c9e79e2f46042b99d4df45472"
 IMAGES = set("""
 .png .jpeg .jpg .gif .svg .svgz .ico .webp .bmp .tif .tiff .avif .heic
 """.split())
@@ -91,12 +96,54 @@ def check_pending(current, expected, pending, issues):
         print(f"Pending rights review before publication: {name!r}")
 
 
+def validate_record(record):
+    basis = record.get("basis")
+    fields = ["author", "source", "date", "path", "reviewer"]
+    if basis in ("license", "permission"):
+        fields.append(basis)
+    elif basis not in ("own", "generated"):
+        raise ValueError("Unknown approval basis")
+    for field in fields:
+        if not isinstance(record.get(field), str) or not record[field].strip():
+            raise ValueError(f"Missing {field}")
+    date.fromisoformat(record["date"])
+    if not cover_key(record["path"], ""):
+        raise ValueError("Expected numbered cover path")
+    if basis == "license":
+        url = urlsplit(record["source"])
+        if url.scheme not in ("http", "https") or not url.hostname or url.username is not None:
+            raise ValueError("Provide a public HTTP(S) source URL")
+
+
+def check_provenance(expected, registry):
+    legacy = []
+    for name, digest in expected.items():
+        if cover_key(name, digest) and not registry.get(digest):
+            raise ValueError(f"Missing cover provenance: {name}")
+    for digest, records in registry.items():
+        if not re.fullmatch("[a-f0-9]{64}", digest) or not isinstance(records, list) or not records:
+            raise ValueError(f"Invalid provenance entry: {digest}")
+        for record in records:
+            if not isinstance(record, dict):
+                raise ValueError(f"Invalid provenance record: {digest}")
+            if record.get("basis") == "legacy" and cover_key(record.get("path", ""), digest):
+                legacy.append(digest)
+                continue
+            validate_record(record)
+    if hashlib.sha256("\n".join(sorted(legacy)).encode()).hexdigest() != LEGACY_SET:
+        raise ValueError("Legacy cover set changed. Record explicit approval for new covers.")
+
+
 def main():
     current = dict(inventory())
     if sys.argv[1:] == ["--list"]:
         print(json.dumps(current, indent=2, ensure_ascii=False, sort_keys=True))
         return
     expected = json.loads(INDEX.read_text(encoding="utf-8"))
+    try:
+        check_provenance(expected, json.loads(PROVENANCE.read_text(encoding="utf-8")))
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     deferred = json.loads(PENDING.read_text(encoding="utf-8"))
     issues = {int(m[1]) for p in Path("data/timelines").glob("*.md")
               if (m := re.match(r"osintech-timeline_([0-9]+)_", p.name))}

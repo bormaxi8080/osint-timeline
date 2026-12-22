@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.9.0 · 2026-12-22
+
+- Add cover status, interactive review and batch approvals. Track provenance by image digest and verify it during rights checks and Pages builds. Preserve existing reviews without inferring authorship.
+
 ## 1.8.2 · 2026-12-22
 
 - Recognize byte-identical renames and swaps among numbered covers. Check pending cover rights before publishing the matching issue on Pages.
