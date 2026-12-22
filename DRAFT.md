@@ -96,13 +96,13 @@ DeepHunter v2.7 is a release centered on AI-assisted threat hunting. The MCP ser
 
 https://github.com/sebastiendamaye/deephunter
 
+Madify. Lightweight web browser for Windows 10 and 11, written in Rust. Under 1 MB, with 12 themes, encrypted DNS, ad blocking, and self-closing private tabs:
+
+https://github.com/madriztra/Madify
+
 AI Agent Attack Signatures. Traffic signatures and detection methodology for AI-powered penetration-testing agents. Audited 65 frameworks; only 10 leave an attributable fingerprint on the target side:
 
 https://github.com/Raven-Gt/ai-agent-attack-signatures
-
-Mole. Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps:
-
-https://mole.fit/
 
 GitHub: https://github.com/tw93/Mole
 
@@ -146,6 +146,10 @@ Cube Core is open-source semantic layer for AI, BI and embedded analytics:
 
 https://github.com/cube-js/cube
 
+EveryInfra SEO Skills. Free global SEO/GEO skill for Claude Code, Codex & 10 agent hosts — 18 market portals, 56 stdlib scripts, 672 golden tests, self-update intel loop, monitoring daemon, CI gates. Multilingual GEO, pSEO, CWV, penalty recovery:
+
+https://github.com/everyinfra/seo-skills
+
 OpenHack is a local AI security scanner. It reviews source code, and it pentests running web apps you are authorized to test. Pick a project or a target, connect your AI provider, and review findings in a browser dashboard or your terminal:
 
 https://github.com/openhackai/openhack
@@ -162,7 +166,9 @@ https://github.com/pierridotite/web-agent-testers
 
 ## 🐧 Linux & DevOps
 
+Mole. Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps:
 
+https://mole.fit/
 
 ----
 
@@ -175,6 +181,10 @@ https://github.com/jbohack/nyanBOX
 **ESP-Drone**. Espressif’s open-source drone platform for STEAM education and prototyping supports Wi-Fi control from a mobile app or gamepad. Its flight control core is based on Crazyflie and licensed under GPL-3.0.
 
 https://github.com/espressif/esp-drone
+
+Kelvin. PCB design, reimagined. A free, open-source PCB design tool in Rust that opens and saves KiCad 10 projects, with an MCP server for AI agents:
+
+https://github.com/hridaya423/kelvin
 
 ----
 
