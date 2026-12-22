@@ -5,13 +5,13 @@
 </section>{% endmacro %}
 {% macro days(m,dates) %}
 <div class="days">
-{% for d in 'MTWTFSS' %}<small>{{d}}</small>{% endfor %}
+{% for d in (['Пн','Вт','Ср','Чт','Пт','Сб','Вс'] if ru else 'MTWTFSS') %}<small>{{d}}</small>{% endfor %}
 {% for week in m.weeks %}{% for d in week %}
 {% set dt='%04d-%02d-%02d'|format(m.year,m.month,d) %}
-{% if dt in dates %}<a aria-label="{{dt}} · Issue {{dates[dt].id}}" title="#{{dates[dt].id}} · {{dates[dt].intro}}" href="{{root}}issues/{{dates[dt].id}}/">{{d}}</a>{% else %}<span>{{d or ''}}</span>{% endif %}
+{% if dt in dates %}<a aria-label="{{dt}} · {{tr('Issue')}} {{dates[dt].id}}" title="#{{dates[dt].id}} · {{dates[dt].intro}}" href="{{root}}issues/{{dates[dt].id}}/">{{d}}</a>{% else %}<span>{{d or ''}}</span>{% endif %}
 {% endfor %}{% endfor %}</div>{% endmacro %}
 {% macro card(i) %}
 <a href="{{root}}issues/{{i.id}}/" class="card" data-date="{{i.date}}">
 <img width="270" height="355" src="{{root}}covers/{{i.id}}-sm.webp" alt="" loading="lazy">
-<div><small>{{i.date|pretty}}</small><h3>Issue #{{i.id}}</h3><p>{{i.intro}}</p></div></a>
+<div><small>{{i.date.split('-')|reverse|join('.') if ru else i.date|pretty}}</small><h3>{{tr('Issue')}} #{{i.id}}</h3><p>{{i.intro}}</p></div></a>
 {% endmacro %}

@@ -91,6 +91,8 @@ def build():
     )
     env.filters["pretty"] = lambda x: date.fromisoformat(x).strftime("%d %b %Y")
     env.globals.update(
+        ru=False,
+        tr=str,
         root=ROOT,
         base=BASE,
         github=GH,
@@ -133,10 +135,7 @@ def build():
         for m in sorted(months, key=lambda m: (m["year"], m["month"]))
         if first <= f"{m['year']}-{m['month']:02d}" <= last
     ]
-    page(
-        "",
-        "home",
-        "Weekly research library",
+    home = dict(
         latest=latest,
         new=activity["new"],
         history=history,
@@ -145,6 +144,10 @@ def build():
         months=months,
         active_months=active_months,
     )
+    page("", "home", "Weekly research library", **home)
+    translations = json.loads(Path("web/ru.json").read_text(encoding="utf-8"))
+    page("ru/", "home", "Библиотека OSINT", ru=True,
+         tr=lambda label: translations.get(label, label), **home)
     page(
         "archive/",
         "archive",
@@ -184,7 +187,6 @@ def build():
     page("saved/", "saved", "Saved")
     page("updates/", "updates", "What’s new", **activity)
     page("about/", "about", "About")
-    page("ru/", "ru", "Библиотека OSINT")
     for idx, i in enumerate(issues):
         page(
             f"issues/{i['id']}/",

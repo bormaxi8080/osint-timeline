@@ -2,6 +2,11 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.9.1 · 2026-12-23
+
+- Center the footer language switch and support badge with consistent spacing. Use the same layout, calendar and recent issues on both homepages, with Russian navigation and a working switch back to English.
+- Check footer geometry on both pages in Chromium and WebKit. Run the browser suite in a pinned Playwright image with preinstalled system dependencies.
+
 ## 1.9.0 · 2026-12-22
 
 - Add cover status, interactive review and batch approvals. Track provenance by image digest and verify it during rights checks and Pages builds. Preserve existing reviews without inferring authorship.

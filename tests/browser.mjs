@@ -85,9 +85,42 @@ try {
           "overflow " + path,
         );
       }
+      async function checkFooter(language, destination) {
+        const link = p.locator("footer a[hreflang]");
+        assert.equal(await link.innerText(), language);
+        assert.equal(await link.getAttribute("href"), "/osint-timeline/" + destination);
+        const a = await link.boundingBox();
+        const b = await p.locator("footer .support img").boundingBox();
+        assert(a && b && b.width > 0 && b.height > 0);
+        assert(b.x - a.x - a.width >= 16, "Footer controls need a gap");
+        assert(Math.abs(a.y + a.height / 2 - b.y - b.height / 2) < 2);
+        const footer = await p.locator("footer").boundingBox();
+        assert(Math.abs(a.x + b.x + b.width - 2 * footer.x - footer.width) < 3,
+          "Center the language and support links as a group");
+        const links = await p.locator("footer .bar").boundingBox();
+        assert(links.y - b.y - b.height >= 16);
+        if (process.env.PREVIEW)
+          await p.locator("footer").screenshot({
+            path: "../footer-" + engine.name() + "-" + language + ".png",
+          });
+      }
+      await go("");
+      await p.locator("footer a[hreflang=ru]").click();
+      await p.waitForURL(base + "ru/");
+      await checkTabs();
+      await checkFooter("English", "");
+      assert.equal(await p.locator("html").getAttribute("lang"), "ru");
+      assert.equal(await p.locator("nav [aria-current]").innerText(), "Главная");
+      assert.equal(await p.locator(".gallery .card").count(), 8);
+      assert.equal(await p.locator("#home-calendar [data-period]:visible").count(), 1);
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await p.locator(".eyebrow a[hreflang=en]").click();
+      await p.waitForURL(base);
+      assert.equal(await p.locator("html").getAttribute("lang"), "en");
       const issues = JSON.parse(await readFile("_site/issues.json"));
       const latest = issues[0];
       await go("");
+      await checkFooter("Русский", "ru/");
       assert.equal(
         await p.locator(".latest").getAttribute("href"),
         "/osint-timeline/issues/" + latest.id + "/",

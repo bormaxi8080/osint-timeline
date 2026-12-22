@@ -48,8 +48,14 @@ jobs:
       - run: npm run build
       - run: python3 -I .github/check_coffee.py --site _site/index.html --site _site/ru/index.html
       - run: python -m tools.verify
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm test
+      # Match package-lock.json. The image includes both browsers and their OS libraries.
+      - name: Test the site in Chromium and WebKit
+        run: |
+          docker run --rm --init --shm-size=1g --network=none \
+            -v "$PWD/_site:/work/_site:ro" -v "$PWD/tests:/work/tests:ro" \
+            -v "$PWD/node_modules:/work/node_modules:ro" -w /work \
+            mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe \
+            node tests/browser.mjs
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

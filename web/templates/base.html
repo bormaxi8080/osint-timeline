@@ -1,8 +1,12 @@
+{% macro language_switch() %}
+{% if ru %}<a href="{{root}}" lang="en" hreflang="en">English</a>
+{% else %}<a href="{{root}}ru/" lang="ru" hreflang="ru">Русский</a>{% endif %}
+{% endmacro %}
 <!doctype html>
-<html lang="{{ 'ru' if path=='ru/' else 'en' }}"><head>
+<html lang="{{ 'ru' if ru else 'en' }}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ title }} · OSINTech Timeline</title>
-<meta name="description" content="Weekly OSINT research, tools, investigations and services curated by Maxim Marshak since 2023.">
+<meta name="description" content="{{tr('Weekly OSINT research, tools, investigations and services curated by Maxim Marshak since 2023.')}}">
 <link rel="canonical" href="{{base}}{{path}}">
 <meta property="og:image" content="{{base}}{% if i is defined %}covers/{{i.id}}.webp{% else %}assets/preview.png{% endif %}">
 <link rel="alternate" type="application/rss+xml" title="OSINTech Timeline" href="{{root}}rss.xml">
@@ -10,14 +14,19 @@
 <link rel="stylesheet" href="{{root}}assets/style.css?v={{version}}">
 <script src="{{root}}assets/app.js?v={{version}}" defer></script>
 </head><body data-root="{{root}}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{tr('Skip to content')}}</a>
 <header><div class="wrap bar">
-<a class="brand" href="{{root}}"><i></i>OSINTech <span>/ Timeline</span></a>
+<a class="brand" href="{{root}}{{ 'ru/' if ru else '' }}"><i></i>OSINTech <span>/ Timeline</span></a>
 <a class="os-coffee" href="https://buymeacoffee.com/osintech" target="_blank" rel="noopener noreferrer"><img src="{{root}}assets/buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee"></a>
 <nav>{% for url,name in [('', 'Latest'),('archive/','Archive'),('search/','Search'),('resources/','Resources'),('collections/','Collections'),('archive/?view=calendar','Calendar'),('analytics/','Analytics'),('saved/','Saved'),('about/','About')] %}
-<a href="{{root}}{{url}}" {% if path==url %}aria-current="page"{% endif %}>{{name}}</a>{% endfor %}</nav>
-<button id="theme" title="Switch theme" aria-label="Switch theme">◐</button></div></header>
+{% set target = 'ru/' if ru and not url else url %}
+<a href="{{root}}{{target}}" {% if path==target %}aria-current="page"{% endif %}>{{tr(name)}}</a>{% endfor %}</nav>
+<button id="theme" title="{{tr('Switch theme')}}" aria-label="{{tr('Switch theme')}}">◐</button></div></header>
 <main id="main" class="wrap">{% block content %}{% endblock %}</main>
-<footer class="wrap"><a href="{{root}}ru/" lang="ru">Русский</a><a class="os-coffee support" href="https://buymeacoffee.com/osintech" target="_blank" rel="noopener noreferrer"><img src="{{root}}assets/buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee"></a>
-<div class="bar"><a href="https://bormaxi8080.github.io/bormaxi8080/">Maxim Marshak ↗</a><a href="https://osintech.substack.com/">Substack ↗</a><a href="https://bormaxi8080.github.io/bormaxi8080/#editorial-policy">Editorial policy ↗</a><a href="{{root}}health/">Source health</a><a href="{{root}}updates/">What’s new</a><a href="{{root}}about/#downloads">Feeds &amp; exports</a><a href="{{root}}rss.xml">RSS</a><a href="{{github}}">GitHub ↗</a><a href="{{github}}/blob/main/CHANGELOG.md">v{{version}}</a></div></footer>
+<footer class="wrap">
+<div class="footer-actions">
+{{language_switch()}}
+<a class="os-coffee support" href="https://buymeacoffee.com/osintech" target="_blank" rel="noopener noreferrer"><img src="{{root}}assets/buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee"></a>
+</div>
+<div class="bar"><a href="https://bormaxi8080.github.io/bormaxi8080/">{{tr('Maxim Marshak ↗')}}</a><a href="https://osintech.substack.com/">Substack ↗</a><a href="https://bormaxi8080.github.io/bormaxi8080/#editorial-policy">{{tr('Editorial policy ↗')}}</a><a href="{{root}}health/">{{tr('Source health')}}</a><a href="{{root}}updates/">{{tr('What’s new')}}</a><a href="{{root}}about/#downloads">{{tr('Feeds & exports')}}</a><a href="{{root}}rss.xml">RSS</a><a href="{{github}}">GitHub ↗</a><a href="{{github}}/blob/main/CHANGELOG.md">v{{version}}</a></div></footer>
 </body></html>

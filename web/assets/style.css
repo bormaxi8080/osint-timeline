@@ -480,6 +480,19 @@ blockquote {
 a.os-coffee { display:inline-flex; align-items:center; justify-content:center; min-height:44px; max-width:100%; border-radius:8px }
 a.os-coffee img { display:block; width:170px; max-width:100%; height:auto; border-radius:8px }
 a.os-coffee:focus-visible { outline:3px solid currentColor; outline-offset:3px }
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 24px;
+  padding-bottom: 20px;
+}
+.footer-actions a[hreflang] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--os-touch);
+}
 footer .bar {
   padding-block: 25px;
   border-top: 1px solid var(--line);
