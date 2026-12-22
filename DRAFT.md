@@ -183,3 +183,9 @@ https://github.com/espressif/esp-drone
 smet.cz. Newly registered domains feed, updated several times a day. A free list of domain names we see across 1,477 effective TLDs:
 
 https://smet.cz/nrd/
+
+OSINT Atlas. Partly free online tool. Subject Search (email, phone, username), Public records search, OSINT resources lists, OPSEC guides:
+
+
+
+----
