@@ -31,6 +31,7 @@ jobs:
         with:
           node-version: 22
       - run: python -m pip install -r scripts/requirements.txt
+      - run: python3 -I .github/check_rights.py
       - run: python -m pytest -q
       - run: python scripts/validate_repository.py --check-images
       - run: npm ci --ignore-scripts

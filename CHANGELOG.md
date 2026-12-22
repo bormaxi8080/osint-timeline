@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.8.2 · 2026-12-22
+
+- Recognize byte-identical renames and swaps among numbered covers. Check pending cover rights before publishing the matching issue on Pages.
+
 ## 1.8.1 · 2026-12-21
 
 - Add the OSINTech Yellow badge to the shared library header and both READMEs. Check the built links before publishing.
