@@ -26,7 +26,7 @@ BRAND = (
     "mark-on-dark.svg",
     "mark-on-light.svg",
     "favicon.png",
-    "support.png",
+    "buy-me-a-coffee.svg",
     "preview.png",
 )
 ASSETS = ("app.js", "style.css", "search.js")

@@ -1,5 +1,7 @@
 # OSINTech Timeline
 
+[![Buy Me a Coffee](data/brand/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
+
 [Библиотека](https://bormaxi8080.github.io/osint-timeline/ru/) · [English](README.md)
 
 Еженедельные подборки Максима Маршака для журналистов, аналитиков и исследователей. Архив ведётся с 2023 года.

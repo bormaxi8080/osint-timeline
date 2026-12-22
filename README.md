@@ -1,5 +1,7 @@
 # OSINTech's Timeline
 
+[![Buy Me a Coffee](data/brand/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
+
 [Русский](README.ru.md) · OSINTech · [Browse by year](https://bormaxi8080.github.io/osint-timeline/archive/) · [Explore collections](https://bormaxi8080.github.io/osint-timeline/collections/)
 
 [Editorial policy](https://github.com/bormaxi8080/bormaxi8080/blob/main/EDITORIAL_POLICY.md) · [Interactive library](https://bormaxi8080.github.io/osint-timeline/) · [Calendar](https://bormaxi8080.github.io/osint-timeline/archive/?view=calendar) · [Changelog](CHANGELOG.md) · [Roadmap](TODO.md) · [Publishing guide](LIBRARY.md) · [Search](https://bormaxi8080.github.io/osint-timeline/search/) · [Feeds & personal exports](https://bormaxi8080.github.io/osint-timeline/about/#downloads)
@@ -48,12 +50,6 @@ Explore **11 thematic collections** of tools, articles, and guides from the time
 
 If this timeline saves you time, it’s doing its job.  
 Free to read. Manually curated. Minimal noise.
-
-----
-
-## 📌 Support the Timeline
-
-[![Buy Me a Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/osintech)
 
 ----
 
