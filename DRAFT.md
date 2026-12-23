@@ -77,6 +77,10 @@ https://coalitioncyber.com/from-guidance-to-proof-osint-standards
 ----
 ## 🌍 Imagery and Company Data
 
+Chief Index. Explore CEO pay, tenure and shareholder returns across public companies using SEC filings and market data. 37,784 tenures, 45,722 US public issuers:
+
+https://chiefindex.com/
+
 OpenCheck. Customer due diligence checks powered by the Legal Entity Identifier, open corporate data and open standards including the Beneficial Ownership Data Standard:
 
 https://github.com/StephenAbbott/opencheck
@@ -214,12 +218,16 @@ https://github.com/hridaya423/kelvin
 
 ## 🚨 From CyberDetective
 
+OSINT Atlas. Partly free online tool. Subject Search (email, phone, username), Public records search, OSINT resources lists, OPSEC guides:
+
+https://www.osintatlas.io/
+
+ScanMalware. Free online tool. Enter a URL to get a detailed report on security risks associated with the page’s content and domain. You can also search by keywords for security reports on various websites created by other users:
+
+https://scanmalware.com/
+
 smet.cz. Newly registered domains feed, updated several times a day. A free list of domain names we see across 1,477 effective TLDs:
 
 https://smet.cz/nrd/
-
-OSINT Atlas. Partly free online tool. Subject Search (email, phone, username), Public records search, OSINT resources lists, OPSEC guides:
-
-
 
 ----
