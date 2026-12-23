@@ -25,7 +25,11 @@ def apply_navigation(html, path, site_url, translations=None):
     doc = BeautifulSoup(html, "html.parser")
     root = urlsplit(site_url).path
     if translations and path.startswith("ru/collections/"):
-        # Keep the curated table contents and translate the interface around them.
+        for row in doc.select(".collection tr[data-source]"):
+            for node in row.select("td")[1:]:
+                for part in node.find_all(string=True, recursive=False):
+                    if part in translations:
+                        part.replace_with(translations[part])
         for cell in doc.select(
             ".collection th, .collection h1, .collection h2, .collection > p, "
             ".collection a[href^='#'], .collection a[href^='/'][href*='/resources/']"

@@ -53,5 +53,10 @@
     "label": "AI, Prompts & Agents",
     "file": "AI_PROMPTS_AGENTS_RESOURCES.md",
     "pattern": "ai|llms?|gpt|chatgpt|claude|transformers|machine learning|prompts?|agents?"
+  },
+  "datascience": {
+    "label": "Data Science",
+    "file": "DATA_SCIENCE_RESOURCES.md",
+    "pattern": "data science|data analysis|data cleaning|entity resolution|record linkage|data visuali[sz]ation|duckdb|openrefine|splink|polars|jupyterlab|scikit-learn|gephi|kepler[.]gl|qgis|networkx|neo4j|clickhouse|parquet|metabase"
   }
 }

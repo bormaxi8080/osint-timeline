@@ -49,6 +49,11 @@ def collections(issues, resources, root):
         rows = doc.select("tbody tr")
         for row in rows:
             first, _, last = row.find_all("td")
+            if key == "datascience":
+                row["data-source"] = (
+                    "example" if last.get_text().startswith("Example ")
+                    else "issue" if last.find("a") else "editorial"
+                )
             if not last.find("a") and re.fullmatch(r"[\d,\s]+", last.text):
                 nums = re.findall(r"\d+", last.text)
                 last.clear()

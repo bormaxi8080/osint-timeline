@@ -163,24 +163,39 @@ if ($("#editions")) {
 }
 
 const tableFilter = $("#table-filter");
-tableFilter?.addEventListener("input", (e) => {
+const sourceFilter = $("#source-filter");
+function filterCollection() {
   const url = new URL(location.href);
   if (tableFilter.value) url.searchParams.set("filter", tableFilter.value);
   else url.searchParams.delete("filter");
+  const source = sourceFilter?.value;
+  if (source) url.searchParams.set("source", source);
+  else if (sourceFilter) url.searchParams.delete("source");
   history.replaceState(null, "", url);
   syncLanguageLinks();
-  const term = e.target.value.trim().toLowerCase();
+  const term = tableFilter.value.trim().toLowerCase();
   let n = 0;
   for (const row of all("tbody tr")) {
-    row.hidden = !row.textContent.toLowerCase().includes(term);
+    row.hidden = !row.textContent.toLowerCase().includes(term) ||
+      Boolean(source && row.dataset.source !== source);
     if (!row.hidden) n++;
   }
   $("#matches").textContent = ru ? "Найдено записей: " + n : n + " matching entries";
-});
-
-if (tableFilter && params.has("filter")) {
-  tableFilter.value = params.get("filter");
-  tableFilter.dispatchEvent(new Event("input"));
+  if (sourceFilter) {
+    all(".collection table").forEach((table, i) => {
+      const empty = !table.querySelector("tbody tr:not([hidden])");
+      table.hidden = empty;
+      $("#section-" + i).hidden = empty;
+      $('.collection a[href="#section-' + i + '"]').closest("li").hidden = empty;
+    });
+  }
+}
+tableFilter?.addEventListener("input", filterCollection);
+sourceFilter?.addEventListener("change", filterCollection);
+if (tableFilter && (params.has("filter") || sourceFilter)) {
+  tableFilter.value = params.get("filter") || "";
+  if (sourceFilter) sourceFilter.value = params.get("source") || "";
+  filterCollection();
 }
 
 for (const a of all(".chart a")) {

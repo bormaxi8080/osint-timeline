@@ -302,7 +302,22 @@ try {
       await go("health/");
       assert((await p.locator(".box").count()) >= 3);
       await go("collections/");
-      assert.equal(await p.locator(".grid a").count(), 11);
+      assert.equal(await p.locator(".grid a").count(), 12);
+      for (const prefix of ["", "ru/"]) {
+        await go(prefix + "collections/datascience/");
+        assert.equal(await p.locator("tbody tr").count(), 83);
+        assert.equal(await p.locator(".collection table").count(), 11);
+        await p.selectOption("#source-filter", "example");
+        assert.equal(await p.locator("tbody tr:visible").count(), 11);
+        await p.selectOption("#source-filter", "issue");
+        assert.equal(await p.locator("tbody tr:visible").count(), 7);
+        await p.fill("#table-filter", "OpenRefine");
+        assert.equal(await p.locator("tbody tr:visible").count(), 1);
+        assert.match(await p.locator("tbody tr:visible td").nth(1).innerText(),
+          prefix ? /написания/ : /spelling/);
+        const switchUrl = await p.locator("a[hreflang]").first().getAttribute("href");
+        assert(switchUrl.includes("source=issue") && switchUrl.includes("filter=OpenRefine"));
+      }
       await go("collections/telegram/");
       await p.fill("#table-filter", "TGStat");
       assert(await p.locator("tbody tr:visible").count());

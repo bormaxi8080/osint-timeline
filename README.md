@@ -23,7 +23,7 @@ Only things you can **open, verify, and actually use**.
 
 ## 📚 Browse Resources by Topic
 
-Explore **11 thematic collections** of tools, articles, and guides from the timelines, organized by task with source references.
+Explore **12 thematic collections** organized by task. Data Science also includes editorial recommendations alongside links to the weekly issues.
 
 | Collection | Topics covered |
 |---|---|
@@ -38,6 +38,7 @@ Explore **11 thematic collections** of tools, articles, and guides from the time
 | [Job Search & Application Automation](data/resources/JOB_SEARCH_RESOURCES.md) | Job aggregators, application workflows, resumes, portfolios, and career guides. |
 | [Browsers, Scraping & Multi-Account Work](data/resources/BROWSER_SCRAPING_RESOURCES.md) | Crawlers, parsers, browser automation, fingerprinting, profiles, and proxies. |
 | [AI, Prompts & Agents](data/resources/AI_PROMPTS_AGENTS_RESOURCES.md) | Prompt engineering, agent frameworks, MCP, coding assistants, RAG, and model infrastructure. |
+| [Data Science](data/resources/DATA_SCIENCE_RESOURCES.md) | Cleaning and linking records, statistical analysis, graphs, maps and reproducible reports. |
 
 ![alt text](data/logo.png)
 
