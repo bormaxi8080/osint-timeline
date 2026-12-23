@@ -1,17 +1,18 @@
 {% extends "base.html" %}{% block content %}
 <div class="bar"><a href="{{root}}collections/">{{tr('← Collections')}}</a><button class="save" data-label="{% if ru %}Подборка · {{title}}{% else %}{{title}} collection{% endif %}">{{tr('Save collection')}}</button><a href="{{github}}/blob/main/data/resources/{{c.file}}">{{tr('Original table ↗')}}</a></div>
 <div {% if not ru %}data-pagefind-body{% endif %} class="collection">
+{% if c.key == 'datascience' %}<div class="collection-filters">{% endif %}
 <input type="search" id="table-filter" placeholder="{% if ru %}Фильтр по записям ({{c.count}}){% else %}Filter {{c.count}} entries{% endif %}" aria-label="{{tr('Filter collection')}}">
 {% if c.key == 'datascience' %}
-<label>{{tr('Source type')}}
-<select id="source-filter">
+<select id="source-filter" aria-label="{{tr('Source type')}}">
 <option value="">{{tr('All sources')}}</option>
 <option value="issue">{{tr('Direct mentions')}}</option>
 <option value="example">{{tr('Examples')}}</option>
 <option value="editorial">{{tr('Editorial recommendations')}}</option>
-</select></label>
+</select>
 {% endif %}
 <span id="matches" role="status"></span>
+{% if c.key == 'datascience' %}</div>{% endif %}
 {{c.html|safe}}</div>
 <h2>{{tr('More from the archive')}}</h2>
 <a href="{{root}}resources/?topic={{c.key}}">{{tr('Explore automatically matched resources →')}}</a>

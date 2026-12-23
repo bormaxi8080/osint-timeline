@@ -681,6 +681,25 @@ footer .bar {
 .collection th:last-child {
   width: 18%;
 }
+.collection-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block: 18px;
+}
+.collection-filters input {
+  margin: 0;
+  flex: 1 1 280px;
+}
+@media (max-width: 720px) {
+  .collection-filters > * {
+    width: 100%;
+  }
+  .collection .collection-filters ~ table th:last-child {
+    width: 26%;
+  }
+}
 .collection h2 {
   margin-top: 36px;
 }

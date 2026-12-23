@@ -2,6 +2,10 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.11.0 · 2026-12-23
+
+- Add the Data Science collection with 83 resources in 11 sections, English and Russian descriptions, and filters for direct mentions, examples and editorial recommendations. Preserve the filters when switching languages.
+
 ## 1.10.0 · 2026-12-23
 
 - Add Russian versions of all library pages. Keep the current page, filters and entry anchor when switching languages. Share bookmarks, source material and search indexes across languages.
