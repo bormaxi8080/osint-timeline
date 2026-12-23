@@ -162,13 +162,25 @@ Web Agent Testers. AI testers use your website like real people, on desktop and 
 
 https://github.com/pierridotite/web-agent-testers
 
+md2html. Your AI writes docs - md2html turns them into pages people actually read. A portable skill for Claude Code / Codex / Antigravity that converts long-form Markdown (plans, specs, system designs, RFCs, runbooks, postmortems, brainstorms) into self-contained HTML with Mermaid, timelines, callouts, TOC. Multi-language:
+
+https://github.com/haidang1810/md2html
+
 ----
 
 ## 🐧 Linux & DevOps
 
+PlainApp is an open-source app that lets you securely manage your phone from a web browser. Access files, media, contacts, SMS, calls, and more through a simple, easy-to-use interface on your desktop:
+
+https://github.com/plainhub/plain-app
+
 Mole. Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps:
 
 https://mole.fit/
+
+Fresher. Free, open-source macOS disk cleaner made for developers' Macs. Explains every gigabyte in plain English with a danger level, never sends your data anywhere, and removes nothing you have not confirmed:
+
+https://github.com/AlexSergey/fresher
 
 ----
 
