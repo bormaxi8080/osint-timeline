@@ -52,6 +52,10 @@ https://bormaxi8080.github.io/dow-ufo-archive/
 
 GitHub: https://github.com/bormaxi8080/dow-ufo-archive
 
+Dynamic World. A near realtime land cover dataset for our constantly changing planet:
+
+https://dynamicworld.app/
+
 OSINT Insights: Free guides by OSINT Combine. Communicating What Matters: Translating Intelligence Insight into Decision Advantage. Decision Advantage with OSINT. Making Smart Selections in Training and Tooling. Managing AI Integration in OSINT. Secure & Resilient: Setting OSINT Teams Up for Success Governance, Compliance & Policy Considerations. Building an Enduring OSINT Capability. A Framework for Evaluation of AI Outputs. Citing AI used in OSINT Workflows. Strengthening Critical Infrastructure Risk Management Across Europe with Open-Source Information. Strengthening Critical Infrastructure Risk Management Across Australia with Open-Source Information:
 
 https://www.osintcombine.com/resources?_post_type=guide
@@ -100,6 +104,10 @@ Madify. Lightweight web browser for Windows 10 and 11, written in Rust. Under 1 
 
 https://github.com/madriztra/Madify
 
+Presence.sh. A free OSINT search tool that checks a username, email, name, company or phone across 1,476 sites and pulls the name, bio, picture and links from each profile it finds:
+
+https://presence.sh/
+
 AI Agent Attack Signatures. Traffic signatures and detection methodology for AI-powered penetration-testing agents. Audited 65 frameworks; only 10 leave an attributable fingerprint on the target side:
 
 https://github.com/Raven-Gt/ai-agent-attack-signatures
@@ -145,6 +153,10 @@ https://github.com/garrytan/gbrain
 Cube Core is open-source semantic layer for AI, BI and embedded analytics:
 
 https://github.com/cube-js/cube
+
+YouTube Agent Skill. Eleven Claude skills that run a YouTube channel: scripts off 21 hook formulas with a scored hook, title and thumbnail linted as one pairing, an edit decision list from your transcript, a retention reader that finds where viewers actually leave, a Shorts cutter, and a virality engine. Free, MIT:
+
+https://github.com/Jakeschincariol/youtube-agent-skill
 
 EveryInfra SEO Skills. Free global SEO/GEO skill for Claude Code, Codex & 10 agent hosts — 18 market portals, 56 stdlib scripts, 672 golden tests, self-update intel loop, monitoring daemon, CI gates. Multilingual GEO, pSEO, CWV, penalty recovery:
 
