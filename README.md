@@ -56,6 +56,8 @@ Free to read. Manually curated. Minimal noise.
 
 ## 📌 Timelines
 
+[OSINTech's Timeline (194) - 24.12.2026](./data/timelines/osintech-timeline_194_24.12.2026.md)
+
 [OSINTech's Timeline (193) - 17.12.2026](./data/timelines/osintech-timeline_193_17.12.2026.md)
 
 [OSINTech's Timeline (192) - 10.12.2026](./data/timelines/osintech-timeline_192_10.12.2026.md)
@@ -64,10 +66,10 @@ Free to read. Manually curated. Minimal noise.
 
 [OSINTech's Timeline (190) - 26.11.2026](./data/timelines/osintech-timeline_190_26.11.2026.md)
 
-[OSINTech's Timeline (189) - 19.11.2026](./data/timelines/osintech-timeline_189_19.11.2026.md)
-
 <details>
 <summary>See more</summary>
+
+[OSINTech's Timeline (189) - 19.11.2026](./data/timelines/osintech-timeline_189_19.11.2026.md)
 
 [OSINTech's Timeline (188) - 12.11.2026](./data/timelines/osintech-timeline_188_12.11.2026.md)
 
