@@ -46,6 +46,17 @@ Start with **1.11 Data quality**, followed by **1.12 Editorial Intelligence**. V
 - [ ] Show link health and offer an optional URL check using the source monitor policy. Keep the rest of the review usable offline.
 - [ ] Keep confidential drafts outside Git. Never send draft text to Pages or external models. Test that drafts and reports stay out of Git, Pages and CI artifacts.
 
+#### Incoming resource suggestions from issues and pull requests
+
+- [ ] Count similar public issues and pull requests from the submitter over a stated time window. Show timestamps and the number of distinct repositories.
+- [ ] Find repeated URLs and near-identical proposals across repositories. Link to representative submissions for comparison.
+- [ ] Check whether the submitter owns, maintains or promotes the suggested resource. Cite public evidence and mark uncertain affiliations as unconfirmed.
+- [ ] Check domain reputation against public threat reports. Record sources and dates, and distinguish unknown reputation from a confirmed threat.
+- [ ] Inspect external links, redirect chains and final destinations for unexpected domains or downloads without executing submitted code or files.
+- [ ] Flag possible promotional campaigns using submission timing, repeated wording and shared destinations. Show the evidence and assess malware risk separately.
+- [ ] Maintain a local list of declined sources with the URL, decision date and reason. Flag repeat submissions for reconsideration and keep the list out of Git and Pages.
+- [ ] Require explicit editorial approval before publishing any suggested resource. Review relevance, source credibility and reproducibility, and record the decision locally.
+
 ### 1.13 · Resource Intelligence
 
 - [x] Show first and last mention dates, counts and historical descriptions with links to the issue, entry and original URL.
