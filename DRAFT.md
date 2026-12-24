@@ -69,13 +69,28 @@ https://coalitioncyber.com/from-guidance-to-proof-osint-standards
 ----
 ## 🤖 Universal Search & AI
 
+AI-DLC - one core, many harnesses. AI-Driven Life Cycle (AI-DLC) adaptive workflow steering rules for AI coding agents:
 
+https://github.com/awslabs/aidlc-workflows
 
 ----
-
 ## 👨‍💻 Software Development & APIs
 
+Omamobile. An independent community project running Omarchy on phones. Arch Linux ARM, Hyprland and Omarchy on a mainline kernel (work in progress):
 
+https://github.com/omamobile/omamobile
+
+Gickup is a tool that allows you to clone/mirror repositories from one host to another. This is useful if you want to have a backup of your repositories on another host or on a local server:
+
+https://github.com/cooperspencer/gickup
+
+GitHub Backup. Automatically backup your GitHub repositories to your local machine. This tool is designed to automatically pull the list of GitHub repositories from one, or more, GitHub organizations and clone (or fetch) them to your local machine. It is designed to be run as part of a scheduled backup process with the ultimate goal of ensuring that you have a local copy of all of your GitHub repositories should the unthinkable happen:
+
+https://github.com/SierraSoftworks/github-backup
+
+git-sync. A simple tool to backup and sync your git repositories:
+
+https://github.com/AkashRajpurohit/git-sync
 
 ----
 ## 🐧 Linux & DevOps
