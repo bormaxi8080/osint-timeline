@@ -95,7 +95,9 @@ https://github.com/AkashRajpurohit/git-sync
 ----
 ## 🐧 Linux & DevOps
 
+Netviz. A browser-based app for designing network architectures visually:
 
+https://github.com/ShadowArcanist/netviz
 
 ----
 ## 🔌 Hardware & Devices
