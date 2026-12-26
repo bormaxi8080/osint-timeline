@@ -19,8 +19,8 @@ from .parse_issues import TOPICS, catalog, parse
 from .sources import health, substack
 
 OUT = Path("_site")
-ROOT = "/osint-timeline/"
-BASE = "https://bormaxi8080.github.io" + ROOT
+ROOT = "/"
+BASE = "https://timeline.osintech.dev" + ROOT
 GH = "https://github.com/" + REPO
 BRAND = (
     "mark-on-dark.svg",
