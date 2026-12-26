@@ -13,5 +13,5 @@ unused_image_exclude_prefixes = ["data/composed/"]
 # [[exceptions]]
 # code = "E002"
 # source = "README.md"
-# target = "img/example.png"
+# target = "data/img/example.png"
 # reason = "Documented legacy issue"
