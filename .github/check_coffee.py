@@ -45,8 +45,8 @@ class Header(HTMLParser):
                 raw = base64.b64decode(src.split(",", 1)[1], validate=True)
             else:
                 # The library serves all pages below the same Pages project prefix.
-                if src.startswith("/osint-timeline/"):
-                    raw = (PUBLISH / src.removeprefix("/osint-timeline/")).read_bytes()
+                if src.startswith("/assets/"):
+                    raw = (PUBLISH / src.removeprefix("/")).read_bytes()
                 else:
                     raw = (self.root / src).read_bytes()
             if a.get("alt") == LABEL and hashlib.sha256(raw).hexdigest() in BADGES:
