@@ -6,10 +6,10 @@ import { extname, resolve } from "node:path";
 
 const server = createServer(async (req, res) => {
   let path = new URL(req.url, "http://localhost").pathname;
-  if (!path.startsWith("/osint-timeline/")) return res.writeHead(404).end();
+  if (!path.startsWith("/")) return res.writeHead(404).end();
   let file = resolve(
     "_site",
-    path.slice("/osint-timeline/".length) +
+    path.slice("/".length) +
       (path.endsWith("/") ? "index.html" : ""),
   );
   try {
@@ -33,7 +33,7 @@ const server = createServer(async (req, res) => {
   }
 });
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
-const base = "http://127.0.0.1:" + server.address().port + "/osint-timeline/";
+const base = "http://127.0.0.1:" + server.address().port + "/";
 try {
   for (let engine of [chromium, webkit]) {
     const browser = await engine.launch(
@@ -88,7 +88,7 @@ try {
       async function checkFooter(language, destination) {
         const link = p.locator("footer a[hreflang]");
         assert.equal(await link.innerText(), language);
-        assert.equal(await link.getAttribute("href"), "/osint-timeline/" + destination);
+        assert.equal(await link.getAttribute("href"), "/" + destination);
         const a = await link.boundingBox();
         const b = await p.locator("footer .support img").boundingBox();
         assert(a && b && b.width > 0 && b.height > 0);
@@ -123,14 +123,14 @@ try {
       await checkFooter("Русский", "ru/");
       assert.equal(
         await p.locator(".latest").getAttribute("href"),
-        "/osint-timeline/issues/" + latest.id + "/",
+        "/issues/" + latest.id + "/",
       );
       const recent = p.locator(".split .gallery .card");
       assert.deepEqual(
         await recent.evaluateAll((cards) => cards.map((card) => card.pathname)),
         issues
           .slice(1, 9)
-          .map(({ id }) => "/osint-timeline/issues/" + id + "/"),
+          .map(({ id }) => "/issues/" + id + "/"),
       );
       const columns = engine === webkit ? 2 : 4;
       const rows = await recent.evaluateAll((cards) =>
@@ -165,11 +165,11 @@ try {
         await p
           .locator('#home-calendar a[aria-label^="2024-02-29"]')
           .getAttribute("href"),
-        "/osint-timeline/issues/47/",
+        "/issues/47/",
       );
       assert.equal(
         await p.locator("#calendar-link").getAttribute("href"),
-        "/osint-timeline/archive/?view=calendar&year=2024&month=02",
+        "/archive/?view=calendar&year=2024&month=02",
       );
 
       // Open a real tab, but intercept the destination in CI.
@@ -249,7 +249,7 @@ try {
       assert(
         (
           await p.locator("#fulltext a").first().getAttribute("href")
-        ).startsWith("/osint-timeline/"),
+        ).startsWith("/"),
       );
       await go("search/?q=%22Detect+file+content+types%22+%2347");
       await p
@@ -372,7 +372,7 @@ try {
       await p.reload();
       assert.equal(await p.locator("#year").inputValue(), "2024");
       assert.equal(await p.locator("footer [hreflang=en]").getAttribute("href"),
-        "/osint-timeline/archive/?view=calendar&year=2024&month=02");
+        "/archive/?view=calendar&year=2024&month=02");
       await p.click('#months a[aria-label^="2024-02-29"]');
       await p.waitForURL(ruBase + "issues/47/");
       assert.equal(await p.locator("#focus").innerText(), "Режим чтения");
@@ -380,7 +380,7 @@ try {
       await p.waitForSelector("#fulltext summary");
       await p.waitForSelector("#results .box p:not(:empty)");
       assert.match(await p.locator("#results-count").innerText(), /Совпадений/);
-      assert((await p.locator("#fulltext a").first().getAttribute("href")).startsWith("/osint-timeline/ru/"));
+      assert((await p.locator("#fulltext a").first().getAttribute("href")).startsWith("/ru/"));
       await p.click("footer a[hreflang=en]");
       await p.waitForURL(base + "search/?q=Magika");
       await p.waitForSelector("#fulltext summary");
@@ -395,7 +395,7 @@ try {
       await go("ru/saved/");
       assert.equal(await p.locator("#saved a").count(), 3);
       assert(await p.locator("#saved a").evaluateAll((links) =>
-        links.every((a) => a.pathname.startsWith("/osint-timeline/ru/"))));
+        links.every((a) => a.pathname.startsWith("/ru/"))));
       await go("ru/collections/telegram/");
       assert.match(await p.locator(".collection h1").innerText(), /инструменты/);
       await p.fill("#table-filter", "TGStat");
