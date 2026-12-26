@@ -39,8 +39,8 @@ def test_timeline_links(href):
     "https://www.linkedin.com/in/osintech/",
     "//buymeacoffee.com/osintech",
     "https://osintech.dev/",
-    "https://bormaxi8080.github.io/osint-timeline-other/",
-    "https://bormaxi8080.github.io.example.org/",
+    "https://pages.example.org/osint-timeline-other/",
+    "https://pages.example.org.example.org/",
     "https://timeline.osintech.dev.example.org/",
 ])
 def test_other_destinations(href):
@@ -64,6 +64,6 @@ def test_policy_preserves_link_details_and_downloads():
 
 
 def test_project_subpath_boundary():
-    base = "https://bormaxi8080.github.io/osint-timeline/"
+    base = "https://pages.example.org/osint-timeline/"
     for link in ("/bormaxi8080/", "../../../another-project/"):
         assert is_external(link, base + "issues/192/", base)

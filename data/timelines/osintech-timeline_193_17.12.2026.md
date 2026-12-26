@@ -8,7 +8,7 @@
 
 Explore the full archive since 2023, search thousands of curated resources, and browse collections by topic.
 
-🔗 https://bormaxi8080.github.io/osint-timeline/
+🔗 https://timeline.osintech.dev/
 
 Every week, I manually curate tools, research, and services that are genuinely useful for OSINT, digital investigations, security research, and adjacent fields.
 
@@ -64,7 +64,7 @@ For sponsorship inquiries, contact @OSINTech. I choose editorial recommendations
 
 **Browser Catalog. Browsers & Antidetect.** An English field interactive guide to browser fingerprinting, antidetect claims, automation and reliable web extraction. Includes research notes, product comparisons and reproducible examples:
 
-🔗 https://bormaxi8080.github.io/browsers-antidetect/#catalog
+🔗 https://browsers.osintech.dev/#catalog
 
 GitHub: https://github.com/bormaxi8080/browsers-antidetect
 
@@ -228,6 +228,6 @@ Free to read. Manually curated. Minimal noise.
 
 I select these resources by hand. When I test a tool, I describe what I tried. A listing carries no security guarantee. Use these materials responsibly and respect privacy.
 
-[Editorial policy](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
+[Editorial policy](https://osintech.dev/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
 
 Please include the issue number and the item in question. Keep sensitive details out of public comments.

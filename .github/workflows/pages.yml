@@ -38,9 +38,9 @@ jobs:
       - name: Load optional public metadata
         if: github.event_name != 'pull_request'
         run: |
-          curl -fsS --max-time 15 https://bormaxi8080.github.io/osint-timeline/health.json -o reports/health.json || true
-          curl -fsS --max-time 15 https://bormaxi8080.github.io/osint-timeline/changes.json -o reports/previous.json || true
-          curl -fsS --max-time 15 https://bormaxi8080.github.io/osint-timeline/substack.json -o reports/prior-posts.json || true
+          curl -fsS --max-time 15 https://timeline.osintech.dev/health.json -o reports/health.json || true
+          curl -fsS --max-time 15 https://timeline.osintech.dev/changes.json -o reports/previous.json || true
+          curl -fsS --max-time 15 https://timeline.osintech.dev/substack.json -o reports/prior-posts.json || true
           curl -fsS --max-time 15 https://osintech.substack.com/feed -o reports/substack.xml || true
       - name: Refresh scheduled sample
         if: inputs.monitor

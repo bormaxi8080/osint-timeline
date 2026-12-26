@@ -2,9 +2,9 @@
 
 [![Buy Me a Coffee](data/brand/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
 
-[Русский](README.ru.md) · OSINTech · [Browse by year](https://bormaxi8080.github.io/osint-timeline/archive/) · [Explore collections](https://bormaxi8080.github.io/osint-timeline/collections/)
+[Русский](README.ru.md) · OSINTech · [Browse by year](https://timeline.osintech.dev/archive/) · [Explore collections](https://timeline.osintech.dev/collections/)
 
-[Editorial policy](https://github.com/bormaxi8080/bormaxi8080/blob/main/EDITORIAL_POLICY.md) · [Interactive library](https://bormaxi8080.github.io/osint-timeline/) · [Calendar](https://bormaxi8080.github.io/osint-timeline/archive/?view=calendar) · [Changelog](CHANGELOG.md) · [Roadmap](TODO.md) · [Publishing guide](LIBRARY.md) · [Search](https://bormaxi8080.github.io/osint-timeline/search/) · [Feeds & personal exports](https://bormaxi8080.github.io/osint-timeline/about/#downloads)
+[Editorial policy](https://github.com/bormaxi8080/bormaxi8080/blob/main/EDITORIAL_POLICY.md) · [Interactive library](https://timeline.osintech.dev/) · [Calendar](https://timeline.osintech.dev/archive/?view=calendar) · [Changelog](CHANGELOG.md) · [Roadmap](TODO.md) · [Publishing guide](LIBRARY.md) · [Search](https://timeline.osintech.dev/search/) · [Feeds & personal exports](https://timeline.osintech.dev/about/#downloads)
 
 [![Repository Integrity](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml/badge.svg)](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml)
 
@@ -17,7 +17,7 @@ Only things you can **open, verify, and actually use**.
 
 **Sponsored project** marks a paid placement. **Unpaid collaboration** means I agreed to feature a project without payment for placement. **Community spotlight** is an independent editorial choice. **My project** identifies tools I helped build.
 
-[How I check my work and correct mistakes](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy)
+[How I check my work and correct mistakes](https://osintech.dev/#editorial-policy)
 
 [Link audit for 10 December 2026](reports/LINK_AUDIT_2026-12-10.md) · [Unconfirmed URLs](reports/LINK_AUDIT_2026-12-10.md#unconfirmed-external-urls) · [Confirmed broken links](reports/LINK_AUDIT_2026-12-10.md#confirmed-broken-links)
 
@@ -498,7 +498,7 @@ Free to read. Manually curated. Minimal noise.
 
 I select these resources by hand. When I test a tool, I describe what I tried. A listing carries no security guarantee. Use these materials responsibly and respect privacy.
 
-[Editorial policy](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
+[Editorial policy](https://osintech.dev/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
 
 Please include the issue number and the item in question. Keep sensitive details out of public comments.
 

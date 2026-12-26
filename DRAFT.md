@@ -42,13 +42,13 @@ The World's End
 
 **ʻOumuamua.** The first interstellar visitor spotted in our Solar System. What can we learn from a single moving point of light?
 
-https://bormaxi8080.github.io/ouamuamua/#home
+https://oumuamua.osintech.dev/#home
 
 GitHub: https://github.com/bormaxi8080/ouamuamua
 
 **Awesome ATS**. A global directory of applicant tracking systems, employer career pages, job boards, and job search engines.
 
-https://bormaxi8080.github.io/awesome-ats/
+https://ats.osintech.dev/
 
 GitHub: https://github.com/bormaxi8080/awesome-ats
 

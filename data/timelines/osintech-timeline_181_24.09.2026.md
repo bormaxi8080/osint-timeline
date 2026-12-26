@@ -181,6 +181,6 @@ Free to read. Manually curated. Minimal noise.
 
 I select these resources by hand. When I test a tool, I describe what I tried. A listing carries no security guarantee. Use these materials responsibly and respect privacy.
 
-[Editorial policy](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
+[Editorial policy](https://osintech.dev/#editorial-policy) · [Report a correction on LinkedIn](https://www.linkedin.com/in/osintech/)
 
 Please include the issue number and the item in question. Keep sensitive details out of public comments.

@@ -1,6 +1,6 @@
 # Publishing OSINTech Timeline
 
-[Reader](https://bormaxi8080.github.io/osint-timeline/) · [Repository checks](scripts/VALIDATION.md) · [Releases](CHANGELOG.md) · [Roadmap](TODO.md)
+[Reader](https://timeline.osintech.dev/) · [Repository checks](scripts/VALIDATION.md) · [Releases](CHANGELOG.md) · [Roadmap](TODO.md)
 
 ## Publish an issue
 
@@ -8,11 +8,11 @@
 2. Save the final text as `data/timelines/osintech-timeline_NN_DD.MM.YYYY.md`. Use the next number and the actual publication date. Include a single Markdown cover such as `![](img/NN.jpg)` pointing into `data/timelines/img/`. Preloaded covers stay offline until a matching issue exists. The root template uses a repository-relative preview path. Change it to the issue-relative path when publishing.
 3. Add the issue link to the Timelines list in [README](README.md) using `./data/timelines/`. Stage the Markdown, cover and README. Run `python3 -m tools.covers review` and stage the registry changes as described in the [cover manager guide](.github/RIGHTS_REVIEW.md#cover-manager). Commit and push to main. To correct an older issue, change its original file and push.
 4. [Repository Integrity](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml) checks tracked files. [Timeline Library](https://github.com/bormaxi8080/osint-timeline/actions/workflows/pages.yml) rebuilds the archive, search and feeds from scratch, runs the validator, release gate and browser tests, then publishes only `_site/`. Draft-only pushes run integrity checks and skip Pages. Pull requests run tests without publishing. Editorial reports stay local.
-5. Verify the issue at `/osint-timeline/issues/NN/` using an unpadded number. Search for a distinctive term. The [calendar](https://bormaxi8080.github.io/osint-timeline/archive/?view=calendar) uses the date in the filename.
+5. Verify the issue at `https://timeline.osintech.dev/issues/NN/` using an unpadded number. Search for a distinctive term. The [calendar](https://timeline.osintech.dev/archive/?view=calendar) uses the date in the filename.
 
 ## Editorial checks
 
-Follow the [OSINTech editorial policy](https://bormaxi8080.github.io/bormaxi8080/#editorial-policy). Check the week against the date in the issue title on GitHub, Substack and LinkedIn. Label each placement in every copy. Use **Sponsored project** for paid space, **Unpaid collaboration** for agreed coverage without a placement fee, **Community spotlight** for independent selections and **My project** for your own work. Name the sponsor, attribute product claims and identify relevant relationships. Omit unused sections. Keep material corrections dated and visible in each copy.
+Follow the [OSINTech editorial policy](https://osintech.dev/#editorial-policy). Check the week against the date in the issue title on GitHub, Substack and LinkedIn. Label each placement in every copy. Use **Sponsored project** for paid space, **Unpaid collaboration** for agreed coverage without a placement fee, **Community spotlight** for independent selections and **My project** for your own work. Name the sponsor, attribute product claims and identify relevant relationships. Omit unused sections. Keep material corrections dated and visible in each copy.
 
 ## Ownership and paths
 
