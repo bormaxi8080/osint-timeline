@@ -6,7 +6,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from .inventory import tracked
-from .parse_issues import MD, TOPICS, canonical, uid
+from .identity import resource_id
+from .parse_issues import MD, TOPICS
 
 
 def collections(issues, resources, root):
@@ -62,7 +63,7 @@ def collections(issues, resources, root):
                     a.string = "#" + n
                     last.extend([a, " "])
             for a in first.select("a[href^=http]"):
-                rid = uid(canonical(a["href"]))
+                rid = resource_id(a["href"])
                 if rid not in resources:
                     continue
                 r = resources[rid]

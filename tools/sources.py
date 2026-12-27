@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from pathlib import Path
 
-from .parse_issues import canonical, uid
+from .identity import resource_id
 
 STATES = (
     "available",
@@ -46,7 +46,7 @@ def audit_seed(resources):
         for url, result in re.findall(
             r"^\| `(https?://[^`]+)` \| ([^|]+) \|", part, re.M
         ):
-            key = uid(canonical(url))
+            key = resource_id(url)
             if key not in resources or resources[key]["url"] != url:
                 continue
             code = int(result[5:8]) if re.match(r"HTTP \d{3}", result) else 0

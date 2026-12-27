@@ -2,7 +2,14 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
-## Unreleased
+## 1.11.1 · 2026-12-27
+
+### Data quality
+
+- Preserve resource IDs on reviewed moves. Redirect former cards in both languages after merges, resolve saved items and imported backups, and keep the original URLs in mention histories.
+- Preserve existing entry anchors, including repeated links, when lines shift. Use occurrence numbers for new repeats.
+- Remove known tracking keys from resource destinations and identity keys. Keep meaningful parameters, fragments and case-sensitive paths.
+- Add a local duplicate review queue and explicit move, merge and distinct decisions. Test history retention, old deep links, redirects and saved items in the release checks.
 
 ### Site migration
 

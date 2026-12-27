@@ -10,6 +10,7 @@ from .comparisons import COMPARISONS
 from .directory import directory
 from .discovery import BLOCK, STRIDE, fingerprint
 from .exports import ATOM_FEED_ID, issue_feed_id
+from .identity import redirects
 from .indexes import collections, search_rows
 from .parse_issues import TOPICS, catalog, parse
 from .sources import STATES, health
@@ -164,6 +165,11 @@ def check_publication(out):
     allowed.update(out / "collections" / topic / "index.html" for topic in TOPICS)
     allowed.update(out / "issues" / str(i["id"]) / "index.html" for i in issues)
     allowed.update(out / "resources" / key / "index.html" for key in resources)
+    for old, target in redirects(resources).items():
+        allowed.add(out / "resources" / old / "index.html")
+        for prefix in ("", "ru/"):
+            page = out / prefix / "resources" / old / "index.html"
+            assert f'location.replace("/{prefix}resources/{target}/"' in page.read_text()
     allowed.add(out / "compare/index.html")
     allowed.update(out / "compare" / k / "index.html" for k, pair in COMPARISONS.items()
                    if all(row[0] in resources for row in pair[2:4]))

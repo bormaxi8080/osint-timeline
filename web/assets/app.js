@@ -205,6 +205,19 @@ for (const a of all(".chart a")) {
 }
 const key = "osintech-timeline-v1";
 let saved = new Map();
+const moved = JSON.parse(document.body.dataset.moved || "{}");
+function savedPath(path) {
+  // Backups exported before the custom-domain migration include the project prefix.
+  return path.replace(/^\/osint-timeline\//, root);
+}
+function restore({ path, label }) {
+  path = savedPath(path);
+  const url = new URL(path, location.origin);
+  const match = /^resources\/([a-f0-9]{16})\/$/.exec(url.pathname.slice(root.length));
+  if (match && moved[match[1]])
+    path = root + "resources/" + moved[match[1]] + "/" + url.search + url.hash;
+  saved.set(path, { path, label });
+}
 function valid(x) {
   if (
     !x ||
@@ -214,19 +227,20 @@ function valid(x) {
     x.path.length > 5000
   )
     return false;
-  const u = new URL(x.path, location.origin);
+  const path = savedPath(x.path);
+  const u = new URL(path, location.origin);
   return (
     u.origin === location.origin &&
     u.pathname.startsWith(root) &&
     /^(issues\/\d+|resources(\/[a-f0-9]{16})?|collections\/[a-z]+|search)\/$/.test(
       u.pathname.slice(root.length),
     ) &&
-    x.path === u.pathname + u.search + u.hash
+    path === u.pathname + u.search + u.hash
   );
 }
 try {
   for (const x of JSON.parse(localStorage.getItem(key) || "[]"))
-    if (valid(x)) saved.set(x.path, x);
+    if (valid(x)) restore(x);
 } catch {}
 function persist() {
   try {
@@ -319,7 +333,7 @@ if ($("#saved")) {
       if (!file || file.size > 2500000) throw Error();
       const items = JSON.parse(await file.text());
       if (!Array.isArray(items) || !items.every(valid)) throw Error();
-      for (const { label, path } of items) saved.set(path, { label, path });
+      for (const item of items) restore(item);
       persist();
       $("#notice").textContent = ru ? "Закладки импортированы." : "Backup merged.";
     } catch {

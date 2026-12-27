@@ -14,6 +14,7 @@ from .comparisons import COMPARISONS
 from .directory import directory as resource_directory
 from .discovery import build_index
 from .exports import analysis, changes, editorial, exports
+from .identity import redirects
 from .indexes import collections, search_rows
 from .inventory import REPO
 from .navigation import apply_navigation
@@ -58,6 +59,7 @@ def covers(issues):
 def build():
     issues = list(parse())
     resources = catalog(issues)
+    moved = redirects(resources)
     groups = list(collections(issues, resources, ROOT))
     if OUT.is_symlink():
         raise ValueError(OUT)
@@ -105,6 +107,7 @@ def build():
         issues=issues,
         topics=TOPICS,
         resources=resources,
+        moved=moved,
         groups=groups,
         by_id={i["id"]: i for i in issues},
     )
@@ -252,6 +255,19 @@ def build():
         )
         + "</urlset>",
     )
+    # Emit redirects after the sitemap so only canonical cards are indexed.
+    for old, target in moved.items():
+        for prefix in ("", "ru/"):
+            dest = f"{ROOT}{prefix}resources/{target}/"
+            label = "Перейти к ресурсу" if prefix else "Continue to resource"
+            emit(f"{prefix}resources/{old}/index.html", (
+                f'<!doctype html><html lang="{"ru" if prefix else "en"}"><head>'
+                f'<title>{label}</title><meta charset="utf-8">'
+                f'<link rel="canonical" href="{BASE}{prefix}resources/{target}/">'
+                f'<script>location.replace("{dest}"+location.search+location.hash)</script>'
+                f'<noscript><meta http-equiv="refresh" content="0;url={dest}"></noscript>'
+                f'</head><body><a href="{dest}">{label}</a></body></html>'
+            ))
     print(len(issues), "issues,", len(resources), "distinct resources")
 
 

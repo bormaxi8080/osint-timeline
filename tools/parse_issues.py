@@ -1,14 +1,15 @@
 """Render only public Markdown. Keep source spans even for pre-template issues."""
 
-import hashlib
+from collections import Counter
 import json
 import re
 from pathlib import Path
-from urllib.parse import unquote, urlsplit, urlunsplit
+from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
+from .identity import canonical, clean_url, normalize, resource_id, uid
 from .inventory import inventory
 
 MD = MarkdownIt("commonmark", {"html": False, "linkify": True}).enable(
@@ -16,7 +17,7 @@ MD = MarkdownIt("commonmark", {"html": False, "linkify": True}).enable(
 )
 MD.linkify.set({"fuzzy_link": False, "fuzzy_email": False})
 TOPICS = json.loads(Path("library/topics.json").read_text())
-ALIASES = json.loads(Path("library/aliases.json").read_text())
+LEGACY = json.loads(Path("library/entry_anchors.json").read_text())
 OVERRIDES = json.loads(Path("library/overrides.json").read_text())
 FOOTER = re.compile(r"^#{2,}\s*(?:📌|OSINTech['’]s Timeline)", re.I)
 HOUSE = {
@@ -42,26 +43,6 @@ TYPES = {
     "api": r"\bapi\b",
     "tool": r"github\.com/|\btool\b",
 }
-
-
-def canonical(url):
-    u = urlsplit(url)
-    if (
-        u.scheme not in ("http", "https")
-        or not u.hostname
-        or u.username is not None
-        or u.password is not None
-    ):
-        raise ValueError("Unexpected URL")
-    path = u.path if u.path != "/" else ""
-    if u.hostname == "github.com" and re.fullmatch(r"/[\w.-]+/[\w.-]+/?", path):
-        path = path.rstrip("/").lower().removesuffix(".git")
-    key = urlunsplit((u.scheme, u.netloc.lower(), path, u.query, u.fragment))
-    return ALIASES.get(key, key)
-
-
-def uid(text):
-    return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
 def topics(text):
@@ -111,8 +92,9 @@ def spans(raw):
         yield start + 1, "\n".join(lines[start:]).strip()
 
 
-def entries(raw):
-    seen = set()
+def entries(raw, issue=None):
+    seen = Counter()
+    legacy = LEGACY.get(str(issue), {})
     section = ""
     footer = False
     featured = False
@@ -166,9 +148,15 @@ def entries(raw):
                     )
                 )
         anchor = "e-" + uid(links[0]["url"] if links else md)
-        if anchor in seen:
-            anchor += f"-{line}"
-        seen.add(anchor)
+        occurrence = seen[anchor]
+        seen[anchor] += 1
+        if occurrence:
+            # Preserve published suffixes. New ones depend on occurrence, never line.
+            previous = legacy.get(anchor, [])
+            if occurrence <= len(previous):
+                anchor += f"-{previous[occurrence - 1]}"
+            else:
+                anchor += f"-n{occurrence + 1}"
         main = links[0]["url"] if links else ""
         yield dict(
             line=line,
@@ -188,7 +176,7 @@ def entries(raw):
 
 def parse():
     for issue in inventory():
-        records = list(entries(Path(issue["path"]).read_text()))
+        records = list(entries(Path(issue["path"]).read_text(), issue["id"]))
         intro = next((e["text"] for e in records if e["text"] and not e["heading"]), "")
         yield dict(
             **issue,
@@ -200,16 +188,21 @@ def parse():
 
 def catalog(issues):
     resources = {}
+    owners = {}
     for i in issues:
         for e in i["entries"]:
             e["resources"] = []
             if e["editorial"]:
                 continue
+            cited = set()
             for l in e["links"]:
                 url = l["url"]
                 key = canonical(url)
-                rid = uid(key)
-                u = urlsplit(url)
+                rid = resource_id(key)
+                if owners.setdefault(rid, key) != key:
+                    raise ValueError(f"Resource ID collision: {rid}")
+                destination = clean_url(url) if normalize(url) == key else key
+                u = urlsplit(destination)
                 name = l["label"]
                 if name.startswith(("http://", "https://")) or not name:
                     name = u.netloc + u.path.rstrip("/")
@@ -221,7 +214,7 @@ def catalog(issues):
                     dict(
                         id=rid,
                         name=override.get("name", name[:106]),
-                        url=url,
+                        url=destination,
                         domain=u.hostname,
                         type=override.get("type", classify(url, e["text"])),
                         topics=[],
@@ -231,9 +224,11 @@ def catalog(issues):
                 )
                 if l.get("unavailable"):
                     r["status"] = "unavailable"
-                if rid in e["resources"]:
+                if url in cited:
                     continue
-                e["resources"].append(rid)
+                cited.add(url)
+                if rid not in e["resources"]:
+                    e["resources"].append(rid)
                 r["topics"] = sorted(set(r["topics"] + e["topics"]))
                 r["mentions"].append(
                     dict(

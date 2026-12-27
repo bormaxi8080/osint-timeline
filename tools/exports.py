@@ -7,6 +7,7 @@ from email.utils import format_datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from .duplicates import queue
 from .parse_issues import uid
 
 
@@ -122,19 +123,17 @@ def analysis(issues, resources):
 
 def editorial(issues, resources):
     candidates = defaultdict(list)
-    variants = defaultdict(list)
+    pending = list(queue(resources))
     for rid, r in resources.items():
         for k in r["topics"]:
             if k not in r.get("collections", []):
                 candidates[k].append(r["url"])
-        variants[r["url"].split("://", 1)[-1].split("?")[0].rstrip("/")].append(
-            r["url"]
-        )
     report = dict(
+        duplicate_queue=pending,
         unmatched_substack=[i["id"] for i in issues if not i["substack"]],
         multiple_substack=[i["id"] for i in issues if len(i["substack"]) > 1],
         review_possible_duplicates=[
-            urls for urls in variants.values() if len(urls) > 1
+            [r["url"] for r in pair] for pair in pending
         ],
         repeated={
             r["url"]: [m["issue"] for m in r["mentions"]]

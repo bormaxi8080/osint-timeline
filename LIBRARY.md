@@ -19,9 +19,21 @@ Follow the [OSINTech editorial policy](https://osintech.dev/#editorial-policy). 
 - `data/timelines/` holds original editions and their images. `data/resources/` holds manually curated Markdown tables. `data/img/` and `data/logo.png` illustrate the repository. `data/composed/` retains historical collages. `data/brand/` contains selected public OSINTech identity exports.
 - The previous layout remains at [the pre-migration commit](https://github.com/bormaxi8080/osint-timeline/tree/272281c77c211bc7339ad11d8df83b401672157f). GitHub blob links to moved files on main need the `data/` prefix. Prefer permanent reader links for sharing.
 - `scripts/` owns repository validation. `tools/` owns inventory, Markdown parsing, projections, feeds, reports, rendering and release checks. `web/` contains Jinja templates and browser assets.
-- `library/topics.json` maps topic keys to labels, regular expressions and collection filenames. Add the Markdown file and its README reference together. Inferred topics never edit curated rows. `library/aliases.json` maps a normalized URL to its reviewed canonical URL. `library/overrides.json` accepts objects keyed by canonical URL with `name` and `type` fields. Each unmerged URL has a stable hash. Each mention records an issue, date, original link, description, source line and anchor.
+- `library/topics.json` maps topic keys to labels, regular expressions and collection filenames. Add the Markdown file and its README reference together. Inferred topics never edit curated rows. `library/aliases.json` maps a normalized URL to its reviewed canonical URL. `library/overrides.json` accepts objects keyed by canonical URL with `name` and `type` fields. Resource IDs default to a hash of the normalized URL. Reviewed moves keep the original ID. Each mention records an issue, date, original link, description, source line and anchor.
 - Substack links in `library/substack.json` take precedence. Number and date must both match the public RSS title for automatic additions. Previously matched links are carried forward by number and date from the last deployment. For issues 14 and 47 the original title dates differ by one day. The links were checked against their contents. Issues 121–123 have both original and archived editions. Put the preferred address first.
 - The daily [source monitor](https://github.com/bormaxi8080/osint-timeline/actions/workflows/monitor-links.yml) uses the same release gate. It checks recent and unresolved addresses at most weekly and rotates older entries in 30 groups, with a ten-minute sampling budget. HEAD responses are advisory. It skips URL queries, IP literals and nonstandard ports. No redirects are followed. Only the last 12 dated status records and redirect fingerprints are retained per resource. The 10 December audit seeds matching public URLs. Live history and change comparisons use the previous Pages snapshot when available. A clean offline build uses the historical baseline.
+
+## Data quality review
+
+Run `python -m tools.duplicates list` before publishing or inspect `duplicate_queue` in the local `reports/editorial.json` after building. Each pair includes card IDs, URLs, mention counts and the most recent issue. Candidates share a host and path after allowing for HTTP/HTTPS, www and trailing slash differences. Queries and fragments must match after known tracking parameters are removed. Similarity alone never authorizes a merge.
+
+Use the IDs shown by the command. Review each decision in Git before publishing.
+
+- `python -m tools.duplicates distinct ID_A ID_B` dismisses one pair in `library/distinct.json`.
+- `python -m tools.duplicates merge OLD_ID KEEP_ID` records a reviewed alias in `library/aliases.json`. The destination keeps its ID. Both language versions redirect the retired card and resolve older bookmarks.
+- `python -m tools.duplicates move ID NEW_URL` changes the destination of one card. Quote the URL in your shell. The command records the alias and pins the existing ID in `library/resource_ids.json`. Use merge if the destination already has a card.
+
+Keep the original issue links for citation history. Rebuild and check both card paths, mention histories and the local queue. Keep published suffixes in `library/entry_anchors.json` unchanged. New repeated links use occurrence order within an issue, so moving lines around them is safe. Check the anchors manually when reordering or removing identical occurrences.
 
 ## Public data
 

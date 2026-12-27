@@ -407,6 +407,32 @@ try {
         await go("ru/" + path);
         assert.equal(await p.locator("html").getAttribute("lang"), "ru");
       }
+      // Exercise an actual alternate ID in both directions, including old backups.
+      const aliases = await p.evaluate(() => JSON.parse(document.body.dataset.moved));
+      const [oldID, currentID] = Object.entries(aliases)[0];
+      const oldPath = "/resources/" + oldID + "/";
+      const currentPath = "/resources/" + currentID + "/";
+      for (const prefix of ["", "/ru"]) {
+        await p.goto(base.slice(0, -1) + prefix + oldPath + "?via=test#history");
+        await p.waitForURL(base.slice(0, -1) + prefix + currentPath + "?via=test#history");
+      }
+      await go("ru/saved/");
+      await p.setInputFiles("#import", {
+        name: "legacy.json", mimeType: "application/json",
+        buffer: Buffer.from(JSON.stringify([
+          { label: "Legacy", path: "/osint-timeline" + oldPath },
+          { label: "Same", path: currentPath },
+        ])),
+      });
+      await p.waitForSelector('#saved a[href="/ru' + currentPath + '"]');
+      assert.equal(await p.locator("#saved a").count(), 4);
+      await p.evaluate((path) => {
+        localStorage.setItem("osintech-timeline-v1", JSON.stringify([{ label: "Old", path }]));
+      }, oldPath);
+      await go(currentPath.slice(1));
+      assert.equal(await p.locator(".save").first().getAttribute("aria-pressed"), "true");
+      await go("issues/148/#e-577b9180c30542d3-148");
+      assert.match(await p.locator(".entry:target").innerText(), /Camoufox/i);
       for (const path of requests) {
         assert.doesNotMatch(
           path,
