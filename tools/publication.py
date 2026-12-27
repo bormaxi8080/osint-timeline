@@ -2,12 +2,14 @@
 
 import json
 import re
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 
 from .build_site import ASSETS, BASE, BRAND
 from .comparisons import COMPARISONS
 from .directory import directory
 from .discovery import BLOCK, STRIDE, fingerprint
+from .exports import ATOM_FEED_ID, issue_feed_id
 from .indexes import collections, search_rows
 from .parse_issues import TOPICS, catalog, parse
 from .sources import STATES, health
@@ -93,11 +95,29 @@ def check_metadata(out, issues, resources):
         path in paths and action in ("Updated", "Added")
         for path, action in changes["updates"]
     )
+    check_feeds(out, issues, BASE)
+
+
+def check_feeds(out, issues, base):
+    rss = ET.parse(out / "rss.xml").find("channel")
+    atom = ET.parse(out / "atom.xml").getroot()
+    ns = "{http://www.w3.org/2005/Atom}"
+    assert rss.findtext("link") == base
+    assert atom.findtext(ns + "id") == ATOM_FEED_ID
+    assert atom.find(ns + "link[@rel='self']").get("href") == base + "atom.xml"
     feed = json.loads((out / "feed.json").read_text())
+    assert feed["home_page_url"] == base
+    assert feed["feed_url"] == base + "feed.json"
     assert set(feed) == {"version", "title", "home_page_url", "feed_url", "items"}
-    for item, issue in zip(feed["items"], issues, strict=True):
+    for item, issue, row, entry in zip(
+        feed["items"], issues, rss.findall("item"), atom.findall(ns + "entry"), strict=True
+    ):
         assert set(item) == {"id", "url", "date_published", "title", "content_text"}
-        assert item["id"] == item["url"] == f"{BASE}issues/{issue['id']}/"
+        identifier = issue_feed_id(issue["id"])
+        url = f"{base}issues/{issue['id']}/"
+        assert item["id"] == row.findtext("guid") == entry.findtext(ns + "id") == identifier
+        assert row.find("guid").get("isPermaLink") == "false"
+        assert item["url"] == row.findtext("link") == entry.find(ns + "link").get("href") == url
         assert item["content_text"] == issue["intro"]
 
 

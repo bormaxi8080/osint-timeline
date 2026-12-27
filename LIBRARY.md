@@ -25,6 +25,8 @@ Follow the [OSINTech editorial policy](https://osintech.dev/#editorial-policy). 
 
 ## Public data
 
+Keep the feed IDs published after the move to timeline.osintech.dev. Changing them again can cause readers to redisplay old issues. RSS GUIDs, Atom IDs and JSON Feed IDs are permanent, including the trailing slash. When moving the site, update the public URLs and leave `ATOM_FEED_ID` and `issue_feed_id()` in `tools/exports.py` unchanged.
+
 A local build writes `reports/editorial.json` for duplicate review, first mentions, collection candidates and Substack checks. Keep it out of Git, Pages and workflow artifacts. Actions skips this report. Only issue feeds and citations are offered for download. Saved exports contain the visitor's own selections.
 
 Search and Resources use numeric filters, word positions and small reference blocks in `lookup/`. The browser fetches the relevant blocks and reads excerpts from visible results' public pages. Pagefind handles whole issues and collections. The gate checks the file list, reference blocks and index structure before publishing. Do not restore the bulk exports even under other names.

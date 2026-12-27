@@ -3,7 +3,6 @@
 import gzip
 import json
 import re
-import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -62,11 +61,6 @@ def verify():
         assert not BAD.search(unquote(payload)), fragment
         indexed.add(json.loads(payload[payload.index("{") :])["url"])
     assert indexed == expected, indexed ^ expected
-    for file, tag in [
-        ("rss.xml", "item"),
-        ("atom.xml", "{http://www.w3.org/2005/Atom}entry"),
-    ]:
-        assert len(list(ET.parse(OUT / file).iter(tag))) == len(ids)
     version = Path("VERSION").read_text().strip()
     pages = {}
     fragments = []

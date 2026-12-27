@@ -9,9 +9,29 @@ import pytest
 from PIL import Image
 
 from tools.build_site import build
+from tools.exports import exports
 from tools.inventory import inventory
 from tools.parse_issues import TOPICS, uid
-from tools.publication import check_publication
+from tools.publication import check_feeds, check_publication
+
+
+def test_feed_ids_survive_domain_and_path_change(tmp_path):
+    issues = [
+        {"id": n, "date": "2026-12-24", "intro": "Example"} for n in (194, 1)
+    ]
+
+    def emit(name, text):
+        (tmp_path / name).write_text(text)
+
+    for base in ("https://timeline.osintech.dev/", "https://example.org/archive/"):
+        exports(issues, base, emit, lambda name, obj: emit(name, json.dumps(obj)))
+        check_feeds(tmp_path, issues, base)
+        items = json.loads((tmp_path / "feed.json").read_text())["items"]
+        assert [item["id"] for item in items] == [
+            "https://timeline.osintech.dev/issues/194/",
+            "https://timeline.osintech.dev/issues/1/",
+        ]
+        assert "<id>https://timeline.osintech.dev/</id>" in (tmp_path / "atom.xml").read_text()
 
 
 def test_rebuild_boundary(tmp_path, monkeypatch):

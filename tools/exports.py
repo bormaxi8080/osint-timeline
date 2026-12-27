@@ -10,6 +10,14 @@ from xml.etree import ElementTree as ET
 from .parse_issues import uid
 
 
+# Published identifiers are permanent, even if the site moves again.
+ATOM_FEED_ID = "https://timeline.osintech.dev/"
+
+
+def issue_feed_id(number):
+    return f"{ATOM_FEED_ID}issues/{number}/"
+
+
 def exports(issues, base, emit, data):
     emit(
         "issues.bib",
@@ -29,18 +37,19 @@ def exports(issues, base, emit, data):
         ET.SubElement(channel, key).text = val
     atom = ET.Element("feed", xmlns="http://www.w3.org/2005/Atom")
     ET.SubElement(atom, "title").text = title
-    ET.SubElement(atom, "id").text = base
+    ET.SubElement(atom, "id").text = ATOM_FEED_ID
     ET.SubElement(atom, "link", href=base + "atom.xml", rel="self")
     ET.SubElement(ET.SubElement(atom, "author"), "name").text = "Maxim Marshak"
     ET.SubElement(atom, "updated").text = issues[0]["date"] + "T00:00:00Z"
     feed = []
     for i in issues:
         url = f"{base}issues/{i['id']}/"
+        identifier = issue_feed_id(i["id"])
         name = title + " #" + str(i["id"])
         stamp = i["date"] + "T00:00:00Z"
         feed.append(
             dict(
-                id=url,
+                id=identifier,
                 url=url,
                 title=name,
                 date_published=stamp,
@@ -48,11 +57,11 @@ def exports(issues, base, emit, data):
             )
         )
         item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "guid", isPermaLink="false").text = identifier
         for key, val in [
             ("title", name),
             ("description", i["intro"]),
             ("link", url),
-            ("guid", url),
             (
                 "pubDate",
                 format_datetime(
@@ -64,7 +73,7 @@ def exports(issues, base, emit, data):
         entry = ET.SubElement(atom, "entry")
         for key, val in [
             ("title", name),
-            ("id", url),
+            ("id", identifier),
             ("updated", stamp),
             ("summary", i["intro"]),
         ]:
