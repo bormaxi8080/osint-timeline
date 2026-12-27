@@ -1,0 +1,30 @@
+{% if r.facts %}
+<div class="profile">
+<div class="row"><strong>{{tr('Verified details')}}</strong><small>{{r.reviewed|pretty}}</small></div>
+<dl>{% for fact in r.facts %}
+<dt>{{tr(fact.label)}}</dt><dd>
+{% if fact.url %}<a href="{{fact.parts[0]}}">{{fact.parts[0]|replace("https://","")|replace("http://","")|truncate(40,True)}} ↗</a>
+{% else %}{% for part in fact.parts %}{{tr(part)}}{{ ', ' if not loop.last }}{% endfor %}{% endif %}
+{% if not fact.url or fact.source != fact.parts[0] %}<a class="citation" href="{{fact.source}}" aria-label="{{tr(fact.label)}} · {{tr('Evidence')}}">{{tr('Evidence')}} ↗</a>{% endif %}
+</dd>{% endfor %}</dl></div>
+{% endif %}
+<p class="inferred">{{tr('Inferred from the archive')}} · <a href="{{root}}directory/type/{{r.type}}/">{{tr(r.type)}}</a>
+{% if r.inferred_repo %} · <a href="{{r.inferred_repo}}">{{tr('Repository')}} ↗</a>{% endif %}
+ · <a href="{{root}}issues/{{r.mentions[0].issue}}/#{{r.mentions[0].anchor}}">{{tr('Evidence')}} #{{r.mentions[0].issue}}</a></p>
+{% if r.former or r.retired %}
+<div class="profile"><strong>{{tr('Former names and addresses')}}</strong>
+{% for old in r.former %}<div>{% if old.get('name') %}<a href="{{old.source}}">{{old.name}} ↗</a>{% endif %}
+{% if old.get('url') %} · <a href="{{old.url}}">{{old.url}} ↗</a>{% endif %}</div>{% endfor %}
+{% for old in r.retired %}<div><a href="{{old}}">{{old}} ↗</a></div>{% endfor %}</div>
+{% endif %}
+{% for event in r.events if event.issue is undefined %}
+<p><a class="stamp" href="{{event.source}}">{{tr(event.kind)}} ↗</a> · {{tr('Reviewed')}} {{r.reviewed|pretty}}</p>
+{% endfor %}
+{% if r.alternatives %}
+<h2>{{tr('Alternatives')}}</h2>
+{% for id, source in r.alternatives.items() %}
+<div class="row"><a href="{{root}}resources/{{id}}/">{{resources[id].name}}</a>
+{% if source.startswith('http') %}<a href="{{source}}">{{tr('Evidence')}} ↗</a>
+{% else %}<a href="{{root}}compare/{{source}}/">{{comparisons[source][0]}} →</a>{% endif %}</div>
+{% endfor %}
+{% endif %}

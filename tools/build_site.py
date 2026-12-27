@@ -17,6 +17,7 @@ from .editorial import check_approvals
 from .exports import analysis, changes, editorial, exports
 from .identity import redirects
 from .indexes import collections, search_rows
+from .intelligence import GAP_DAYS, enrich
 from .inventory import REPO
 from .navigation import apply_navigation
 from .parse_issues import TOPICS, catalog, parse
@@ -76,6 +77,7 @@ def build():
             shutil.copyfile(src, OUT / "assets" / name)
     covers(issues)
     data("health.json", health(resources))
+    enrich(issues, resources, COMPARISONS)
     feed = Path("reports/substack.xml")
     substack(issues, feed.read_bytes() if feed.exists() else None)
     data(
@@ -110,6 +112,7 @@ def build():
         topics=TOPICS,
         resources=resources,
         moved=moved,
+        gap_days=GAP_DAYS,
         groups=groups,
         by_id={i["id"]: i for i in issues},
     )

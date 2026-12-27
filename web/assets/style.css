@@ -849,3 +849,64 @@ header nav { flex-basis:100%; order:1 }
   .os-network[role] a {min-height:36px;padding:0 4px}
 }
 @media print { .os-network[role] {display:none} }
+
+/* Issue history and source-backed resource details */
+.issue-stats, .profile {
+  margin-block: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  font-size: 16px;
+}
+.issue-stats dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.issue-stats dt, .profile dt, .inferred, .changes, .issue-stats details {
+  font-size: 14px;
+  color: var(--muted);
+}
+.issue-stats dd {
+  margin: 0;
+  font: bold 24px/1.5 var(--mono);
+}
+.issue-stats dl > div:last-child {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.profile dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 26%) 1fr;
+  gap: 8px 12px;
+  margin-bottom: 0;
+}
+.profile dd { margin: 0; }
+.citation { margin-left: 8px; font-size: 13px; }
+.stamp {
+  display: inline-block;
+  padding: 1px 8px;
+  margin-inline: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.changes { margin-bottom: 16px; }
+.changes del, .changes ins {
+  display: block;
+  padding: 4px 10px;
+  margin-top: 6px;
+  border-left: 3px solid currentColor;
+}
+.changes del { color: #ffb6a9; }
+.light .changes del { color: #942c22; }
+.changes ins { color: var(--ink); text-decoration: none; }
+@media (max-width: 650px) {
+  .issue-stats dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile dl { grid-template-columns: 1fr; gap: 0; }
+  .profile dt { margin-top: 10px; }
+  .issue-stats dl > div:last-child { padding-left: 0; border: 0; }
+}

@@ -23,6 +23,23 @@ Follow the [OSINTech editorial policy](https://osintech.dev/#editorial-policy). 
 - Substack links in `library/substack.json` take precedence. Number and date must both match the public RSS title for automatic additions. Previously matched links are carried forward by number and date from the last deployment. For issues 14 and 47 the original title dates differ by one day. The links were checked against their contents. Issues 121–123 have both original and archived editions. Put the preferred address first.
 - The daily [source monitor](https://github.com/bormaxi8080/osint-timeline/actions/workflows/monitor-links.yml) uses the same release gate. It checks recent and unresolved addresses at most weekly and rotates older entries in 30 groups, with a ten-minute sampling budget. HEAD responses are advisory. It skips URL queries, IP literals and nonstandard ports. No redirects are followed. Only the last 12 dated status records and redirect fingerprints are retained per resource. The 10 December audit seeds matching public URLs. Live history and change comparisons use the previous Pages snapshot when available. A clean offline build uses the historical baseline.
 
+## Resource Intelligence
+
+The bilingual reader builds resource profiles from public mentions and [reviewed facts](library/profiles.json). Use the stable 16-character card ID as the key. Run `python -m pytest tests/test_intelligence.py` and the full checks below after editing. The [Magika card](https://timeline.osintech.dev/resources/f9d32508e24f9cfb/) and [issue 105](https://timeline.osintech.dev/issues/105/) illustrate the overlap between a return and an update.
+
+### Editing profiles
+
+- Set `reviewed` to the review date in YYYY-MM-DD format. Each record in `facts` contains a public `source` URL and a `values` object. Group fields only when the same source supports each value. Omit unknown fields. Provide each field once.
+- Use text for `author`, `organization`, `license` and `pricing`. Use full URLs for `site`, `documentation` and `repository`. Supply a boolean for `open_source` and arrays for `platforms` and `interface`. Supported interfaces are CLI, Web, API, Desktop and Browser extension.
+- Each `former` record needs a source and a former `name`, `url` or both. For a change of destination, also use the move workflow below. A historical name alone does not establish a move.
+- Each `events` record requires a `kind` and a public `source`. Use `Updated` with the number of the `issue` where the change was observed. Check the release against the issue date. For `Moved` or `Discontinued`, omit the issue number if the evidence applies to the card generally. An HTTP failure never closes a project. A change of wording alone never establishes an update.
+- For an editorial alternative, add a record to `alternatives` with a target `id` and an evidence URL in `source`. Existing editorial comparisons also provide alternatives in both directions. Related cards share a type and topic. Rank by shared topics, then distinct issue count, then stable ID. Exclude unavailable or discontinued suggestions.
+- Inferred types and repository links point back to the archived mention. Original wording stays visible. Changes compare each description with the first citation in the preceding distinct issue. Additions and deletions are escaped as text.
+
+### Counting resources
+
+Group all links by stable resource ID within each issue. Count one first appearance as **New**. Later appearances are **Repeated** for gaps under 180 calendar days and **Rediscovered** for gaps of 180 days or more. These three counts sum to the distinct issue total. **Updated** counts a subset of those cards once per issue, regardless of how many sources confirm the update. The first appearance refers only to this archive. A zero for updates means none have been verified for that issue.
+
 ## Editorial Intelligence
 
 Run the commands from the project root in the Python environment described below. Store drafts and reports outside any Git checkout. The default private directory is `~/.local/share/osintech-review`. To keep a separate ledger, set `OSINTECH_REVIEW_HOME` for **both** review commands and the local build. The optional `--workspace` argument overrides the directory for one command only. Use a private directory on a local disk.

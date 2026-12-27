@@ -10,8 +10,9 @@
 <div class="bar" data-pagefind-ignore><a href="{{github}}/blob/main/{{i.path}}">Markdown ↗</a>
 {% for url in i.substack %}<a href="{{url}}">{{'Substack' if loop.first else tr('Archived edition')}} ↗</a>{% endfor %}
 <button class="save" data-label="{{tr('Issue')}} #{{i.id}}">{{tr('Save issue')}}</button><button id="focus">{{tr('Read mode')}}</button><button id="print">{{tr('Print')}}</button></div>
+{% include "issue_summary.html" %}
 {% for e in i.entries %}<div id="{{e.anchor}}" class="entry" {% if e.editorial %}data-pagefind-ignore{% endif %}>{{e.html|safe}}
 {% if e.text and not e.heading and not e.editorial %}<div class="actions" data-pagefind-ignore><button class="save" data-anchor="{{e.anchor}}" data-label="#{{i.id}} · {{e.text[:80]}}">{{tr('Save')}}</button><a href="#{{e.anchor}}" class="copy">{{tr('Copy link')}}</a><a href="{{github}}/blob/main/{{i.path}}#L{{e.line}}">{{tr('Source ↗')}}</a>
-{% for k in e.resources %}{% set r=resources[k] %}<a href="{{root}}resources/{{k}}/">{{r.domain}} · {% if ru %}Упоминания: {{r.mentions|length}}{% else %}{{r.mentions|length}} mention{{'s' if r.mentions|length!=1}}{% endif %}{% if r.status!='not checked' %} · {{tr(r.status)}}{% endif %}</a>{% endfor %}</div>{% endif %}</div>{% endfor %}
+{% for k in e.resources %}{% set r=resources[k] %}<a href="{{root}}resources/{{k}}/">{{r.domain}} · {{tr(r.activity[i.id].label) if ru else r.activity[i.id].status}}{% for event in r.activity[i.id].events %} · {{tr(event.kind)}}{% endfor %} · {% if ru %}Упоминания: {{r.mentions|length}}{% else %}{{r.mentions|length}} mention{{'s' if r.mentions|length!=1}}{% endif %}{% if r.status!='not checked' %} · {{tr(r.status)}}{% endif %}</a>{% endfor %}</div>{% endif %}</div>{% endfor %}
 </article></div>
 {% endblock %}

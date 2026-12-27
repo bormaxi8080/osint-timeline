@@ -1,0 +1,386 @@
+{
+  "f9d32508e24f9cfb": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/google/magika",
+        "values": {
+          "repository": "https://github.com/google/magika",
+          "organization": "Google",
+          "license": "Apache-2.0",
+          "interface": [
+            "CLI",
+            "API"
+          ],
+          "open_source": true,
+          "site": "https://securityresearch.google/magika/"
+        }
+      },
+      {
+        "source": "https://securityresearch.google/magika/",
+        "values": {
+          "documentation": "https://securityresearch.google/magika/introduction/overview"
+        }
+      }
+    ],
+    "events": [
+      {
+        "kind": "Updated",
+        "issue": 105,
+        "source": "https://github.com/google/magika/releases/tag/python-v0.6.1"
+      }
+    ]
+  },
+  "88684ee6223e8961": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/OpenRefine/OpenRefine",
+        "values": {
+          "repository": "https://github.com/OpenRefine/OpenRefine",
+          "platforms": [
+            "Windows",
+            "macOS",
+            "Linux"
+          ],
+          "open_source": true
+        }
+      },
+      {
+        "source": "https://openrefine.org/download",
+        "values": {
+          "site": "https://openrefine.org/",
+          "pricing": "Free",
+          "license": "BSD-3-Clause"
+        }
+      },
+      {
+        "source": "https://openrefine.org/docs",
+        "values": {
+          "documentation": "https://openrefine.org/docs",
+          "interface": [
+            "Web"
+          ]
+        }
+      }
+    ]
+  },
+  "60c94505a67998df": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/gildas-lormeau/SingleFile",
+        "values": {
+          "repository": "https://github.com/gildas-lormeau/SingleFile",
+          "site": "https://getsinglefile.com",
+          "license": "AGPL-3.0",
+          "interface": [
+            "Browser extension"
+          ],
+          "open_source": true
+        }
+      }
+    ]
+  },
+  "da03a413997783b7": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/ArchiveBox/ArchiveBox",
+        "values": {
+          "repository": "https://github.com/ArchiveBox/ArchiveBox",
+          "organization": "ArchiveBox",
+          "site": "https://archivebox.io/",
+          "platforms": [
+            "Linux",
+            "macOS",
+            "Docker"
+          ],
+          "license": "MIT",
+          "open_source": true,
+          "interface": [
+            "CLI",
+            "Web"
+          ]
+        }
+      },
+      {
+        "source": "https://github.com/ArchiveBox/ArchiveBox/wiki",
+        "values": {
+          "documentation": "https://github.com/ArchiveBox/ArchiveBox/wiki"
+        }
+      }
+    ]
+  },
+  "4a925ee01de97881": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/yamadashy/repomix",
+        "values": {
+          "repository": "https://github.com/yamadashy/repomix",
+          "interface": [
+            "CLI"
+          ],
+          "license": "MIT",
+          "open_source": true
+        }
+      },
+      {
+        "source": "https://repomix.com/guide/",
+        "values": {
+          "documentation": "https://repomix.com/guide/",
+          "site": "https://repomix.com/"
+        }
+      }
+    ],
+    "former": [
+      {
+        "name": "Repopack",
+        "url": "https://github.com/yamadashy/repopack",
+        "source": "https://github.com/bormaxi8080/osint-timeline/blob/main/data/timelines/osintech-timeline_102_20.03.2025.md#L55"
+      }
+    ],
+    "events": [
+      {
+        "kind": "Moved",
+        "source": "https://github.com/yamadashy/repopack"
+      }
+    ]
+  },
+  "02420790ae3465ff": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/exiftool/exiftool",
+        "values": {
+          "repository": "https://github.com/exiftool/exiftool"
+        }
+      },
+      {
+        "source": "https://exiftool.org/",
+        "values": {
+          "author": "Phil Harvey",
+          "site": "https://exiftool.org/",
+          "platforms": [
+            "Windows",
+            "macOS",
+            "Linux"
+          ],
+          "interface": [
+            "CLI",
+            "API"
+          ],
+          "open_source": true
+        }
+      },
+      {
+        "source": "https://exiftool.org/exiftool_pod.html",
+        "values": {
+          "documentation": "https://exiftool.org/exiftool_pod.html"
+        }
+      }
+    ]
+  },
+  "6bee52aa794d3820": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/m-bain/whisperX",
+        "values": {
+          "repository": "https://github.com/m-bain/whisperX",
+          "license": "BSD-2-Clause",
+          "interface": [
+            "CLI",
+            "API"
+          ],
+          "open_source": true
+        }
+      }
+    ]
+  },
+  "511a5089717fad8a": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/yt-dlp/yt-dlp",
+        "values": {
+          "repository": "https://github.com/yt-dlp/yt-dlp",
+          "license": "Unlicense",
+          "interface": [
+            "CLI"
+          ],
+          "open_source": true,
+          "platforms": [
+            "Windows",
+            "macOS",
+            "Linux"
+          ]
+        }
+      }
+    ]
+  },
+  "1ab7a0aaeddd8c77": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/Eugeny/tabby",
+        "values": {
+          "repository": "https://github.com/Eugeny/tabby",
+          "license": "MIT",
+          "interface": [
+            "Desktop"
+          ],
+          "site": "https://tabby.sh/",
+          "platforms": [
+            "Windows",
+            "macOS",
+            "Linux"
+          ],
+          "open_source": true
+        }
+      }
+    ],
+    "former": [
+      {
+        "name": "Terminus",
+        "url": "https://github.com/Eugeny/terminus",
+        "source": "https://github.com/Eugeny/tabby"
+      }
+    ],
+    "events": [
+      {
+        "kind": "Moved",
+        "source": "https://github.com/Eugeny/terminus"
+      }
+    ]
+  },
+  "4b5ff39c88f99c81": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/dani-garcia/vaultwarden",
+        "values": {
+          "repository": "https://github.com/dani-garcia/vaultwarden",
+          "license": "AGPL-3.0",
+          "open_source": true
+        }
+      }
+    ],
+    "former": [
+      {
+        "name": "bitwarden_rs",
+        "url": "https://github.com/dani-garcia/bitwarden_rs",
+        "source": "https://github.com/dani-garcia/vaultwarden"
+      }
+    ],
+    "events": [
+      {
+        "kind": "Moved",
+        "source": "https://github.com/dani-garcia/bitwarden_rs"
+      }
+    ]
+  },
+  "7fe841355559703a": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/letta-ai/letta",
+        "values": {
+          "repository": "https://github.com/letta-ai/letta"
+        }
+      }
+    ],
+    "former": [
+      {
+        "name": "MemGPT",
+        "url": "https://github.com/cpacker/MemGPT",
+        "source": "https://github.com/letta-ai/letta"
+      }
+    ],
+    "events": [
+      {
+        "kind": "Moved",
+        "source": "https://github.com/cpacker/MemGPT"
+      }
+    ]
+  },
+  "e613d35c39dc2023": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/krillinai/OpenCreator",
+        "values": {
+          "repository": "https://github.com/krillinai/OpenCreator",
+          "open_source": true
+        }
+      }
+    ],
+    "former": [
+      {
+        "name": "KrillinAI",
+        "source": "https://github.com/krillinai/OpenCreator"
+      }
+    ]
+  },
+  "021bc57bd1082f68": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://obsidian.md/pricing",
+        "values": {
+          "site": "https://obsidian.md/",
+          "pricing": "Free with paid add-ons"
+        }
+      },
+      {
+        "source": "https://help.obsidian.md/",
+        "values": {
+          "documentation": "https://help.obsidian.md/"
+        }
+      }
+    ]
+  },
+  "3eec1b11d66cfd86": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/astral-sh/uv",
+        "values": {
+          "repository": "https://github.com/astral-sh/uv",
+          "organization": "Astral",
+          "platforms": [
+            "Windows",
+            "macOS",
+            "Linux"
+          ],
+          "interface": [
+            "CLI"
+          ],
+          "open_source": true,
+          "documentation": "https://docs.astral.sh/uv/"
+        }
+      }
+    ]
+  },
+  "dce86ee841ca0e55": {
+    "reviewed": "2026-12-27",
+    "facts": [
+      {
+        "source": "https://github.com/arkime/arkime",
+        "values": {
+          "repository": "https://github.com/arkime/arkime",
+          "license": "Apache-2.0",
+          "site": "https://arkime.com/",
+          "open_source": true
+        }
+      }
+    ],
+    "former": [
+      {
+        "name": "Moloch",
+        "source": "https://github.com/bormaxi8080/osint-timeline/blob/main/data/timelines/osintech-timeline_08_26.05.2023.md#L25"
+      }
+    ]
+  }
+}

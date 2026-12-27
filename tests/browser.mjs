@@ -431,6 +431,29 @@ try {
       }, oldPath);
       await go(currentPath.slice(1));
       assert.equal(await p.locator(".save").first().getAttribute("aria-pressed"), "true");
+      for (const prefix of ["", "ru/"]) {
+        await go(prefix + "issues/105/");
+        const stats = p.locator(".issue-stats");
+        const counts = await stats.locator("dd").allTextContents();
+        assert.equal(counts.length, 4);
+        assert(Number(counts[2]) >= 1 && Number(counts[3]) >= 1);
+        const total = counts.slice(0, 3).reduce((sum, n) => sum + Number(n), 0);
+        assert((await stats.locator("strong").innerText()).endsWith("· " + total));
+        await stats.locator("summary").click();
+        assert.match(await stats.innerText(), /180/);
+        await go(prefix + "resources/f9d32508e24f9cfb/");
+        assert.match(await p.locator(".profile").innerText(), /Apache-2.0/);
+        assert.match(await p.locator(".inferred").innerText(), prefix ? /архива/ : /archive/);
+        assert.equal(await p.locator('a.stamp[href*="python-v0.6.1"]').count(), 1);
+        await p.locator(".changes summary").first().click();
+        assert(await p.locator(".changes ins").first().isVisible());
+        await go(prefix + "resources/4a925ee01de97881/");
+        assert.equal(await p.locator('a[href="https://github.com/yamadashy/repopack"]').count(), 2);
+        await go(prefix + "resources/e613d35c39dc2023/");
+        assert.match(await p.locator("article").innerText(), /KrillinAI/);
+        await go(prefix + "resources/60c94505a67998df/");
+        assert.equal(await p.locator('a[href$="/resources/da03a413997783b7/"]').count(), 1);
+      }
       await go("issues/148/#e-577b9180c30542d3-148");
       assert.match(await p.locator(".entry:target").innerText(), /Camoufox/i);
       for (const path of requests) {

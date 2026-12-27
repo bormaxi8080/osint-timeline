@@ -1,0 +1,7 @@
+<div class="issue-stats" data-pagefind-ignore>
+<strong>{{tr('Distinct resources')}} · {{i.resource_count}}</strong>
+<dl>{% for label,count in i.summary %}<div><dt>{{tr('Of which updated') if label == 'Updated' else tr(label)}}</dt><dd>{{count}}</dd></div>{% endfor %}</dl>
+<details><summary>{{tr('How we count')}}</summary>
+{% if ru %}Каждый ресурс учитывается один раз за выпуск. Первое упоминание в архиве считается новым. После перерыва от {{gap_days}} дней ресурс попадает в «Возвращения», остальные упоминания — в «Повторы». Подтверждённые обновления показаны отдельно и уже входят в итог.
+{% else %}Each resource counts once per issue. First mentions in the archive are new. A return after at least {{gap_days}} days is rediscovered. Other returns are repeated. Verified updates overlap these groups and are already in the total.{% endif %}
+</details></div>

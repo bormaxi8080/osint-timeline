@@ -1,6 +1,6 @@
 # Library roadmap
 
-The current release is [v1.12.0](CHANGELOG.md). Weekly publishing is independent of software releases.
+The current release is [v1.13.0](CHANGELOG.md). Weekly publishing is independent of software releases.
 
 ## Completed milestones
 
@@ -59,19 +59,19 @@ Use `python -m tools.review_suggestion` from the repository root. The decision l
 - [x] Maintain a local list of declined sources with the URL, decision date and reason. Flag repeat submissions for reconsideration and keep the list out of Git and Pages.
 - [x] Require explicit editorial approval before publishing any suggested resource. Review relevance, source credibility and reproducibility, and record the decision locally.
 
-## Proposed milestones
-
-Continue with **1.13 Resource Intelligence**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
-
-### 1.13 · Resource Intelligence
+### 1.13.0 · Resource Intelligence
 
 - [x] Show first and last mention dates, counts and historical descriptions with links to the issue, entry and original URL.
 - [x] Show the latest check date, status and earlier availability checks when recorded.
-- [ ] Highlight description changes, link former names and URLs, and suggest related tools and alternatives.
-- [ ] Add reviewed fields for author, organization, official site, documentation, repository, license, supported platforms, interface (CLI, web, API, desktop or browser extension), pricing and open-source status.
-- [ ] Distinguish inferred metadata from verified facts and link to supporting evidence.
-- [ ] Label first appearances as **New**, subsequent mentions as **Repeated** and returns after a documented gap as **Rediscovered**. Require evidence for **Updated**, **Moved** and **Discontinued**. A failed check means **Unavailable** only.
-- [ ] Summarize new, repeated, rediscovered and updated resources per issue. Define counting rules so multiple links and overlapping labels do not inflate totals.
+- [x] Highlight description changes, link former names and URLs, and suggest related tools and alternatives.
+- [x] Add [reviewed fields](LIBRARY.md#resource-intelligence) for author, organization, official site, documentation, repository, license, supported platforms, interface (CLI, web, API, desktop or browser extension), pricing and open-source status.
+- [x] Distinguish inferred metadata from verified facts and link to supporting evidence.
+- [x] Label first appearances as **New**, subsequent mentions as **Repeated** and returns after a gap of at least 180 days as **Rediscovered**. Require evidence for **Updated**, **Moved** and **Discontinued**. A failed check means **Unavailable** only.
+- [x] Summarize new, repeated, rediscovered and updated resources per issue. Define counting rules so multiple links and overlapping labels do not inflate totals.
+
+## Proposed milestones
+
+Continue with **1.14 Advanced search**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
 
 ### 1.14 · Advanced search
 

@@ -2,6 +2,15 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.13.0 · 2026-12-27
+
+### Resource Intelligence
+
+- Show dated, source-linked facts separately from inferred metadata in English and Russian. Start with 15 reviewed profiles. Keep undocumented fields empty.
+- Highlight description changes since the preceding issue, preserve original citations and link former names and addresses. Suggest related resources by type and topic, and link editorial alternatives to their comparisons or sources.
+- Mark first mentions, repeats and returns after 180 days. Require evidence for updates, moves and confirmed discontinuations. Keep availability checks separate.
+- Add distinct resource totals and counting rules to every issue. Count a verified update once as a subset, even when multiple links or events refer to one card.
+
 ## 1.12.0 · 2026-12-27
 
 ### Editorial Intelligence
