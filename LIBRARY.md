@@ -51,6 +51,7 @@ python -m pytest -q
 python scripts/validate_repository.py --check-images
 python -m tools.inventory
 npm run build
+python -m tools.check_legacy_urls
 python -m tools.verify
 npm test
 ```

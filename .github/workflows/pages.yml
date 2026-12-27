@@ -46,6 +46,8 @@ jobs:
         if: inputs.monitor
         run: python -m tools.monitor
       - run: npm run build
+      - name: Reject obsolete GitHub Pages URLs
+        run: python -m tools.check_legacy_urls
       - run: python3 -I .github/check_coffee.py --site _site/index.html --site _site/ru/index.html
       - run: python -m tools.verify
       # Match package-lock.json. The image includes both browsers and their OS libraries.
