@@ -2,6 +2,22 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## Unreleased
+
+### Site migration
+
+- Move the library to [timeline.osintech.dev](https://timeline.osintech.dev/). Existing GitHub Pages links redirect to the corresponding pages and feeds. Update canonical URLs, sitemaps and crawler directives for the new domain.
+- Resolve the Buy Me a Coffee badge from the site root during validation. Test navigation at the domain root and under a project path.
+
+### Feed compatibility
+
+- The domain migration changed issue IDs, so some readers may show older issues as unread. Keep the IDs already published on the new domain to avoid another change. Future moves can update links independently of RSS GUIDs, Atom feed and entry IDs, and JSON Feed item IDs.
+- Set RSS GUIDs to `isPermaLink="false"`. Verify that all three feeds agree on issue IDs and point to the current issue pages. Test a change of both domain and path.
+
+### GitHub Actions
+
+- Run `python -m tools.check_legacy_urls` after the Pages build. Fail before artifact upload if the retired project address appears in generated pages, feeds, the sitemap or compressed Pagefind fragments. Report the offending file and line.
+
 ## 1.11.0 · 2026-12-23
 
 - Add the Data Science collection with 83 resources in 11 sections, English and Russian descriptions, and filters for direct mentions, examples and editorial recommendations. Preserve the filters when switching languages.

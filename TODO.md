@@ -1,6 +1,6 @@
 # Library roadmap
 
-The current release is [v1.10.0](CHANGELOG.md). Weekly publishing is independent of software releases.
+The current release is [v1.11.0](CHANGELOG.md). Weekly publishing is independent of software releases.
 
 ## Completed milestones
 
@@ -24,12 +24,19 @@ The current release is [v1.10.0](CHANGELOG.md). Weekly publishing is independent
 - [x] 1.9.0 · Add [cover status, interactive review and batch approvals](.github/RIGHTS_REVIEW.md#cover-manager). Track provenance by digest and validate it in CI and Pages builds.
 - [x] 1.9.1 · Align footer controls, share the homepage layout and test both languages in Chromium and WebKit using a pinned Playwright image.
 - [x] 1.10.0 · Localize all internal pages, navigation, filters, help and system messages. Preserve language, query parameters and entry anchors. Share saved items and search indexes while keeping original source text.
+- [x] 1.11.0 · Publish the bilingual Data Science collection with 83 resources and source filters.
+
+## Deployed since v1.11.0
+
+- [x] Move the English and Russian library to [timeline.osintech.dev](https://timeline.osintech.dev/). Verify redirects for existing issue and feed links.
+- [x] Keep issue IDs stable across RSS, Atom and JSON Feed when the domain or site path changes. Preserve the Atom feed ID.
+- [x] Check feed IDs and destination URLs before deployment. Block retired GitHub Pages links in the generated site, including compressed Pagefind fragments.
 
 ## Proposed milestones
 
-Start with **1.11 Data quality**, followed by **1.12 Editorial Intelligence**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
+Continue with **1.11.x Data quality**, followed by **1.12 Editorial Intelligence**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
 
-### 1.11 · Data quality
+### 1.11.x · Data quality
 
 - [ ] Keep resource IDs stable across URL changes and merges. Redirect old cards and preserve saved links and imported backups.
 - [ ] Preserve entry anchors when lines move or a URL appears twice in one issue. Test old deep links after corrections.
