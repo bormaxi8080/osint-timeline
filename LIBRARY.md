@@ -4,7 +4,7 @@
 
 ## Publish an issue
 
-1. Work in `DRAFT.md` and `draft/`. Keep unpublished files outside `data/timelines/`. GitHub itself is public. These files are excluded from the Pages artifact but can be read in Git history.
+1. Keep confidential drafts outside Git and run the [local review](#editorial-intelligence). Use `DRAFT.md` and `draft/` only for material safe to share publicly. Git history remains public even when Pages excludes a file.
 2. Save the final text as `data/timelines/osintech-timeline_NN_DD.MM.YYYY.md`. Use the next number and the actual publication date. Include a single Markdown cover such as `![](img/NN.jpg)` pointing into `data/timelines/img/`. Preloaded covers stay offline until a matching issue exists. The root template uses a repository-relative preview path. Change it to the issue-relative path when publishing.
 3. Add the issue link to the Timelines list in [README](README.md) using `./data/timelines/`. Stage the Markdown, cover and README. Run `python3 -m tools.covers review` and stage the registry changes as described in the [cover manager guide](.github/RIGHTS_REVIEW.md#cover-manager). Commit and push to main. To correct an older issue, change its original file and push.
 4. [Repository Integrity](https://github.com/bormaxi8080/osint-timeline/actions/workflows/validate.yml) checks tracked files. [Timeline Library](https://github.com/bormaxi8080/osint-timeline/actions/workflows/pages.yml) rebuilds the archive, search and feeds from scratch, runs the validator, release gate and browser tests, then publishes only `_site/`. Draft-only pushes run integrity checks and skip Pages. Pull requests run tests without publishing. Editorial reports stay local.
@@ -22,6 +22,43 @@ Follow the [OSINTech editorial policy](https://osintech.dev/#editorial-policy). 
 - `library/topics.json` maps topic keys to labels, regular expressions and collection filenames. Add the Markdown file and its README reference together. Inferred topics never edit curated rows. `library/aliases.json` maps a normalized URL to its reviewed canonical URL. `library/overrides.json` accepts objects keyed by canonical URL with `name` and `type` fields. Resource IDs default to a hash of the normalized URL. Reviewed moves keep the original ID. Each mention records an issue, date, original link, description, source line and anchor.
 - Substack links in `library/substack.json` take precedence. Number and date must both match the public RSS title for automatic additions. Previously matched links are carried forward by number and date from the last deployment. For issues 14 and 47 the original title dates differ by one day. The links were checked against their contents. Issues 121–123 have both original and archived editions. Put the preferred address first.
 - The daily [source monitor](https://github.com/bormaxi8080/osint-timeline/actions/workflows/monitor-links.yml) uses the same release gate. It checks recent and unresolved addresses at most weekly and rotates older entries in 30 groups, with a ten-minute sampling budget. HEAD responses are advisory. It skips URL queries, IP literals and nonstandard ports. No redirects are followed. Only the last 12 dated status records and redirect fingerprints are retained per resource. The 10 December audit seeds matching public URLs. Live history and change comparisons use the previous Pages snapshot when available. A clean offline build uses the historical baseline.
+
+## Editorial Intelligence
+
+Run the commands from the project root in the Python environment described below. Store drafts and reports outside any Git checkout. The default private directory is `~/.local/share/osintech-review`. To keep a separate ledger, set `OSINTECH_REVIEW_HOME` for **both** review commands and the local build. The optional `--workspace` argument overrides the directory for one command only. Use a private directory on a local disk.
+
+### Review a draft
+
+```sh
+python -m tools.review_draft ~/Documents/private/next.md
+```
+
+Open the printed file URL. The Russian HTML report shows matching lines, the first and latest issue anchors, elapsed days, side-by-side descriptions, cached link status and suggested collection edits. A name or repository match is a lead for manual review. An exact canonical URL is stronger evidence. Links with different meaningful queries or fragments keep separate identities. Review categories manually.
+
+Run the same command with `--intentional TOKEN` or `--undo TOKEN` using a token from the report. Marks are scoped to the draft path. The report is replaced on the next review of that draft. Review is offline unless you add `--check-links`, which discloses eligible URLs to their hosts through HEAD requests. It skips queries, credentials, IP literals, private addresses and nonstandard ports. Neither tool sends text to a model.
+
+### Review a public suggestion
+
+Set `REF` to a public GitHub issue or PR URL and `URL` to the exact proposed address in the title or body. Quote both when invoking the command.
+
+```sh
+python -m tools.review_suggestion inspect "$REF" "$URL" --days 90
+python -m tools.review_suggestion show "$REF" "$URL"
+```
+
+Inspection fetches public GitHub metadata and the [HaGeZi TIF Mini](https://github.com/hagezi/dns-blocklists) domain list using system curl. No GitHub token is needed. Public search covers up to 1,000 results in the selected window (1–365 days), excluding the original submission. A shared normalized link or at least 82% wording similarity after URL removal qualifies. Matches in two other repositories within seven days of the submission flag possible promotion. Shared boilerplate can inflate counts. See the linked evidence before drawing conclusions.
+
+The report separates ownership, promotion, redirects and threat evidence. A list hit warrants investigation. An unknown domain has no verdict. Supply dated public evidence during inspection with repeatable `--evidence KIND YYYY-MM-DD URL`, where KIND is `owner`, `maintainer`, `promotion` or `confirmed-threat`. Reserve the last label for a confirmed public threat report. Add `--inspect-links` only when appropriate. It contacts up to ten submitted URLs, including the selected URL first, and checks up to six HEAD requests per chain. Every hop uses the source monitor restrictions. No response body is saved or executed.
+
+Inspection records a pending decision. Reinspection requires a fresh decision and retains earlier reasons. Use `show` to reopen the local snapshot offline. Choose one decision after review.
+
+```sh
+python -m tools.review_suggestion decline "$REF" "$URL" --reason "Outside the collection scope"
+python -m tools.review_suggestion approve "$REF" "$URL" --relevant --credible --reproducible --reason "Verified the documented example and source"
+python -m tools.review_suggestion export "$REF" "$URL"
+```
+
+Export prints only the approved address. Publication remains manual. The private `decisions.json` retains URLs, dates, sources, reasons and checks. Run draft review and `npm run build` with that ledger before pushing. Both block pending or declined entries known to the ledger. GitHub Actions cannot enforce local decisions on other machines and never reads the ledger. The public site does not receive private reports, submission snapshots or review notes.
 
 ## Data quality review
 

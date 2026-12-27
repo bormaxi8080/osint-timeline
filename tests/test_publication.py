@@ -9,6 +9,7 @@ import pytest
 from PIL import Image
 
 from tools.build_site import build
+from tools.editorial import check_approvals
 from tools.exports import exports
 from tools.inventory import inventory
 from tools.parse_issues import TOPICS, uid
@@ -36,6 +37,13 @@ def test_feed_ids_survive_domain_and_path_change(tmp_path):
 
 def test_rebuild_boundary(tmp_path, monkeypatch):
     root = Path.cwd()
+    private = tmp_path / "private"
+    private.mkdir()
+    for file in ("draft.html", "proposal.md", "decisions.json", "submission.html"):
+        (private / file).write_text("NEVER_INCLUDE_THIS_987654")
+    monkeypatch.setenv("OSINTECH_REVIEW_HOME", str(private))
+    tmp_path = tmp_path / "checkout"
+    tmp_path.mkdir()
     for folder in ["web", "library", "data/brand"]:
         shutil.copytree(root / folder, tmp_path / folder)
     monkeypatch.chdir(tmp_path)
@@ -89,6 +97,9 @@ def test_rebuild_boundary(tmp_path, monkeypatch):
     issue(1, "corrected")
     Path("README.md").write_text(f"[Two]({b})\n\n[One]({a})")
     stage()
+    # Even an unreadable local ledger must never be consumed in GitHub Actions.
+    monkeypatch.setattr("tools.build_site.check_approvals",
+                        lambda items: check_approvals(items, private))
     build()
     assert not Path("reports/editorial.json").exists()
     check_publication(out)

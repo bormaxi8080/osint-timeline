@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OSINTech · Редакторская проверка</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f1;--card:#fff;--ink:#142122;--accent:#146253;--line:#ccd7d1;--warn:#913709}
+@media(prefers-color-scheme:dark){:root{--bg:#101719;--card:#182225;--ink:#eaf4ee;--accent:#c0f485;--line:#385054;--warn:#ffd38e}}
+body{max-width:1100px;margin:auto;padding:4vw;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui;overflow-wrap:anywhere}
+section{padding:1.4em;margin:1.2em 0;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+a,summary,small{color:var(--accent)}summary{cursor:pointer}small{font-weight:650;letter-spacing:.05em}
+h1,h2,h3{line-height:1.2;margin:.45em 0}.warn{color:var(--warn);font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1em}
+.grid>div,li{border-top:1px solid var(--line);padding:.7em 0}ul{padding-left:1.2em}
+code{font-size:.9em}details{margin:1em 0}nav{display:flex;flex-wrap:wrap;gap:.7em}
+</style></head><body>
+{% macro link(href,label) %}<a href="{{href}}" target="_blank" rel="noopener noreferrer">{{label}} ↗</a>{% endmacro %}
+{% macro mention(m) %}{{link("https://timeline.osintech.dev/ru/issues/" ~ m.issue ~ "/#" ~ m.anchor, "№" ~ m.issue ~ " · " ~ m.date)}}{% endmacro %}
+<small>OSINTech / Локальный отчёт</small>
+{% if draft %}
+<h1>Проверка черновика</h1>
+<p>{{today}} · Ссылок {{rows|length}} · Повторы в черновике {{rows|selectattr("repeats")|list|length}} · Совпадения с архивом {{rows|selectattr("matches")|list|length}}</p>
+{% if blocked %}<p class="warn">Требуют решения редактора · {{blocked}}</p>{% endif %}
+<nav>{% for row in rows %}<a href="#{{row.token}}">L{{row.line}}</a>{% endfor %}</nav>
+{% for r in rows %}<section id="{{r.token}}">
+<small>Строка {{r.line}} · {{r.entry.type}} · {{r.health}}</small>
+<h2>{{link(r.url,r.url)}}</h2>
+{% if r.decision %}<p class="warn">Предложение · {{r.decision}}</p>{% endif %}
+{% if r.repeats %}<p>Совпадения в черновике на строках {{r.repeats|join(", ")}}</p>{% endif %}
+{% if r.repeats or r.matches %}<p class="warn">{{"Намеренный повтор" if r.intentional else "Проверить совпадение"}} · <code>{{"--undo" if r.intentional else "--intentional"}} {{r.token}}</code></p>{% endif %}
+{% for label,dest,existing in r.topics %}<p>{{"Проверить обновление строки" if existing else "Предложить для подборки"}} · {{link(dest,label)}}</p>{% endfor %}
+{% for m in r.matches %}<details {% if loop.first %}open{% endif %}>
+<summary>{{m.name}} · {{m.reasons|join(" / ")}} · {{m.days}} дн. с упоминания</summary>
+<p>Впервые {{mention(m.first)}} · Последнее {{mention(m.last)}}</p>
+<div class="grid"><div><b>Черновик</b><p>{{r.entry.text}}</p></div><div><b>Архив</b><p>{{m.last.text}}</p></div></div>
+</details>{% else %}<p>{{r.entry.text}}</p><small>Совпадений в архиве нет</small>{% endfor %}
+</section>{% else %}<p>Ссылок не найдено.</p>{% endfor %}
+{% else %}
+<h1>Входящее предложение</h1>
+<p>{{link(case.ref, case.author)}} · {{case.created}}</p><code>{{case.url}}</code>
+<section><h2>Решение редактора</h2>
+{% for d in log|reverse %}<p class="{{'warn' if d.action!='approve' else ''}}">{{d.date}} · {{d.action}} · {{d.reason}} · {{link(d.ref,"История")}}</p>{% endfor %}
+</section><section><h2>Похожие публикации автора</h2>
+<p>{{case.start}} — {{case.date}} · Без исходного предложения</p>
+<p>Issues {{case.matches|selectattr("kind","eq","issues")|list|length}} · PR {{case.matches|selectattr("kind","eq","pull")|list|length}} · Репозиториев {{case.repositories}}</p>
+{% if case.partial %}<p class="warn">Неполная выборка GitHub. Счётчики показывают нижнюю границу.</p>{% endif %}
+<p class="warn">{{"Возможная кампания" if case.burst else "Порог кампании не достигнут"}} · {{case.near}} похожих публикаций в пределах 7 дней от предложения. Порог — два других репозитория.</p>
+{% for m in case.matches %}<p>{{link(m.ref,m.repo)}} · {{m.date}} · сходство {{m.score}}% · общие адреса {{m.repeated|join(", ") or "—"}}</p>{% endfor %}
+<h3>Связь с проектом</h3>
+{% for kind,stamp,ref in case.citations if kind != "confirmed-threat" %}<p>{{stamp}} · {{link(ref,kind)}}</p>{% endfor %}{% for label,ref in case.affiliations if not (case.citations|map(attribute=0)|select("in",["owner","maintainer"])|list and "не подтверждены" in label) %}<p>{{link(ref,label)}}</p>{% endfor %}
+</section><section><h2>Риски загрузок и репутация</h2>
+<p>Активность автора не доказывает наличие вредоносного ПО. Совпадение домена требует отдельной проверки. Отсутствие данных не гарантирует безопасность.</p>
+{% for host,status,ref,stamp in case.reputation %}<p><b>{{host}}</b> · {{status}} · {{link(ref,"HaGeZi TIF Mini")}} · {{stamp}}</p>{% endfor %}
+{% for kind,stamp,ref in case.citations if kind == "confirmed-threat" %}<p class="warn">Угроза подтверждена редактором · {{stamp}} · {{link(ref,"Публичный отчёт")}}</p>{% endfor %}
+<h3>Переходы</h3>
+{% for chain in case.chains %}<ul>{% for h in chain %}<li>{{h.status}} · {{h.url}} <strong class="warn">{{h.flags|join(" · ")}}</strong></li>{% endfor %}</ul>{% endfor %}
+{% for url in case.urls[case.chains|length:] %}<p>Без сетевой проверки · {{url}}</p>{% endfor %}
+</section>{% endif %}
+</body></html>

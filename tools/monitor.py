@@ -13,14 +13,20 @@ from .parse_issues import catalog, parse, uid
 from .sources import classify, health
 
 
-def check(url):
+def inspect_head(url):
+    """One validated hop. Only the local reviewer sees the destination."""
     # No cookies, redirects, credentials, arbitrary ports, IP literals or private networks.
-    u = urlsplit(url)
+    try:
+        u = urlsplit(url)
+    except ValueError:
+        return None
     host = u.hostname
     if (
         u.scheme not in {"https", "http"}
         or not host
         or u.netloc != host
+        or not all(c.isascii() and (c.isalnum() or c in ".-") for c in host)
+        or any(ord(c) < 33 or c == "\\" for c in url)
         or "." not in host
         or u.query
     ):
@@ -58,20 +64,28 @@ def check(url):
                 "-o",
                 "/dev/null",
                 "-w",
-                "%{http_code}\n%{redirect_url}",
+                "%{http_code}\n%{content_type}\n%header{content-disposition}\n%{redirect_url}",
                 "--",
                 url,
             ],
-            capture_output=True,
+            capture_output=True, check=False,
             text=True,
             timeout=8,
         )
         if response.returncode:
-            return 0, None
-        code, _, location = response.stdout.partition("\n")
-        return int(code), uid(location) if location else None
+            return 0, '', '', ''
+        code, mime, disposition, location = response.stdout.split("\n", 3)
+        return int(code), location, mime, disposition
     except (OSError, ValueError, subprocess.TimeoutExpired):
-        return 0, None
+        return 0, '', '', ''
+
+
+def check(url):
+    result = inspect_head(url)
+    if result is None:
+        return None
+    code, location, _, _ = result
+    return code, uid(location) if location else None
 
 
 def main():

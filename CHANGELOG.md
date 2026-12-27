@@ -2,6 +2,15 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.12.0 · 2026-12-27
+
+### Editorial Intelligence
+
+- Review private Markdown drafts offline with `python -m tools.review_draft`. Compare descriptions with the archive, follow first and latest mentions, mark intentional repeats, check link status and review topic or collection suggestions.
+- Review incoming GitHub issues and pull requests with `python -m tools.review_suggestion`. Compare dated submissions, repeated destinations, wording and public affiliations. Report incomplete search results explicitly.
+- Keep campaign indicators separate from dated domain reputation evidence. Offer bounded, opt-in HEAD checks that validate each redirect and flag domain changes and possible downloads.
+- Record declines and approvals outside Git. Require a reason and three editorial checks before exporting an approved URL. Block pending and declined links during draft review and local builds with the same ledger. Keep private files out of CI and Pages.
+
 ## 1.11.1 · 2026-12-27
 
 ### Data quality

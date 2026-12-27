@@ -13,6 +13,7 @@ from PIL import Image, ImageOps
 from .comparisons import COMPARISONS
 from .directory import directory as resource_directory
 from .discovery import build_index
+from .editorial import check_approvals
 from .exports import analysis, changes, editorial, exports
 from .identity import redirects
 from .indexes import collections, search_rows
@@ -58,6 +59,7 @@ def covers(issues):
 
 def build():
     issues = list(parse())
+    check_approvals(issues)
     resources = catalog(issues)
     moved = redirects(resources)
     groups = list(collections(issues, resources, ROOT))

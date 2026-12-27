@@ -1,6 +1,6 @@
 # Library roadmap
 
-The current release is [v1.11.1](CHANGELOG.md). Weekly publishing is independent of software releases.
+The current release is [v1.12.0](CHANGELOG.md). Weekly publishing is independent of software releases.
 
 ## Completed milestones
 
@@ -36,30 +36,32 @@ The current release is [v1.11.1](CHANGELOG.md). Weekly publishing is independent
 - [x] Strip only known tracking parameters. Test meaningful queries and fragments, GitHub URL variants and unrelated pages on the same domain.
 - [x] Turn duplicate candidates into a regular review queue. Record approved merges in `library/aliases.json`, retain original URLs and test that no mentions disappear.
 
-## Proposed milestones
-
-Continue with **1.12 Editorial Intelligence**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
-
-### 1.12 · Editorial Intelligence
+### 1.12.0 · Editorial Intelligence
 
 - [x] Generate the local `reports/editorial.json` report for repeats, possible duplicates, first mentions, collection candidates and Substack checks.
-- [ ] Add a local command such as `python -m tools.review_draft` that accepts a draft outside the public repository and produces a clickable local HTML report.
-- [ ] Match by URL, name and GitHub repository. Flag duplicates within the draft and across issues. Let the editor mark intentional repeats.
-- [ ] Link to first and most recent mentions, show days since the last appearance and compare descriptions side by side. Test with Magika in issues #47 and #105.
-- [ ] Suggest categories, additions to curated collections and updates to existing rows. Leave editorial decisions to the author.
-- [ ] Show link health and offer an optional URL check using the source monitor policy. Keep the rest of the review usable offline.
-- [ ] Keep confidential drafts outside Git. Never send draft text to Pages or external models. Test that drafts and reports stay out of Git, Pages and CI artifacts.
+- [x] Add a [local review command](LIBRARY.md#editorial-intelligence) `python -m tools.review_draft` that accepts a draft outside the public repository and produces a clickable local HTML report.
+- [x] Match by URL, name and GitHub repository. Flag duplicates within the draft and across issues. Let the editor mark intentional repeats.
+- [x] Link to first and most recent mentions, show days since the last appearance and compare descriptions side by side. Test with Magika in issues #47 and #105.
+- [x] Suggest categories, additions to curated collections and updates to existing rows. Leave editorial decisions to the author.
+- [x] Show link health and offer an optional URL check using the source monitor policy. Keep the rest of the review usable offline.
+- [x] Keep confidential drafts outside Git. Never send draft text to Pages or external models. Test that drafts and reports stay out of Git, Pages and CI artifacts.
 
 #### Incoming resource suggestions from issues and pull requests
 
-- [ ] Count similar public issues and pull requests from the submitter over a stated time window. Show timestamps and the number of distinct repositories.
-- [ ] Find repeated URLs and near-identical proposals across repositories. Link to representative submissions for comparison.
-- [ ] Check whether the submitter owns, maintains or promotes the suggested resource. Cite public evidence and mark uncertain affiliations as unconfirmed.
-- [ ] Check domain reputation against public threat reports. Record sources and dates, and distinguish unknown reputation from a confirmed threat.
-- [ ] Inspect external links, redirect chains and final destinations for unexpected domains or downloads without executing submitted code or files.
-- [ ] Flag possible promotional campaigns using submission timing, repeated wording and shared destinations. Show the evidence and assess malware risk separately.
-- [ ] Maintain a local list of declined sources with the URL, decision date and reason. Flag repeat submissions for reconsideration and keep the list out of Git and Pages.
-- [ ] Require explicit editorial approval before publishing any suggested resource. Review relevance, source credibility and reproducibility, and record the decision locally.
+Use `python -m tools.review_suggestion` from the repository root. The decision log stays on the editor’s machine.
+
+- [x] Count similar public issues and pull requests from the submitter over a stated time window. Show timestamps and the number of distinct repositories.
+- [x] Find repeated URLs and near-identical proposals across repositories. Link to representative submissions for comparison.
+- [x] Check whether the submitter owns, maintains or promotes the suggested resource. Cite public evidence and mark uncertain affiliations as unconfirmed.
+- [x] Check domain reputation against public threat reports. Record sources and dates, and distinguish unknown reputation from a confirmed threat.
+- [x] Inspect external links, redirect chains and final destinations for unexpected domains or downloads without executing submitted code or files.
+- [x] Flag possible promotional campaigns using submission timing, repeated wording and shared destinations. Show the evidence and assess malware risk separately.
+- [x] Maintain a local list of declined sources with the URL, decision date and reason. Flag repeat submissions for reconsideration and keep the list out of Git and Pages.
+- [x] Require explicit editorial approval before publishing any suggested resource. Review relevance, source credibility and reproducibility, and record the decision locally.
+
+## Proposed milestones
+
+Continue with **1.13 Resource Intelligence**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
 
 ### 1.13 · Resource Intelligence
 
