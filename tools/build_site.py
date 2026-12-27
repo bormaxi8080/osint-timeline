@@ -10,6 +10,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
 from PIL import Image, ImageOps
 
+from .directory import directory as resource_directory
 from .discovery import build_index
 from .exports import analysis, changes, editorial, exports
 from .indexes import collections, search_rows
@@ -121,6 +122,12 @@ def build():
                 localized = title.replace("Issue #", "Выпуск №")
             elif ru and template != "resource":
                 localized = translate(title)
+            if template == "listing":
+                group = kw["group"]
+                label = translate(title) if ru else title
+                localized = f"{label} · {'Ресурсы OSINT' if ru else 'OSINT resources'}"
+                if len(group["paths"]) > 1:
+                    localized += f" · {kw['number']}/{len(group['paths'])}"
             html = layout.render(
                 path=path, title=localized, ru=ru, root=ROOT + prefix,
                 tr=translate if ru else str, **kw
@@ -192,6 +199,13 @@ def build():
     page("collections/", "collections", "Collections")
     for c in groups:
         page("collections/" + c["key"] + "/", "collection", c["label"], c=c)
+    sections = list(resource_directory(resources))
+    page("directory/", "directory", "Resource directory", sections=sections)
+    for group in sections:
+        key = group["key"]
+        label = TOPICS[key]["label"] if group["field"] == "topic" else key
+        for number, (path, batch) in enumerate(zip(group["paths"], group["parts"]), 1):
+            page(path, "listing", label, group=group, batch=batch, number=number)
     for rid, r in resources.items():
         page("resources/" + rid + "/", "resource", r["name"], r=r)
     page("health/", "health", "Source health")

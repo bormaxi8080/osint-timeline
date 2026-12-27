@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% block content %}
 <article><a href="{{root}}resources/">{{tr('← Resource index')}}</a>
 <h1 class="resource-name">{{r.name}}</h1>
-<div class="bar"><button class="save" data-label="{{r.name}}">{{tr('Save resource')}}</button><small>{{tr(r.type)}} · {{tr(r.status)}}</small><a href="{{r.url}}">{{tr('Visit')}} {{r.domain}} ↗</a></div>
+<div class="bar"><button class="save" data-label="{{r.name}}">{{tr('Save resource')}}</button><small><a href="{{root}}directory/type/{{r.type}}/">{{tr(r.type)}}</a> · {{tr(r.status)}}</small><a href="{{r.url}}">{{tr('Visit')}} {{r.domain}} ↗</a></div>
 <p>{{tr('First seen')}} {{r.mentions[-1].date|pretty}} {{tr('· Last seen')}} {{r.mentions[0].date|pretty}}</p>
-<div class="bar">{% for t in r.topics %}<a class="pill" href="{{root}}resources/?topic={{t}}">{{tr(topics[t].label)}}</a>{% endfor %}</div>
+<div class="bar">{% for t in r.topics %}<a class="pill" href="{{root}}directory/topic/{{t}}/">{{tr(topics[t].label)}}</a>{% endfor %}</div>
 {% if r.checks %}<details><summary>{{tr('Source health ·')}} {{r.checks[-1].date|pretty if ru else r.checks[-1].date}}</summary>
 {% for check in r.checks|reverse %}<p>{{check.date|pretty if ru else check.date}} · {{tr(check.status)}} {% if check.code %}· HTTP {{check.code}}{% endif %}</p>{% endfor %}</details>{% endif %}
 <h2>{{tr('Mention history ·')}} {{r.mentions|length}}</h2>

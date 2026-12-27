@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<a href="{{root}}directory/">← {{tr('Resource directory')}}</a>
+<h1>{{title}}</h1>
+<p>{{tr('Resources')}} · {{group.total}} · {% if ru %}По дате последнего упоминания. Классификация частично автоматическая.{% else %}Newest mentions first. Classifications are partly automated.{% endif %}</p>
+<div class="bar"><a href="{{root}}resources/?{{group.field}}={{group.key}}">{{tr('Search')}} →</a>
+{% if group.field=='topic' %}<a href="{{root}}collections/{{group.key}}/">{{tr('Editorial selections')}} →</a>{% endif %}</div>
+{% for item in batch %}{% set m=item.mentions[0] %}
+<section class="box"><small>{{item.domain}} · <a href="{{root}}issues/{{m.issue}}/#{{m.anchor}}">#{{m.issue}} · {{m.date|pretty}}</a></small>
+<h3 class="resource-name"><a href="{{root}}resources/{{item.id}}/">{{item.name}}</a></h3>
+<p>{{m.text|truncate(180)}}</p></section>
+{% endfor %}
+{% if group.paths|length>1 %}<div class="bar">{% for url in group.paths %}
+{% if loop.index==number %}<strong aria-current="page">{{number}}</strong>{% else %}<a class="pill" href="{{root}}{{url}}">{{loop.index}}</a>{% endif %}
+{% endfor %}</div>{% endif %}
+{% endblock %}

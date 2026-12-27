@@ -5,8 +5,9 @@ import re
 from collections import defaultdict
 
 from .build_site import ASSETS, BASE, BRAND
+from .directory import directory
 from .discovery import BLOCK, STRIDE, fingerprint
-from .indexes import search_rows
+from .indexes import collections, search_rows
 from .parse_issues import TOPICS, catalog, parse
 from .sources import STATES, health
 
@@ -102,6 +103,8 @@ def check_metadata(out, issues, resources):
 def check_publication(out):
     issues = list(parse())
     resources = catalog(issues)
+    # Editorial collections add topic tags to matching resources during publication.
+    list(collections(issues, resources, "/"))
     check_metadata(out, issues, resources)
     allowed = {
         out / file
@@ -140,6 +143,9 @@ def check_publication(out):
     allowed.update(out / "collections" / topic / "index.html" for topic in TOPICS)
     allowed.update(out / "issues" / str(i["id"]) / "index.html" for i in issues)
     allowed.update(out / "resources" / key / "index.html" for key in resources)
+    allowed.add(out / "directory/index.html")
+    allowed.update(out / path / "index.html" for group in directory(resources)
+                   for path in group["paths"])
     pages = [p.relative_to(out) for p in allowed if p.name == "index.html"]
     allowed.update(out / "ru" / p for p in pages)
     allowed |= check_lookup(

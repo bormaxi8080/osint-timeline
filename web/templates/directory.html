@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<a href="{{root}}resources/">← {{tr('Resources')}}</a>
+<h1>{{title}}</h1>
+{% for field in ['topic','type'] %}
+<h2>{{tr('Topic' if field=='topic' else 'Type')}}</h2>
+<div class="grid">{% for g in sections if g.field==field %}
+<a class="box" href="{{root}}{{g.paths[0]}}"><small>{{g.total}}</small>
+<h3>{{tr(topics[g.key].label) if field=='topic' else tr(g.key)|capitalize if g.key!='api' else 'API'}} →</h3></a>
+{% endfor %}</div>{% endfor %}
+{% endblock %}

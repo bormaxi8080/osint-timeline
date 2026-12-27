@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% block content %}
 <small class="eyebrow">{% if catalog %}{{tr("Resources")}} · {{resources|length}}{% else %}{{tr("Issues")}} · {{issues|length}}{% endif %}</small>
 <h1>{{title}}</h1>
+{% if catalog %}<a class="line" href="{{root}}directory/">{{tr('Resource directory')}} →</a>{% endif %}
 <form class="filters" id="query" data-version="{{index_version}}" data-index="{{'resources' if catalog else 'search'}}">
 <input type="hidden" name="first"><small id="first-date"></small>
 <div class="bar"><input type="search" name="q" aria-label="{{tr('Search')}}" placeholder='{% if ru %}Например, Magika, "Google Maps" или #105{% else %}Try Magika, "Google Maps" or #105{% endif %}'><button class="primary">{{tr('Search')}}</button><a href="{{root}}{{path}}">{{tr('Reset')}}</a></div>
