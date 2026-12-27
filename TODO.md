@@ -1,6 +1,6 @@
 # Library roadmap
 
-The current release is [v1.14.0](CHANGELOG.md). Weekly publishing is independent of software releases.
+The current release is [v1.14.0 · Advanced Search](CHANGELOG.md#advanced-search). All seven search tasks are complete. Weekly publishing is independent of software releases.
 
 ## Completed milestones
 
@@ -81,7 +81,18 @@ Use `python -m tools.review_suggestion` from the repository root. The decision l
 
 ## Proposed milestones
 
-Continue with **1.15 Personal library**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
+Next up is **1.15 Personal library**. Readers can already save searches and export bookmarks. The remaining work covers organization, changes since the last visit and notes in exports.
+
+As of v1.14.0, 64 checklist items are complete and 21 remain open. Proposed versions are provisional.
+
+| Milestone | Completed | Open |
+| --- | ---: | ---: |
+| 1.15 Personal library | 2 | 3 |
+| 1.16 Advanced analytics | 2 | 4 |
+| 1.17 Discovery | 1 | 3 |
+| 2.0 OSINTech Knowledge Graph | 1 | 4 |
+| 2.1 Semantic search | 1 | 3 |
+| 2.2 OSINTech Research Assistant | 0 | 4 |
 
 ### 1.15 · Personal library
 
