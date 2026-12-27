@@ -219,11 +219,15 @@ def build():
         [{k: i[k] for k in ("id", "date", "topics")} for i in issues],
     )
     emit(
+        "robots.txt",
+        f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n",
+    )
+    emit(
         "sitemap.xml",
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(
             f"<url><loc>{BASE}{p.parent.relative_to(OUT).as_posix().strip('.').rstrip('/')}{'/' if p.parent != OUT else ''}</loc></url>"
-            for p in sorted(OUT.rglob("index.html"))
+            for p in sorted(OUT.rglob("index.html")) if p.parent.name != "saved"
         )
         + "</urlset>",
     )

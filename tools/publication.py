@@ -112,6 +112,7 @@ def check_publication(out):
             "feed.json",
             "issues.bib",
             "sitemap.xml",
+            "robots.txt",
             "issues.json",
             "substack.json",
             "changes.json",

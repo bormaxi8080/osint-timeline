@@ -6,7 +6,19 @@
 <html lang="{{ 'ru' if ru else 'en' }}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ title }} · OSINTech Timeline</title>
-<meta name="description" content="{{tr('Weekly OSINT research, tools, investigations and services curated by Maxim Marshak since 2023.')}}">
+{% set summary -%}
+{% if r is defined %}{{r.name}} · {{r.domain}} · {{tr('Mention history ·')}} {{r.mentions|length}} · {{r.mentions[0].text|striptags|truncate(110)}}
+{% elif i is defined %}{{title}} · {{i.entries|selectattr('heading')|map(attribute='text')|list|join(' · ')|truncate(135)}}
+{% else %}{{title}} · {{tr('Weekly OSINT research, tools, investigations and services curated by Maxim Marshak since 2023.')}}{% endif %}
+{%- endset %}
+<meta name="description" content="{{summary|trim}}">
+<meta property="og:title" content="{{title}} · OSINTech Timeline">
+<meta property="og:description" content="{{summary|trim}}">
+<meta property="og:url" content="{{base}}{{ 'ru/' if ru else '' }}{{path}}">
+<meta property="og:type" content="{{'article' if i is defined else 'website'}}">
+<meta name="twitter:card" content="summary_large_image">
+{% if path == 'saved/' %}<meta name="robots" content="noindex,follow">{% endif %}
+{% if not path %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OSINTech Timeline","url":"https://timeline.osintech.dev/"}</script>{% endif %}
 <link rel="canonical" href="{{base}}{{ 'ru/' if ru else '' }}{{path}}">
 <link rel="alternate" hreflang="en" href="{{base}}{{path}}">
 <link rel="alternate" hreflang="ru" href="{{base}}ru/{{path}}">
@@ -15,6 +27,16 @@
 <link rel="icon" href="{{site}}assets/favicon.png">
 <link rel="stylesheet" href="{{site}}assets/style.css?v={{version}}">
 <script src="{{site}}assets/app.js?v={{version}}" defer></script>
+<script>
+if (location.origin === 'https://timeline.osintech.dev') {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = '{"token":"c270036584c448e7b79a396740996683"}';
+  beacon.referrerPolicy = 'no-referrer';
+  document.head.append(beacon);
+}
+</script>
 </head><body data-root="{{site}}" data-pages="{{root}}">
 <a class="skip" href="#main">{{tr('Skip to content')}}</a>
 <div class="os-network" role="navigation" aria-label="OSINTech">
