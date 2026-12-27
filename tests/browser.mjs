@@ -42,6 +42,11 @@ try {
         : {},
     );
     try {
+      if (process.env.SEARCH_BENCH) {
+        const { measure } = await import("./search-bench.mjs");
+        await measure(browser, base, engine.name());
+        continue;
+      }
       const p = await browser.newPage({
         viewport: { width: engine === webkit ? 390 : 1320, height: 870 },
       });
@@ -453,6 +458,67 @@ try {
         assert.match(await p.locator("article").innerText(), /KrillinAI/);
         await go(prefix + "resources/60c94505a67998df/");
         assert.equal(await p.locator('a[href$="/resources/da03a413997783b7/"]').count(), 1);
+      }
+      for (const prefix of ["", "ru/"]) {
+        const query = async (q) => {
+          await go(prefix + "resources/?q=" + encodeURIComponent(q));
+          await p.waitForSelector("#results [data-pick]");
+        };
+        await query("org:google has:api has:github first:2024 last:2025 mentions:>1 is:new");
+        assert.match(await p.locator("#results small").first().innerText(), /#47/);
+        await p.locator("[data-pick]").first().check();
+        await p.fill('[name=q]', "platform:lin");
+        assert(await p.locator('option[value="platform:linux"]').count());
+        await p.fill('[name=q]', "platform:linux");
+        await p.click("#query .primary");
+        await p.waitForURL(/platform%3Alinux/);
+        await p.waitForSelector("#results [data-pick]");
+        await p.locator("[data-pick]").first().check();
+        assert.match(await p.locator("#comparison table").innerText(), /Apache-2.0/);
+        assert.match(await p.locator("#comparison table").innerText(), /Linux/);
+        await p.selectOption("[name=sort]", "mentions");
+        await p.waitForSelector("#results [data-pick]");
+        assert(p.url().includes("sort=mentions"));
+        await query("license:mit");
+        await p.goto(base + prefix + "search/?q=mentions%3A%3E1&sort=first");
+        await p.waitForURL(base + prefix + "resources/?q=mentions%3A%3E1&sort=first");
+        for (const sort of ["first", "last", "mentions"]) {
+          await p.selectOption("[name=sort]", sort);
+          await p.waitForSelector("#results [data-pick]");
+          const values = (await p.locator("#results .box small:nth-of-type(2)").allTextContents())
+            .map(text => text.match(/(\d{4}-\d\d-\d\d) → (\d{4}-\d\d-\d\d) · ×(\d+)/))
+            .map(m => sort === "first" ? m[1] : sort === "last" ? m[2] : Number(m[3]));
+          assert(values.length > 1);
+          assert(values.every((v,i) => !i || (sort === "first" ? v >= values[i-1] : v <= values[i-1])));
+        }
+        await query("is:repeated");
+        const picks = p.locator("[data-pick]");
+        await picks.nth(5).waitFor();
+        for (let i = 0; i < 5; i++) await picks.nth(i).check();
+        assert(await picks.nth(5).isDisabled());
+        await p.locator("#comparison button").first().click();
+        assert(await picks.nth(5).isEnabled());
+        assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+        await query("magika is:rediscovered");
+        assert.match(await p.locator("#results small").first().innerText(), /#105/);
+        await go(prefix + "resources/?q=org:google+-domain:github.com");
+        await p.waitForSelector("#suggestions button");
+        assert.equal(await p.locator("#results h3").count(), 0);
+        await go(prefix + "resources/?q=magkia");
+        await p.locator("#suggestions button").filter({hasText:/magika/i}).click();
+        await p.waitForSelector("#results mark");
+        for (const [term, variants] of [
+          ["геолокация", ["geolocation", "geoint", "geospatial"]],
+          ["распознавание лиц", ["face recognition", "facial recognition"]],
+        ]) {
+          await query(term);
+          const count = await p.locator("#results-count").innerText();
+          await p.waitForSelector("#results mark");
+          for (const variant of variants) {
+            await query(variant);
+            assert.equal(await p.locator("#results-count").innerText(), count);
+          }
+        }
       }
       await go("issues/148/#e-577b9180c30542d3-148");
       assert.match(await p.locator(".entry:target").innerText(), /Camoufox/i);

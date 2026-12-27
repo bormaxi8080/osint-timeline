@@ -30,6 +30,23 @@ def documents(records, catalog):
             yield record, record, anchor, record.get("urls", [])
 
 
+def profile_keys(record):
+    """Only reviewed facts supply profile filters. GitHub also accepts direct links."""
+    fields = {"Organization": "org", "Platforms": "platform", "License": "license"}
+    for fact in record.get("facts", []):
+        label = fact["label"]
+        for part in fact["parts"]:
+            if label in fields:
+                yield fields[label] + ":" + part.lower()
+            elif label == "Interface" and part == "API":
+                yield "has:api"
+            elif label == "Repository" and urlsplit(part).hostname == "github.com":
+                yield "has:github"
+    if any(urlsplit(m["url"]).hostname in {"github.com", "www.github.com"}
+           for m in record["mentions"]):
+        yield "has:github"
+
+
 def build_index(mode, records, data):
     catalog = mode == "resources"
     terms = defaultdict(lambda: defaultdict(list))
@@ -47,6 +64,11 @@ def build_index(mode, records, data):
         issues.append(item["issue"])
         if catalog:
             groups[ref].append(row)
+            for key in sorted(set(profile_keys(record))):
+                posting(key).append(row * STRIDE)
+            activity = record.get("activity", {}).get(item["issue"])
+            if activity:
+                posting("is:" + activity["status"].lower()).append(row * STRIDE)
         facets["type:" + record["type"]].append(row)
         for topic in record["topics"]:
             facets["topic:" + topic].append(row)

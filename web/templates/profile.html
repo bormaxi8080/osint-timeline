@@ -2,7 +2,7 @@
 <div class="profile">
 <div class="row"><strong>{{tr('Verified details')}}</strong><small>{{r.reviewed|pretty}}</small></div>
 <dl>{% for fact in r.facts %}
-<dt>{{tr(fact.label)}}</dt><dd>
+<dt>{{tr(fact.label)}}</dt><dd data-field="{{fact.label}}">
 {% if fact.url %}<a href="{{fact.parts[0]}}">{{fact.parts[0]|replace("https://","")|replace("http://","")|truncate(40,True)}} ↗</a>
 {% else %}{% for part in fact.parts %}{{tr(part)}}{{ ', ' if not loop.last }}{% endfor %}{% endif %}
 {% if not fact.url or fact.source != fact.parts[0] %}<a class="citation" href="{{fact.source}}" aria-label="{{tr(fact.label)}} · {{tr('Evidence')}}">{{tr('Evidence')}} ↗</a>{% endif %}

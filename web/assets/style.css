@@ -910,3 +910,12 @@ header nav { flex-basis:100%; order:1 }
   .profile dt { margin-top: 10px; }
   .issue-stats dl > div:last-child { padding-left: 0; border: 0; }
 }
+
+#examples, #suggestions, #comparison .bar { flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+#examples button { font: .85rem var(--mono); }
+#results label { display: block; margin-top: .75rem; cursor: pointer; }
+#results mark { background: var(--ink); color: var(--bg); }
+#comparison > div:last-child { overflow-x: auto; }
+#comparison table { width: 100%; border-collapse: collapse; }
+#comparison th, #comparison td { min-width: 10rem; padding: .7rem; text-align: left; vertical-align: top; border: 1px solid var(--line); overflow-wrap: anywhere; }
+#comparison td { min-width: 13rem; }

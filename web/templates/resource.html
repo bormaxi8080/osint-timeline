@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block content %}
-<article><a href="{{root}}resources/">{{tr('← Resource index')}}</a>
+<article data-status="{{tr(r.status)}}" data-type="{{tr(r.type)}}"><a href="{{root}}resources/">{{tr('← Resource index')}}</a>
 <h1 class="resource-name">{{r.name}}</h1>
 <div class="bar"><button class="save" data-label="{{r.name}}">{{tr('Save resource')}}</button><small>{{tr(r.status)}}</small><a href="{{r.url}}">{{tr('Visit')}} {{r.domain}} ↗</a></div>
 <p>{{tr('First seen')}} {{r.mentions[-1].date|pretty}} {{tr('· Last seen')}} {{r.mentions[0].date|pretty}}</p>

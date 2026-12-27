@@ -1,6 +1,6 @@
 # Library roadmap
 
-The current release is [v1.13.0](CHANGELOG.md). Weekly publishing is independent of software releases.
+The current release is [v1.14.0](CHANGELOG.md). Weekly publishing is independent of software releases.
 
 ## Completed milestones
 
@@ -69,19 +69,19 @@ Use `python -m tools.review_suggestion` from the repository root. The decision l
 - [x] Label first appearances as **New**, subsequent mentions as **Repeated** and returns after a gap of at least 180 days as **Rediscovered**. Require evidence for **Updated**, **Moved** and **Discontinued**. A failed check means **Unavailable** only.
 - [x] Summarize new, repeated, rediscovered and updated resources per issue. Define counting rules so multiple links and overlapping labels do not inflate totals.
 
-## Proposed milestones
-
-Continue with **1.14 Advanced search**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
-
-### 1.14 · Advanced search
+### 1.14.0 · Advanced Search
 
 - [x] Support first-mention filtering via URL parameters such as `?first=2024-02`. Test combined filters and shareable search URLs in both languages.
-- [ ] Add search-box history filters such as `is:new`, `is:repeated`, `mentions:>3`, `first:2024` and `last:2026`.
-- [ ] Support `org:google`, `platform:linux`, `license:mit`, `has:api`, `has:github` and exclusions such as `-domain:github.com`.
-- [ ] Add autocomplete, operator hints, spelling suggestions, synonyms, abbreviations, highlighted matches and useful suggestions for empty results.
-- [ ] Sort by first mention, last mention or mention count. Let readers compare 2–5 resources by features, availability, history, license and platform.
-- [ ] Add a reviewed English–Russian search glossary. Test “геолокация” against geolocation, GEOINT and geospatial, and “распознавание лиц” against face recognition and facial recognition. Preserve original issue text.
-- [ ] Measure latency, request counts and transferred bytes for representative desktop and mobile queries.
+- [x] Add search-box history filters such as `is:new`, `is:repeated`, `mentions:>3`, `first:2024` and `last:2026`.
+- [x] Support `org:google`, `platform:linux`, `license:mit`, `has:api`, `has:github` and exclusions such as `-domain:github.com`.
+- [x] Add autocomplete, operator hints, spelling suggestions, synonyms, abbreviations, highlighted matches and useful suggestions for empty results.
+- [x] Sort by first mention, last mention or mention count. Let readers compare 2–5 resources by features, availability, history, license and platform.
+- [x] Add a reviewed English–Russian search glossary. Test “геолокация” against geolocation, GEOINT and geospatial, and “распознавание лиц” against face recognition and facial recognition. Preserve original issue text.
+- [x] Measure latency, request counts and transferred bytes for representative desktop and mobile queries. See [measurements](LIBRARY.md#advanced-search).
+
+## Proposed milestones
+
+Continue with **1.15 Personal library**. Versions are provisional. Checked tasks below describe work already shipped. Open tasks define the remaining scope of each milestone.
 
 ### 1.15 · Personal library
 

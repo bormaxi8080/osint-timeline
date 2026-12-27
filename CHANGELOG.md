@@ -2,6 +2,15 @@
 
 Semantic versions and Git tags apply to the library, tooling and repository structure. Publishing or correcting issues, artwork, editorial tables and drafts requires no release or changelog entry.
 
+## 1.14.0 · 2026-12-27
+
+### Advanced Search
+
+- Filter by appearance, mention count, first and last dates, organization, platform, license, API and GitHub. Exclude terms and filters with a leading minus.
+- Add English and Russian query hints, completion, typo suggestions, a curated bilingual glossary, match highlighting and recovery actions for empty results.
+- Sort resources by history and compare two to five cards across queries. Keep unverified fields explicitly unknown.
+- Record reproducible cold search measurements for desktop Chromium and mobile WebKit in [the library guide](LIBRARY.md#advanced-search).
+
 ## 1.13.0 · 2026-12-27
 
 ### Resource Intelligence

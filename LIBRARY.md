@@ -131,3 +131,19 @@ Only software changes update `VERSION`, [CHANGELOG](CHANGELOG.md) and a matching
 ### Tool comparisons
 
 The [comparison index](https://timeline.osintech.dev/compare/) links paired records to their latest issue mentions. Edit both language variants in `tools/comparisons.py`. Each pair uses stable resource IDs. If either source leaves the archive, the build omits the pair and its links. Verify both languages with the normal site build and `python -m tools.verify`.
+
+### Advanced search
+
+Search and Resources share the same query syntax. Resource filters and sorting open Resources, preserving language and filters. Try `org:google has:api first:2024 last:2025`, `platform:linux`, `license:mit`, `has:github`, `mentions:>3` or `-domain:github.com`. Counts accept =, <, <=, > and >=. First and last dates accept a year, month or full ISO date. Counts and endpoints cover all citations, even when only one matches. Sort by earliest first mention, latest last mention or most citations.
+
+`is:new`, `is:repeated` and `is:rediscovered` match the appearance in an issue under the 1.13 rules. Combine with a year or issue number to narrow the period. Each card appears once per query. Profile filters use verified facts. GitHub includes direct github.com citations. Missing evidence leaves the corresponding comparison field unknown. Select two to five cards across queries on the same page. Reloading clears the selection.
+
+Edit the reviewed groups in `web/assets/search.js` together with bilingual browser tests. For example, геолокация expands to geolocation, GEOINT and geospatial. Распознавание лиц includes face recognition and facial recognition. These are discovery aids. Quote a phrase to bypass expansion. Original issues remain unchanged.
+
+Run `SEARCH_BENCH=1 npm test` after building. The table gives medians of three fresh contexts per query on the local uncompressed server, from navigation to the first page of previews. Counts include assets and documents. Bytes exclude headers. WebKit simulates a 390 px mobile viewport without network or CPU throttling. Results are local baselines, not production timings.
+
+| Query | Chromium 1320 px (ms) | WebKit 390 px (ms) | Requests (both) | Body bytes (both) |
+| --- | ---: | ---: | ---: | ---: |
+| org:google has:api | 71 | 122 | 12 | 270110 |
+| геолокация | 82 | 122 | 39 | 465925 |
+| is:repeated | 82 | 124 | 34 | 332081 |
