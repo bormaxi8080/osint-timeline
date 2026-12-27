@@ -7,7 +7,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ title }} · OSINTech Timeline</title>
 {% set summary -%}
-{% if batch is defined %}{{title}} · {{group.total}} {{tr('Resources')}} · {{batch[0].mentions[0].date}} – {{batch[-1].mentions[0].date}} · {{batch[:3]|map(attribute='name')|join(', ')|truncate(65)}}
+{% if pair is defined %}{{title}} · {{pair[1][ru]}} {{pair[4][ru]}}
+{% elif batch is defined %}{{title}} · {{group.total}} {{tr('Resources')}} · {{batch[0].mentions[0].date}} – {{batch[-1].mentions[0].date}} · {{batch[:3]|map(attribute='name')|join(', ')|truncate(65)}}
 {% elif r is defined %}{{r.name}} · {{r.domain}} · {{tr('Mention history ·')}} {{r.mentions|length}} · {{r.mentions[0].text|striptags|truncate(110)}}
 {% elif i is defined %}{{title}} · {{i.entries|selectattr('heading')|map(attribute='text')|list|join(' · ')|truncate(135)}}
 {% else %}{{title}} · {{tr('Weekly OSINT research, tools, investigations and services curated by Maxim Marshak since 2023.')}}{% endif %}
@@ -20,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 {% if path == 'saved/' %}<meta name="robots" content="noindex,follow">{% endif %}
 {% if not path %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OSINTech Timeline","url":"https://timeline.osintech.dev/"}</script>{% endif %}
-{% if r is defined or i is defined or sections is defined or batch is defined %}
+{% if r is defined or i is defined or sections is defined or batch is defined or path.startswith('compare/') %}
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Article" if i is defined else ("WebPage" if r is defined else "CollectionPage"),"name":title,"url":base ~ ("ru/" if ru else "") ~ path,"description":summary|striptags|trim,"inLanguage":"ru" if ru else "en"}|tojson }}</script>
 {% endif %}
 <link rel="canonical" href="{{base}}{{ 'ru/' if ru else '' }}{{path}}">

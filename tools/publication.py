@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 
 from .build_site import ASSETS, BASE, BRAND
+from .comparisons import COMPARISONS
 from .directory import directory
 from .discovery import BLOCK, STRIDE, fingerprint
 from .indexes import collections, search_rows
@@ -143,6 +144,9 @@ def check_publication(out):
     allowed.update(out / "collections" / topic / "index.html" for topic in TOPICS)
     allowed.update(out / "issues" / str(i["id"]) / "index.html" for i in issues)
     allowed.update(out / "resources" / key / "index.html" for key in resources)
+    allowed.add(out / "compare/index.html")
+    allowed.update(out / "compare" / k / "index.html" for k, pair in COMPARISONS.items()
+                   if all(row[0] in resources for row in pair[2:4]))
     allowed.add(out / "directory/index.html")
     allowed.update(out / path / "index.html" for group in directory(resources)
                    for path in group["paths"])

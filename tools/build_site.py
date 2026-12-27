@@ -10,6 +10,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
 from PIL import Image, ImageOps
 
+from .comparisons import COMPARISONS
 from .directory import directory as resource_directory
 from .discovery import build_index
 from .exports import analysis, changes, editorial, exports
@@ -199,6 +200,12 @@ def build():
     page("collections/", "collections", "Collections")
     for c in groups:
         page("collections/" + c["key"] + "/", "collection", c["label"], c=c)
+    available = {k: v for k, v in COMPARISONS.items()
+                 if all(row[0] in resources for row in v[2:4])}
+    env.globals["comparisons"] = available
+    page("compare/", "compare", "Tool comparisons")
+    for slug, pair in available.items():
+        page(f"compare/{slug}/", "compare", pair[0], pair=pair)
     sections = list(resource_directory(resources))
     page("directory/", "directory", "Resource directory", sections=sections)
     for group in sections:

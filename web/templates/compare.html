@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<a href="{{root}}directory/">← {{tr('Resource directory')}}</a>
+<h1>{{title}}</h1>
+{% if pair is defined %}
+<p>{{pair[1][ru]}}</p>
+<div class="grid">{% for rid,name,en,russian in pair[2:4] %}
+{% set item=resources[rid] %}{% set m=item.mentions[0] %}
+<section class="box"><h2><a href="{{root}}resources/{{rid}}/">{{name}}</a></h2>
+<p>{{russian if ru else en}}</p><small>{{tr('Last seen')}} · <a href="{{root}}issues/{{m.issue}}/#{{m.anchor}}">#{{m.issue}} · {{m.date|pretty}}</a></small>
+<p>{{m.text|truncate(200)}}</p><a href="{{item.url}}">{{tr('Visit')}} {{item.domain}} ↗</a></section>
+{% endfor %}</div><p>{{pair[4][ru]}}</p>
+<a href="{{root}}compare/">{{tr('Tool comparisons')}} →</a>
+{% else %}
+{% for key,entry in comparisons.items() %}<section class="box"><h2><a href="{{root}}compare/{{key}}/">{{entry[0]}}</a></h2><p>{{entry[1][ru]}}</p></section>{% endfor %}
+{% endif %}{% endblock %}

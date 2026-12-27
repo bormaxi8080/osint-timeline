@@ -58,3 +58,7 @@ The browser tests serve the generated tree under its actual project prefix on lo
 If a build fails, the last successful deployment remains available. Fix the reported inputs and push or run Timeline Library manually. For a software regression, restore the affected tooling from the last working tag in a new commit, preserving newer issues and drafts. Keep GitHub Pages configured for GitHub Actions.
 
 Only software changes update `VERSION`, [CHANGELOG](CHANGELOG.md) and a matching `vMAJOR.MINOR.PATCH` tag. Archive edits, issue corrections, cover uploads and draft work do not increment the version.
+
+### Tool comparisons
+
+The [comparison index](https://timeline.osintech.dev/compare/) links paired records to their latest issue mentions. Edit both language variants in `tools/comparisons.py`. Each pair uses stable resource IDs. If either source leaves the archive, the build omits the pair and its links. Verify both languages with the normal site build and `python -m tools.verify`.

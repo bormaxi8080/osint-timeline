@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% block content %}
 <a href="{{root}}resources/">← {{tr('Resources')}}</a>
 <h1>{{title}}</h1>
+<a class="line" href="{{root}}compare/">{{tr("Tool comparisons")}} →</a>
 {% for field in ['topic','type'] %}
 <h2>{{tr('Topic' if field=='topic' else 'Type')}}</h2>
 <div class="grid">{% for g in sections if g.field==field %}
