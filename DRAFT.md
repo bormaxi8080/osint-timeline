@@ -64,7 +64,9 @@ https://coalitioncyber.com/from-guidance-to-proof-osint-standards
 ----
 ## 🛠 OSINT Tools, Services and Investigations
 
+Blood Browser. A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file:
 
+https://github.com/context-dot-dev/blood-browser
 
 ----
 ## 🤖 Universal Search & AI
@@ -72,6 +74,10 @@ https://coalitioncyber.com/from-guidance-to-proof-osint-standards
 AI-DLC - one core, many harnesses. AI-Driven Life Cycle (AI-DLC) adaptive workflow steering rules for AI coding agents:
 
 https://github.com/awslabs/aidlc-workflows
+
+Funes. Durable memory for your AI coding agents. `funes` indexes your past sessions across all of them and lets any agent recall the past decisions, rationale, and findings. Your memory is a dataset you can publish to the Hugging Face Hub - then any machine, teammate, or agent can recall from it:
+
+https://github.com/huggingface/funes/tree/main
 
 ----
 ## 👨‍💻 Software Development & APIs
@@ -99,6 +105,10 @@ Netviz. A browser-based app for designing network architectures visually:
 
 https://github.com/ShadowArcanist/netviz
 
+FluxDesk. Free, open-source remote desktop for Windows, macOS and Linux. No account needed, encrypted end to end. Sharp text and quick response even on slow connections, with files, sound, SSH and a Teams server you run yourself:
+
+https://github.com/Fluxdeskk/FluxDesk
+
 ----
 ## 🔌 Hardware & Devices
 
@@ -109,6 +119,10 @@ https://github.com/espressif/esp-drone
 Kelvin. PCB design, reimagined. A free, open-source PCB design tool in Rust that opens and saves KiCad 10 projects, with an MCP server for AI agents:
 
 https://github.com/hridaya423/kelvin
+
+Pectin. Run macOS directly on Raspberry Pi 5, Compute Module 5 and Raspberry Pi 500+ with hardware-accelerated Metal graphics and native hardware integration:
+
+https://github.com/Cosmo/pectin
 
 ----
 ## 🚨 From CyberDetective
