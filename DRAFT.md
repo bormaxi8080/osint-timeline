@@ -42,7 +42,7 @@ The World's End
 
 **ʻOumuamua.** The first interstellar visitor spotted in our Solar System. What can we learn from a single moving point of light?
 
-https://oumuamua.osintech.dev/#home
+https://oumuamua.osintech.dev/
 
 GitHub: https://github.com/bormaxi8080/ouamuamua
 
@@ -52,17 +52,35 @@ https://ats.osintech.dev/
 
 GitHub: https://github.com/bormaxi8080/awesome-ats
 
-From Guidance to Proof: What an Evidence-Grade, Globally Credible OSINT Standard Must Deliver. Building on their work discussing The OSINT Standards Gap, The Coalition of Cyber Investigators explore what a globally agreed OSINT standard must deliver: evidential integrity, graded intelligence, AI and translation accountability, role-based competence and transparent governance. OSINT has already proved it can find information. The task now is to prove its most consequential findings deserve to be relied upon:
+From Guidance to Proof. What an Evidence-Grade, Globally Credible OSINT Standard Must Deliver. Building on their work discussing The OSINT Standards Gap, The Coalition of Cyber Investigators explore what a globally agreed OSINT standard must deliver: evidential integrity, graded intelligence, AI and translation accountability, role-based competence and transparent governance. OSINT has already proved it can find information. The task now is to prove its most consequential findings deserve to be relied upon:
 
 https://coalitioncyber.com/from-guidance-to-proof-osint-standards
+
+Pastvu. Retro View of Mankind's Habitat:
+
+https://pastvu.com/
 
 ----
 ## 🌍 Imagery and Company Data
 
+Who Sponsors. Free online tool. Look up any brand or YouTube channel. 489,503 sponsorships in database:
 
+https://whosponsors.org/
+
+Explore Declassified Satellite Imagery. Explore historical photographs captured by U.S. reconnaissance satellites during the Cold War:
+
+https://spacefromspace.com/
 
 ----
 ## 🛠 OSINT Tools, Services and Investigations
+
+Bullshit Detector. Agent skills that fact-check the internet: claim-by-claim verification with sources and a 0-10 BS score for any YouTube video, article, tweet, or PDF:
+
+https://github.com/SerhiiKorniienko/bullshit-detector
+
+Hush. Open-source research on one graph, sealed in one encrypted file. macOS app, Rust core, sync over Tor:
+
+https://github.com/originels/hush
 
 Blood Browser. A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file:
 
@@ -78,6 +96,10 @@ https://github.com/awslabs/aidlc-workflows
 Funes. Durable memory for your AI coding agents. `funes` indexes your past sessions across all of them and lets any agent recall the past decisions, rationale, and findings. Your memory is a dataset you can publish to the Hugging Face Hub - then any machine, teammate, or agent can recall from it:
 
 https://github.com/huggingface/funes/tree/main
+
+SandStorm. Run thousands of AI agent sandboxes on the cheapest machines:
+
+https://github.com/deeplethe/sandstorm
 
 ----
 ## 👨‍💻 Software Development & APIs
@@ -124,10 +146,20 @@ Pectin. Run macOS directly on Raspberry Pi 5, Compute Module 5 and Raspberry Pi 
 
 https://github.com/Cosmo/pectin
 
+ESP32 Space Observatory. A $6 ESP32-C6 and a sticker antenna on a window decode satellites - receive-only ESP-SDR extension, Starlink D2C / 5G NR / LTE / SiriusXM decoders, blind Doppler positioning, 3D WebGL2 sky UI, and opt-in multi-station collector:
+
+https://github.com/guilt/SpaceObservatory
+
+TrollNFC. A versatile tool for reading, writing, managing, and emulating NFC cards on your iPhone:
+
+https://github.com/owngoal-dev/TrollNFC
+
 ----
 ## 🚨 From CyberDetective
 
+CrawlRoute. Find your tools, start your next crawl. Spend less time searching, more time building. From open-source frameworks to cloud APIs, find the right tools for your next data project:
 
+https://crawlroute.com/
 
 ----
 
